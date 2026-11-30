@@ -38,40 +38,44 @@ const description =
 
   <section class="section">
     <div class="wrap">
-      <ol class="age-index">
-        <li id="age-5">
-          <strong>5세</strong>
-          <p>
-            <span class="lang ko">2027학년도 모집 대상에 포함된 정규반입니다. 입학설명회에서 이 나이의 로드맵과 수업 자료를 봅니다.</span>
-            <span class="lang en">Included in the 2027 intake. The admissions session shows this age’s map and the class materials.</span>
-          </p>
-          <a href="/consult?age=5"><span class="lang ko">이 나이로 상담</span><span class="lang en">Consult for this age</span></a>
-        </li>
-        <li id="age-6">
-          <strong>6세</strong>
-          <p>
-            <span class="lang ko">같은 네 축입니다. 깊이와 교재는 상담에서 현재 반을 기준으로 안내합니다.</span>
-            <span class="lang en">The same four strands. Depth and books are explained against the current class.</span>
-          </p>
-          <a href="/consult?age=6"><span class="lang ko">이 나이로 상담</span><span class="lang en">Consult for this age</span></a>
-        </li>
-        <li id="age-7">
-          <strong>7세</strong>
-          <p>
-            <span class="lang ko">정규반의 마지막 해입니다. 초등의 독해와 쓰기로 어떻게 이어지는지는 설명회 자리입니다.</span>
-            <span class="lang en">The last regular-class year. How reading and writing continue into elementary is part of the session.</span>
-          </p>
-          <a href="/consult?age=7"><span class="lang ko">이 나이로 상담</span><span class="lang en">Consult for this age</span></a>
-        </li>
-        <li id="age-elem">
-          <strong><span class="lang ko">초등</span><span class="lang en">Elementary</span></strong>
-          <p>
-            <span class="lang ko">어휘, 문법, 독해, 쓰기, 토론, 발표를 단계적으로 넓힌다고 소개 글에 적혀 있습니다. 학년별 시간은 상담 시 안내합니다.</span>
-            <span class="lang en">The introduction says vocabulary, grammar, reading, writing, debate, and presentation widen step by step. Hours by grade are shared at the consult.</span>
-          </p>
-          <a href="/consult?age=elem"><span class="lang ko">초등 상담</span><span class="lang en">Elementary consult</span></a>
-        </li>
-      </ol>
+      <div class="seg" role="tablist" aria-label="나이">
+        <button type="button" role="tab" aria-selected="true" data-age="5">5세</button>
+        <button type="button" role="tab" aria-selected="false" data-age="6">6세</button>
+        <button type="button" role="tab" aria-selected="false" data-age="7">7세</button>
+        <button type="button" role="tab" aria-selected="false" data-age="elem"><span class="lang ko">초등</span><span class="lang en">Elem</span></button>
+      </div>
+      <article id="age-5" data-age-panel="5">
+        <h2>5세</h2>
+        <p class="prose">
+          <span class="lang ko">2027학년도 모집 대상에 포함된 정규반입니다. 입학설명회에서 이 나이의 로드맵과 수업 자료를 봅니다. 수강료는 상담 시 안내합니다.</span>
+          <span class="lang en">Included in the 2027 intake. The session shows this age’s map and the class materials. Tuition is shared at the consult.</span>
+        </p>
+        <p><a class="btn" href="/consult?age=5"><span class="lang ko">이 나이로 상담</span><span class="lang en">Consult for this age</span></a></p>
+      </article>
+      <article id="age-6" data-age-panel="6" hidden>
+        <h2>6세</h2>
+        <p class="prose">
+          <span class="lang ko">같은 네 축입니다. 깊이와 교재는 상담에서 현재 반을 기준으로 안내합니다.</span>
+          <span class="lang en">The same four strands. Depth and books are explained against the current class.</span>
+        </p>
+        <p><a class="btn" href="/consult?age=6"><span class="lang ko">이 나이로 상담</span><span class="lang en">Consult for this age</span></a></p>
+      </article>
+      <article id="age-7" data-age-panel="7" hidden>
+        <h2>7세</h2>
+        <p class="prose">
+          <span class="lang ko">정규반의 마지막 해입니다. 초등의 독해와 쓰기로 어떻게 이어지는지는 설명회 자리입니다.</span>
+          <span class="lang en">The last regular-class year. How reading and writing continue into elementary is part of the session.</span>
+        </p>
+        <p><a class="btn" href="/consult?age=7"><span class="lang ko">이 나이로 상담</span><span class="lang en">Consult for this age</span></a></p>
+      </article>
+      <article id="age-elem" data-age-panel="elem" hidden>
+        <h2><span class="lang ko">초등</span><span class="lang en">Elementary</span></h2>
+        <p class="prose">
+          <span class="lang ko">어휘, 문법, 독해, 쓰기, 토론, 발표를 단계적으로 넓힌다고 소개 글에 적혀 있습니다. 학년별 시간은 상담 시 안내합니다.</span>
+          <span class="lang en">The introduction says vocabulary, grammar, reading, writing, debate, and presentation widen step by step. Hours by grade are shared at the consult.</span>
+        </p>
+        <p><a class="btn" href="/consult?age=elem"><span class="lang ko">초등 상담</span><span class="lang en">Elementary consult</span></a></p>
+      </article>
     </div>
   </section>
 

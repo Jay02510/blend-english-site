@@ -50,6 +50,7 @@ function setLang(next: Lang) {
   if (title) document.title = title;
   paintLangButtons(next);
   paintConsultError();
+  document.querySelector<HTMLButtonElement>('.day [aria-selected="true"]')?.click();
 }
 
 document.querySelectorAll<HTMLButtonElement>("[data-set-lang]").forEach((btn) => {
@@ -160,6 +161,111 @@ document.querySelectorAll<HTMLButtonElement>("[data-clip]").forEach((btn) => {
     clip?.showModal();
   });
 });
+
+const dayCopy: Record<string, { ko: string; en: string }> = {
+  open: {
+    ko: "소개 글의 운영 시작은 오전 9시입니다. 분 단위 시간표는 공개되지 않았습니다.",
+    en: "The introduction opens the day at 9:00. A minute-by-minute timetable was not published.",
+  },
+  consult: {
+    ko: "상담은 평일 오전 9시부터 오후 4시 30분입니다. 2027 설명회는 네이버 예약입니다.",
+    en: "Consults run weekdays from 9:00 to 16:30. The 2027 session is booked on Naver.",
+  },
+  class: {
+    ko: "낮의 수업은 읽기, 쓰기, 말하기, 토론입니다. 몇 시에 어떤 축인지는 상담에서 안내합니다.",
+    en: "The day’s work is reading, writing, speaking, and debate. Which strand falls at which hour is explained at the consult.",
+  },
+  close: {
+    ko: "운영은 오후 7시 30분에 끝납니다. 매달 한 번은 선생님이 차리는 생일상이 있습니다.",
+    en: "The school closes at 19:30. Once a month the teachers set a birthday table.",
+  },
+};
+
+document.querySelectorAll<HTMLButtonElement>(".day [data-day]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const key = btn.dataset.day || "open";
+    document.querySelectorAll<HTMLButtonElement>(".day [data-day]").forEach((other) => {
+      other.setAttribute("aria-selected", other === btn ? "true" : "false");
+    });
+    const slot = document.querySelector("#day-copy");
+    const text = dayCopy[key];
+    if (slot && text) {
+      slot.innerHTML =
+        lang() === "en" ? `<span class="lang en">${text.en}</span>` : `<span class="lang ko">${text.ko}</span>`;
+    }
+  });
+});
+
+document.querySelectorAll<HTMLButtonElement>("[data-age]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const age = btn.dataset.age;
+    document.querySelectorAll<HTMLButtonElement>("[data-age]").forEach((other) => {
+      other.setAttribute("aria-selected", other === btn ? "true" : "false");
+    });
+    document.querySelectorAll<HTMLElement>("[data-age-panel]").forEach((panel) => {
+      panel.hidden = panel.dataset.agePanel !== age;
+    });
+  });
+});
+
+document.querySelectorAll<HTMLElement>("[data-tabs]").forEach((group) => {
+  group.querySelectorAll<HTMLButtonElement>("[data-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const tab = btn.dataset.tab;
+      group.querySelectorAll<HTMLButtonElement>("[data-tab]").forEach((other) => {
+        other.setAttribute("aria-selected", other === btn ? "true" : "false");
+      });
+      const rootEl = group.parentElement;
+      rootEl?.querySelectorAll<HTMLElement>("[data-panel]").forEach((panel) => {
+        panel.hidden = panel.dataset.panel !== tab;
+      });
+    });
+  });
+});
+
+const reel = document.querySelector<HTMLElement>("#reel");
+document.querySelectorAll<HTMLButtonElement>("[data-reel]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    if (!reel) return;
+    const dir = Number(btn.dataset.reel);
+    reel.scrollBy({ left: dir * Math.min(reel.clientWidth * 0.8, 320), behavior: "smooth" });
+  });
+});
+
+const counter = document.querySelector<HTMLElement>("[data-count]");
+if (counter && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const target = Number(counter.dataset.count || "0");
+  const reduce = () => {
+    const start = performance.now();
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / 700);
+      counter.textContent = String(Math.round(target * (1 - Math.pow(1 - t, 3))));
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  const io = new IntersectionObserver((entries) => {
+    if (entries.some((entry) => entry.isIntersecting)) {
+      reduce();
+      io.disconnect();
+    }
+  });
+  io.observe(counter);
+}
+
+const parallax = document.querySelector<HTMLElement>(".parallax");
+if (parallax && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  let frame = 0;
+  const onScroll = () => {
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      const y = Math.max(-24, Math.min(24, window.scrollY * 0.06));
+      parallax.style.transform = `translate3d(0, ${y}px, 0)`;
+      frame = 0;
+    });
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+}
 
 const placeholder = document.querySelector<HTMLDialogElement>("#placeholder-dialog");
 document.querySelectorAll<HTMLElement>("[data-placeholder]").forEach((el) => {

@@ -33,6 +33,7 @@ const description =
     </div>
     <figure>
       <img
+        class="parallax"
         src="/media/building.jpg"
         width="1600"
         height="1600"
@@ -58,37 +59,113 @@ const description =
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap two">
-      <div>
+  <section class="section reveal">
+    <div class="wrap bento">
+      <div class="cell">
         <h2>
-          <span class="lang ko">다섯, 여섯, 일곱, 그리고 초등.</span>
-          <span class="lang en">Five, six, seven, then elementary.</span>
+          <span class="lang ko">손으로 만든 생일.</span>
+          <span class="lang en">Cakes made by hand.</span>
         </h2>
-        <p class="prose">
-          <span class="lang ko">유치부에서 언어의 기초와 영어적 사고를 만들고, 초등부에서 어휘와 문법, 독해와 쓰기, 토론과 발표를 넓힙니다. 아이마다 속도가 다릅니다. 교재의 세부는 상담에서 지금 반을 기준으로 안내합니다.</span>
-          <span class="lang en">The kindergarten years build a base and a way of thinking in English. Elementary widens vocabulary, grammar, reading, writing, debate, and presentation. Pace differs. The books are explained against the current class.</span>
+        <p class="count" data-count="6">6</p>
+        <div class="count-rule" aria-hidden="true"></div>
+        <p>
+          <span class="lang ko">생일 글에, 케이크를 직접 만든 지 6년째라고 적혀 있습니다.</span>
+          <span class="lang en">The birthday post says the teachers have baked the cakes themselves for six years.</span>
         </p>
-        <p><a href="/programs"><span class="lang ko">프로그램 전체</span><span class="lang en">All programs</span></a></p>
       </div>
-      <ol class="age-index">
-        <li>
-          <a href="/programs#age-5"><strong>5세</strong></a>
-          <span class="lang ko">정규반의 시작</span><span class="lang en">Where the regular class starts</span>
-        </li>
-        <li>
-          <a href="/programs#age-6"><strong>6세</strong></a>
-          <span class="lang ko">같은 네 축, 다른 깊이</span><span class="lang en">Same four strands, more depth</span>
-        </li>
-        <li>
-          <a href="/programs#age-7"><strong>7세</strong></a>
-          <span class="lang ko">초등으로 넘어가는 해</span><span class="lang en">The year before elementary</span>
-        </li>
-        <li>
-          <a href="/programs#age-elem"><strong><span class="lang ko">초등</span><span class="lang en">Elem</span></strong></a>
-          <span class="lang ko">읽고 쓰고 발표</span><span class="lang en">Read, write, present</span>
-        </li>
-      </ol>
+      <div class="cell">
+        <h2>
+          <span class="lang ko">하루의 뼈대</span>
+          <span class="lang en">The shape of a day</span>
+        </h2>
+        <div class="day" role="tablist">
+          <button type="button" role="tab" aria-selected="true" data-day="open">
+            <span class="lang ko">문을 엽니다</span><span class="lang en">Doors open</span>
+            <time>09:00</time>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-day="consult">
+            <span class="lang ko">상담</span><span class="lang en">Consults</span>
+            <time>09:00–16:30</time>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-day="class">
+            <span class="lang ko">네 축</span><span class="lang en">Four strands</span>
+            <time><span class="lang ko">낮</span><span class="lang en">Day</span></time>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-day="close">
+            <span class="lang ko">문을 닫습니다</span><span class="lang en">Doors close</span>
+            <time>19:30</time>
+          </button>
+        </div>
+        <p id="day-copy">
+          <span class="lang ko">소개 글의 운영 시작은 오전 9시입니다. 분 단위 시간표는 공개되지 않았습니다.</span>
+          <span class="lang en">The introduction opens the day at 9:00. A minute-by-minute timetable was not published.</span>
+        </p>
+      </div>
+      <div class="cell wide">
+        <h2>
+          <span class="lang ko">네 축을 눌러 보세요.</span>
+          <span class="lang en">Open a strand.</span>
+        </h2>
+        <div class="seg" role="tablist" data-tabs="strand">
+          <button type="button" role="tab" aria-selected="true" data-tab="reading">Reading</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="writing">Writing</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="speaking">Speaking</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="debate">Debate</button>
+        </div>
+        <div data-panel="reading">
+          <p><span class="lang ko">읽고, 읽은 내용을 이해합니다. 소개 글이 네 축의 첫 자리로 둔 일입니다.</span><span class="lang en">Read, then understand. The introduction puts this first.</span></p>
+        </div>
+        <div data-panel="writing" hidden>
+          <p><span class="lang ko">이해한 것을 글로 남깁니다. 초등에서는 쓰기가 발표와 함께 넓어진다고 했습니다.</span><span class="lang en">What they understood is written down. Elementary widens writing alongside presentation.</span></p>
+        </div>
+        <div data-panel="speaking" hidden>
+          <p><span class="lang ko">생각을 자신의 말로 꺼냅니다. 배운 영어가 아이의 말이 되는 지점입니다.</span><span class="lang en">The thought comes out in their own words. This is where learned English becomes the child’s speech.</span></p>
+        </div>
+        <div data-panel="debate" hidden>
+          <p><span class="lang ko">그 말에 이유를 붙입니다. 따로 둔 과목이 아니라, 읽고 쓰고 말한 것을 논리로 잇는 축입니다.</span><span class="lang en">A reason is attached to the words. Not a separate subject: the strand that ties reading, writing, and speaking into an argument.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <div class="wrap">
+      <div class="reel-bar">
+        <h2>
+          <span class="lang ko">토론은 영상으로 남길 자리.</span>
+          <span class="lang en">A place for debate, once it is filmed.</span>
+        </h2>
+        <div class="inline-actions">
+          <button class="btn quiet" type="button" data-reel="-1"><span class="lang ko">이전</span><span class="lang en">Back</span></button>
+          <button class="btn quiet" type="button" data-reel="1"><span class="lang ko">다음</span><span class="lang en">Next</span></button>
+        </div>
+      </div>
+      <div class="reel" id="reel">
+        <button class="vcard" type="button" data-clip data-clip-ko="읽기" data-clip-en="Reading">
+          <span class="play" aria-hidden="true"></span>
+          <em><span class="lang ko">영상 준비 중</span><span class="lang en">Video coming soon</span></em>
+          <strong>Reading</strong>
+        </button>
+        <button class="vcard" type="button" data-clip data-clip-ko="쓰기" data-clip-en="Writing">
+          <span class="play" aria-hidden="true"></span>
+          <em><span class="lang ko">영상 준비 중</span><span class="lang en">Video coming soon</span></em>
+          <strong>Writing</strong>
+        </button>
+        <button class="vcard" type="button" data-clip data-clip-ko="말하기" data-clip-en="Speaking">
+          <span class="play" aria-hidden="true"></span>
+          <em><span class="lang ko">영상 준비 중</span><span class="lang en">Video coming soon</span></em>
+          <strong>Speaking</strong>
+        </button>
+        <button class="vcard" type="button" data-clip data-clip-ko="토론" data-clip-en="Debate">
+          <span class="play" aria-hidden="true"></span>
+          <em><span class="lang ko">영상 준비 중</span><span class="lang en">Video coming soon</span></em>
+          <strong>Debate</strong>
+        </button>
+      </div>
+      <p class="hint">
+        <span class="lang ko">공개된 수업 영상이 없습니다. 칸은 비어 있고, 누르면 그 사실만 말합니다.</span>
+        <span class="lang en">No class video has been published. The frames are empty, and pressing one only says so.</span>
+      </p>
     </div>
   </section>
 
