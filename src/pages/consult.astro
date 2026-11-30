@@ -1,55 +1,70 @@
 ---
 import Base from "../layouts/Base.astro";
-import Channels from "../components/Channels.astro";
 import { ages, site } from "../data/site";
 
-const title = "상담 예약 | 블렌딩어학원 약수역";
-const titleEn = "Book a consult | Blend English Institute";
+const title = "입학 상담 | 블렌딩어학원 2027";
+const titleEn = "Admissions consult | Blend English Institute";
 const description =
-  "블렌딩어학원 상담 예약. 5·6·7세 학습식 영어유치부와 초등부. 전화 02-2236-4100. 수강료와 일정은 상담 시 안내. 서울 중구 신당동 약수역.";
+  "2027학년도 블렌딩어학원 입학상담. 5·6·7세 정규반. 네이버 예약, 전화 02-2236-4100, 네이버 톡톡. 상담 평일 09:00–16:30. 수강료는 상담 시 안내.";
 
 const ageLabels = ages.map((age) => ({ value: age.value, ko: age.ko, en: age.en }));
 ---
 
 <Base title={title} titleEn={titleEn} description={description}>
-  <header class="page-hero">
-    <div class="wrap">
-      <h1>
-        <span class="lang ko">상담 예약</span>
-        <span class="lang en">Book a consult</span>
-      </h1>
-      <p class="lede">
-        <span class="lang ko">나이와 연락처를 남기는 화면입니다. 이 데모는 학원으로 내용을 보내지 않습니다. 실제 예약은 {site.phoneDisplay}입니다.</span>
-        <span class="lang en">This screen collects an age and a phone number. The demo does not send it to the school. A real booking is the call to {site.phoneDisplay}.</span>
-      </p>
-    </div>
+  <header class="page-intro wrap">
+    <h1>
+      <span class="lang ko">상담은 예약으로 받습니다.</span>
+      <span class="lang en">Consults are booked.</span>
+    </h1>
+    <p class="lead">
+      <span class="lang ko">2027학년도 5·6·7세 정규반 설명회와 상담은 네이버 예약입니다. 일정이 마감이어도 전화하면 될 수 있다고 글에 적혀 있습니다. 상담 시간은 {site.hoursConsult}.</span>
+      <span class="lang en">The 2027 session for ages 5, 6, and 7 is on Naver Booking. The post says a phone call may still work after the calendar fills. Consult hours are {site.hoursConsultEn}.</span>
+    </p>
   </header>
 
-  <section class="block">
+  <section class="section">
     <div class="wrap consult-grid">
       <div>
-        <p id="age-opened" hidden>
-          <span class="lang ko"></span>
-          <span class="lang en"></span>
+        <div class="inline-actions">
+          <a class="btn" href={site.booking} target="_blank" rel="noopener noreferrer">
+            <span class="lang ko">네이버 예약 열기</span><span class="lang en">Open Naver Booking</span>
+          </a>
+          <a class="btn quiet" href={site.talk} target="_blank" rel="noopener noreferrer">
+            <span class="lang ko">톡톡</span><span class="lang en">TalkTalk</span>
+          </a>
+          <a class="btn quiet phone" href={site.phoneTel}>{site.phoneDisplay}</a>
+        </div>
+        <p class="hint" style="margin-top:0.8rem">
+          <span class="lang ko">예약 주소는 입학 안내 글에 있는 naver.me/xvCDoyAa 입니다. 플레이스에 연결된 예약실 번호는 1736171입니다.</span>
+          <span class="lang en">The booking link is the one in the admissions post, naver.me/xvCDoyAa. Naver Place connects booking biz 1736171.</span>
         </p>
+
+        <h2 class="stack-title">
+          <span class="lang ko">메모는 전송되지 않습니다.</span>
+          <span class="lang en">A note here is not sent.</span>
+        </h2>
+        <p class="prose">
+          <span class="lang ko">아래 칸은 사이트에 문의 폼이 있으면 어떻게 보이는지 보여 주는 데모입니다. 학원으로 가지 않습니다.</span>
+          <span class="lang en">The form below only shows what an inquiry form would look like. It does not reach the school.</span>
+        </p>
+
+        <p id="age-opened" hidden><span class="lang ko"></span><span class="lang en"></span></p>
         <p id="sent-note" class="form-error" role="status" hidden>
-          <span class="lang ko">브라우저가 내용을 학원으로 보내지 못했습니다. 전화 {site.phoneDisplay}으로 이어서 예약해 주세요.</span>
-          <span class="lang en">This page did not send anything to the school. Continue by phone at {site.phoneDisplay}.</span>
+          <span class="lang ko">내용이 학원으로 가지 않았습니다. {site.phoneDisplay}으로 이어 주세요.</span>
+          <span class="lang en">Nothing reached the school. Continue at {site.phoneDisplay}.</span>
         </p>
         <form id="consult-form" action="/consult" method="get" novalidate>
           <input type="hidden" name="sent" value="1" />
-          <fieldset class="field plain-set">
-            <legend>
-              <span class="lang ko">자녀 나이</span><span class="lang en">Child’s age</span>
-            </legend>
+          <fieldset class="plain-set">
+            <legend><span class="lang ko">자녀 나이</span><span class="lang en">Child’s age</span></legend>
             <div class="age-picks">
               {
                 ages.map((age) => (
                   <label class="age">
                     <input type="radio" name="age" value={age.value} required />
                     <span class="age-face">
-                      <span class="lang ko">{age.markKo}</span>
-                      <span class="lang en">{age.markEn}</span>
+                      <span class="lang ko">{age.ko}</span>
+                      <span class="lang en">{age.en}</span>
                     </span>
                   </label>
                 ))
@@ -65,27 +80,14 @@ const ageLabels = ages.map((age) => ({ value: age.value, ko: age.ko, en: age.en 
             <input name="phone" type="tel" autocomplete="tel" inputmode="tel" required />
           </label>
           <label class="field">
-            <span class="lang ko">희망 시간</span><span class="lang en">Preferred time</span>
-            <select name="when">
-              <option value="">선택 안 함 · No preference</option>
-              <option value="morning">평일 오전 · Weekday morning</option>
-              <option value="afternoon">평일 오후 · Weekday afternoon</option>
-              <option value="either">시간 무관 · Either</option>
-            </select>
-          </label>
-          <p class="hint" style="margin-top:-0.4rem">
-            <span class="lang ko">확정은 전화로 합니다. 토요일 상담 가능 여부는 이 데모에서 단정하지 않습니다.</span>
-            <span class="lang en">The phone call confirms the time. This demo does not claim Saturday hours.</span>
-          </p>
-          <label class="field">
             <span class="lang ko">메모</span><span class="lang en">Note</span>
             <textarea name="note" maxlength="400"></textarea>
           </label>
           <p id="consult-alert" class="form-error" role="alert" hidden></p>
-          <button class="btn dusk" type="submit">
+          <button class="btn quiet" type="submit">
             <span class="btn-label">
-              <span class="lang ko">상담 요청 화면 보기</span>
-              <span class="lang en">Preview the request</span>
+              <span class="lang ko">화면만 확인</span>
+              <span class="lang en">Preview only</span>
             </span>
             <span class="btn-loading" hidden>
               <span class="lang ko">확인하는 중</span>
@@ -93,37 +95,32 @@ const ageLabels = ages.map((age) => ({ value: age.value, ko: age.ko, en: age.en 
             </span>
           </button>
         </form>
-
         <div id="consult-success" class="success" hidden tabindex="-1">
-          <p class="stamp"><span class="lang ko">샘플</span><span class="lang en">SAMPLE</span></p>
           <h2>
             <span class="lang ko">전송되지 않았습니다.</span>
             <span class="lang en">Nothing was sent.</span>
           </h2>
           <p>
-            <span class="lang ko">입력 확인 화면만 보여 드렸습니다. 학원 상담 시스템으로는 가지 않습니다. 실제 예약은 전화 {site.phoneDisplay}, 또는 연결 후의 네이버 예약·톡톡입니다.</span>
-            <span class="lang en">This is only the confirmation screen. It does not reach the school. A real booking is the call to {site.phoneDisplay}, or Naver Booking and TalkTalk once those addresses are connected.</span>
+            <span class="lang ko">실제 예약은 네이버 예약이나 {site.phoneDisplay}입니다.</span>
+            <span class="lang en">A real booking is Naver Booking or {site.phoneDisplay}.</span>
           </p>
           <div class="inline-actions">
-            <a class="btn honey phone" href={site.phoneTel}>{site.phoneDisplay}</a>
-            <button class="btn paper" id="consult-reset" type="button">
+            <a class="btn" href={site.booking} target="_blank" rel="noopener noreferrer">
+              <span class="lang ko">네이버 예약</span><span class="lang en">Naver Booking</span>
+            </a>
+            <button class="btn quiet" id="consult-reset" type="button">
               <span class="lang ko">다시 작성</span><span class="lang en">Start again</span>
             </button>
           </div>
         </div>
       </div>
-
-      <aside id="channels">
-        <h2>
-          <span class="lang ko">바로 연결되는 것</span>
-          <span class="lang en">What already connects</span>
-        </h2>
-        <p>
-          <span class="lang ko">전화와 네이버 블로그는 실제입니다. 카카오톡 채널, 네이버 예약, 톡톡은 자리표시자 주소입니다.</span>
-          <span class="lang en">The phone and the Naver blog are real. KakaoTalk, Naver Booking, and TalkTalk still use placeholder addresses.</span>
-        </p>
-        <Channels />
-      </aside>
+      <figure>
+        <img src="/media/reception.jpg" width="1400" height="933" alt="붉은 나무 벽과 BLEND 로고가 있는 안내 데스크." />
+        <figcaption class="soft">
+          <span class="lang ko">안내 데스크. 네이버 플레이스 사진.</span>
+          <span class="lang en">Front desk. Naver Place photograph.</span>
+        </figcaption>
+      </figure>
     </div>
     <script is:inline define:vars={{ ageLabels }}>
       (function () {
@@ -136,8 +133,8 @@ const ageLabels = ages.map((age) => ({ value: age.value, ko: age.ko, en: age.en 
           var note = document.getElementById("age-opened");
           if (found && note) {
             note.hidden = false;
-            note.querySelector(".lang.ko").textContent = found.ko + "로 열었습니다. 바꿔도 됩니다.";
-            note.querySelector(".lang.en").textContent = "Opened for " + found.en + ". You can change it.";
+            note.querySelector(".lang.ko").textContent = found.ko + "로 열었습니다. 예약은 위 네이버 예약입니다.";
+            note.querySelector(".lang.en").textContent = "Opened for " + found.en + ". The booking itself is the Naver link above.";
           }
         }
         if (params.get("sent") === "1") {

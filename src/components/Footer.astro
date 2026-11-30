@@ -12,18 +12,21 @@ import { footerNav, site } from "../data/site";
         <span class="lang en">{site.nameEn}</span>
       </p>
       <p>
-        <span class="lang ko">{site.streetKo}<br />({site.lotKo})</span>
+        <span class="lang ko">{site.streetKo}<br />{site.lotKo}</span>
         <span class="lang en">{site.streetEn}</span>
       </p>
       <p><a class="phone" href={site.phoneTel}>{site.phoneDisplay}</a></p>
-      <p><a href={site.blog} target="_blank" rel="noopener noreferrer">blog.naver.com/blendenglish</a></p>
+      <p class="soft">
+        <span class="lang ko">운영 {site.hoursOpen} · 상담 {site.hoursConsult}</span>
+        <span class="lang en">Open {site.hoursOpen} · Consults {site.hoursConsultEn}</span>
+      </p>
     </div>
     <NavLinks class="footer-links" items={footerNav} />
   </div>
   <div class="wrap">
     <p class="demo-note">
-      <span class="lang ko">이 웹사이트는 블렌딩어학원 리뉴얼을 위한 데모 컨셉입니다. 실제 운영 사이트가 아닙니다. 원장 인사, 교사 사진, 수업 영상, 학부모 후기는 자리표시자이며, 수강료는 의도적으로 적지 않았습니다.</span>
-      <span class="lang en">This is a demo concept for a Blend English Institute site rebuild, not the live school site. The director’s letter, teacher photos, class videos, and parent reviews are placeholders. Tuition is intentionally unpublished.</span>
+      <span class="lang ko">이 웹사이트는 리뉴얼 제안용 데모입니다. 운영 사이트가 아닙니다. 문장과 사진은 2026년 10월 네이버 블로그, 네이버 플레이스 사진, 학원 소개 글에서 가져왔고, 아이 얼굴이 크게 나온 포스터는 넣지 않았습니다. 머리의 문장은 현수막 문장을 따라 그린 것입니다. 인스타그램·카카오 채널·유튜브는 공개 주소가 없어 준비 중으로 두었습니다. 수강료는 적지 않았습니다.</span>
+      <span class="lang en">This is a demo concept, not the live site. Copy and photographs come from the October 2026 Naver blog, Naver Place photos, and the school’s introduction. A poster that shows children’s faces is not used. The header mark is redrawn from the banner. Instagram, Kakao Channel, and YouTube stay marked “coming soon” because no public address was found. Tuition is not listed.</span>
     </p>
   </div>
 </footer>

@@ -1,81 +1,51 @@
 ---
 import Base from "../layouts/Base.astro";
-import Channels from "../components/Channels.astro";
 import { site } from "../data/site";
 
-const title = "오시는 길 | 중구 영어학원 블렌딩어학원 약수역";
-const titleEn = "Visit | Blend English Institute, Jung-gu, Yaksu";
+const title = "오시는 길 | 청구역 3번 출구 블렌딩어학원";
+const titleEn = "Visit | Blend English Institute, Cheonggu exit 3";
 const description =
-  "블렌딩어학원 오시는 길. 서울 중구 다산로22길 14 명진빌딩 1–3층, 신당동 333-7. 약수역 3·6호선, 청구역 5·6호선. 전화 02-2236-4100.";
+  "블렌딩어학원 오시는 길. 서울 중구 다산로22길 14 1–3층, 신당동 333-7. 청구역 3번 출구에서 353m. 약수역도 가깝습니다. 02-2236-4100.";
 ---
 
 <Base title={title} titleEn={titleEn} description={description}>
-  <header class="page-hero">
-    <div class="wrap">
-      <h1>
-        <span class="lang ko">다산로22길 14,<br />명진빌딩.</span>
-        <span class="lang en">14 Dasan-ro 22-gil,<br />Myungjin Building.</span>
-      </h1>
-      <p class="lede">
-        <span class="lang ko">서울 중구 신당동. 약수역(3·6호선)과 청구역(5·6호선) 사이이고, 서울청구초등학교가 가깝습니다. 걸어서 몇 분인지는 출구마다 달라 적지 않았습니다.</span>
-        <span class="lang en">Sindang-dong, Jung-gu, Seoul, between Yaksu Station (lines 3 and 6) and Cheonggu Station (lines 5 and 6), near Seoul Cheonggu Elementary. Walking minutes depend on the exit, so none are printed.</span>
-      </p>
-    </div>
+  <header class="page-intro wrap">
+    <h1>
+      <span class="lang ko">청구역 3번 출구.</span>
+      <span class="lang en">Cheonggu, exit 3.</span>
+    </h1>
+    <p class="lead">
+      <span class="lang ko">학원 소개 글과 네이버 플레이스가 적은 출구입니다. 플레이스 기준 {site.stationMeters}. 약수역 3·6호선도 이 골목에서 가깝지만, 걸어서 몇 분인지는 출구마다 달라 적지 않았습니다.</span>
+      <span class="lang en">The exit named in the school’s introduction and on Naver Place. Place lists {site.stationMeters}. Yaksu Station, lines 3 and 6, is also close. Walking minutes change with the exit, so none are printed.</span>
+    </p>
   </header>
-
-  <section class="block">
-    <div class="wrap">
-      <h2>
-        <span class="lang ko">약수역에서</span>
-        <span class="lang en">From Yaksu Station</span>
-      </h2>
-      <p class="prose">
-        <span class="lang ko">약수역에서 동호로로 나와 다산로를 따라가면 다산로22길이 나옵니다. 14번, 1층부터 3층까지가 블렌딩어학원입니다. 지번은 {site.lotKo}, 우편번호는 {site.postalCode}입니다.</span>
-        <span class="lang en">From Yaksu Station, come out onto Dongho-ro, follow Dasan-ro, and turn into Dasan-ro 22-gil. Number 14, floors 1 through 3, is Blend. The lot is Sindang-dong 333-7, postal code {site.postalCode}.</span>
-      </p>
-      <p class="prose">
-        <span class="lang ko">출구에 따라 골목이 달라집니다. 출발 전에 아래 길찾기를 한 번 확인해 주세요.</span>
-        <span class="lang en">The lane changes with the exit. Check a directions link below before you leave.</span>
-      </p>
-      <div class="route-links">
-        <a class="btn dusk" href={site.naverMap} target="_blank" rel="noopener noreferrer">
-          <span class="lang ko">네이버 지도</span><span class="lang en">Naver Map</span>
-        </a>
-        <a class="btn honey" href={site.kakaoMap} target="_blank" rel="noopener noreferrer">
-          <span class="lang ko">카카오맵 길찾기</span><span class="lang en">Kakao Map directions</span>
-        </a>
-        <a class="btn line" href={site.googleDir} target="_blank" rel="noopener noreferrer">
-          <span class="lang ko">구글 지도 도보</span><span class="lang en">Google walking directions</span>
-        </a>
+  <section class="section">
+    <div class="wrap two">
+      <div>
+        <p>
+          <span class="lang ko">{site.streetKo}<br />{site.lotKo}</span>
+          <span class="lang en">{site.streetEn}</span>
+        </p>
+        <p class="hours-line">
+          <span class="lang ko">운영 {site.hoursOpen}<br />상담 {site.hoursConsult}</span>
+          <span class="lang en">Open {site.hoursOpen}<br />Consults {site.hoursConsultEn}</span>
+        </p>
+        <p><a class="phone" href={site.phoneTel}>{site.phoneDisplay}</a></p>
+        <div class="route-links">
+          <a class="btn" href={site.naverMap} target="_blank" rel="noopener noreferrer">
+            <span class="lang ko">네이버 플레이스</span><span class="lang en">Naver Place</span>
+          </a>
+          <a class="btn quiet" href={site.kakaoMap} target="_blank" rel="noopener noreferrer">
+            <span class="lang ko">카카오맵</span><span class="lang en">Kakao Map</span>
+          </a>
+          <a class="btn quiet" href={site.googleDir} target="_blank" rel="noopener noreferrer">
+            <span class="lang ko">구글 도보</span><span class="lang en">Google walking</span>
+          </a>
+        </div>
       </div>
       <div class="map-frame">
-        <iframe
-          title="블렌딩어학원 지도 Blend English Institute map"
-          src={site.mapEmbed}
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-        ></iframe>
+        <iframe title="블렌딩어학원 위치" src={site.mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
-      <p class="hint">
-        <span class="lang ko">지도 핀은 공개된 주소 좌표(다산로22길)입니다. 현관이 골목 안쪽이면 길찾기가 더 정확합니다.</span>
-        <span class="lang en">The pin uses the published coordinate on Dasan-ro 22-gil. If the door sits further up the lane, the directions link is the better guide.</span>
-      </p>
-    </div>
-  </section>
-
-  <section class="block dusk" id="channels">
-    <div class="wrap consult-grid">
-      <div>
-        <h2>
-          <span class="lang ko">도착하시면 전화가 가장 빠릅니다.</span>
-          <span class="lang en">Once you are close, the phone is fastest.</span>
-        </h2>
-        <p>
-          <span class="lang ko">카카오톡, 네이버 예약, 톡톡은 버튼만 준비된 상태입니다.</span>
-          <span class="lang en">KakaoTalk, Naver Booking, and TalkTalk are buttons waiting for their real addresses.</span>
-        </p>
-      </div>
-      <Channels />
     </div>
   </section>
 </Base>

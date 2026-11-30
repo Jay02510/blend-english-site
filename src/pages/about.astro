@@ -1,91 +1,74 @@
 ---
 import Base from "../layouts/Base.astro";
-import Close from "../components/Close.astro";
 import { site } from "../data/site";
 
-const title = "원장 인사 | 블렌딩어학원 신현아";
-const titleEn = "From the director | Blend English Institute";
+const title = "소개 | 블렌딩어학원";
+const titleEn = "About | Blend English Institute";
 const description =
-  "약수역 신당동 블렌딩어학원 원장 신현아. 학습식 영어유치부와 초등부, 원어민·바이링구얼 교사 2인 수업. 데모 페이지의 인사는 자리표시자입니다.";
+  "블렌딩어학원 소개. 신당동 다산로22길 14, 5·6·7세 정규반과 초등부. 원장 신현아. 소개 글은 2026년 10월 1일 네이버 블로그에 올라온 문장입니다.";
 ---
 
 <Base title={title} titleEn={titleEn} description={description}>
-  <header class="page-hero">
-    <div class="wrap">
-      <h1>
-        <span class="lang ko">{site.director} 원장</span>
-        <span class="lang en">Director {site.director}</span>
-      </h1>
-      <p class="lede">
-        <span class="lang ko">약수역 신당동, 명진빌딩 1–3층. 아래 인사는 데모용 자리표시자이고, 원장님의 글로 교체합니다.</span>
-        <span class="lang en">Yaksu, Sindang-dong, floors 1–3 of Myungjin Building. The letter below is a demo placeholder and will be replaced with the director’s own words.</span>
-      </p>
-    </div>
+  <header class="page-intro wrap">
+    <h1>
+      <span class="lang ko">소중한 아이의 영어가 시작되는 곳.</span>
+      <span class="lang en">Where a child’s English starts.</span>
+    </h1>
+    <p class="lead">
+      <span class="lang ko">아래는 학원이 2026년 10월 1일에 올린 소개입니다. 원장님 개인의 서명 인사는 공개 글에 없어서 지어 넣지 않았습니다. 원장 이름은 신현아입니다.</span>
+      <span class="lang en">What follows is the introduction the school posted on 1 October 2026. A signed personal letter from the director is not in the public posts, so none was written. The director’s name is Shin Hyeon-a.</span>
+    </p>
   </header>
 
-  <section class="block">
-    <div class="wrap letters">
-      <article class="letter">
-        <p class="stamp"><span class="lang ko">샘플</span><span class="lang en">SAMPLE</span></p>
-        <h2>
-          <span class="lang ko">원장 인사 — 자리표시자</span>
-          <span class="lang en">Director’s letter — placeholder</span>
-        </h2>
+  <section class="section">
+    <div class="wrap two">
+      <img src="/media/watercolor.jpg" width="1200" height="1290" alt="학원이 그린 벽돌 건물과 BLEND English Institute 워드마크." />
+      <div class="prose">
         <p>
-          <span class="lang ko">이 문단은 샘플입니다. 신현아 원장님이 쓰신 인사가 이 자리에 들어갑니다. 경력과 개인적인 문장은 지어 넣지 않았습니다.</span>
-          <span class="lang en">This paragraph is a sample. Director Shin Hyun-a’s own greeting replaces it. No career story was invented for the demo.</span>
+          <span class="lang ko">단순히 영어를 배우고 익히는 것을 넘어, Reading · Writing · Speaking · Debate를 유기적으로 연결합니다. 읽고 이해한 내용을 자신의 생각으로 발전시키고, 영어로 논리 있게 표현하는 힘을 기르는 것이 목표라고 적혀 있습니다.</span>
+          <span class="lang en">The post says the goal is not only to learn English, but to connect reading, writing, speaking, and debate: turn what you understood into your own thought, then say it in English with a reason.</span>
         </p>
         <p>
-          <span class="lang ko">공개된 사실만 적으면 이렇습니다. 서울 중구 다산로22길 14에서 5·6·7세 학습식 영어유치부와 초등부를 운영하고, 반마다 원어민 교사와 바이링구얼 교사가 읽기, 쓰기, 말하기, 토론을 함께 맡습니다.</span>
-          <span class="lang en">The public facts, and only those: at 14 Dasan-ro 22-gil in Jung-gu, the school runs a learning-style English kindergarten for ages 5, 6, and 7, plus elementary. Each class has one native teacher and one bilingual teacher for reading, writing, speaking, and debate.</span>
+          <span class="lang ko">유치부에서는 언어의 기초와 영어적 사고를 만들고, 초등부에서는 어휘와 문법, 독해와 쓰기, 토론과 발표를 넓힙니다. 결과보다 기본기, 그리고 스스로 생각해서 말하는 과정을 중요하게 본다고 했습니다.</span>
+          <span class="lang en">Kindergarten builds the base and a habit of thinking in English. Elementary extends vocabulary, grammar, reading, writing, debate, and presentation. The school says it cares more about the base, and about thinking out loud, than about rushing a result.</span>
         </p>
-        <p class="letter-meta">
-          <span class="lang ko">— 샘플 문장. 원장님의 서명이 아닙니다.</span>
-          <span class="lang en">— Sample sentences. Not the director’s signature.</span>
-        </p>
-      </article>
-      <div>
-        <h2>
-          <span class="lang ko">알려진 사실</span>
-          <span class="lang en">What is public</span>
-        </h2>
-        <dl class="facts">
-          <div>
-            <dt><span class="lang ko">원장</span><span class="lang en">Director</span></dt>
-            <dd>{site.director}</dd>
-          </div>
-          <div>
-            <dt><span class="lang ko">주소</span><span class="lang en">Address</span></dt>
-            <dd>
-              <span class="lang ko">{site.streetKo} ({site.lotKo})</span>
-              <span class="lang en">{site.streetEn}</span>
-            </dd>
-          </div>
-          <div>
-            <dt><span class="lang ko">전화</span><span class="lang en">Phone</span></dt>
-            <dd><a class="phone" href={site.phoneTel}>{site.phoneDisplay}</a></dd>
-          </div>
-          <div>
-            <dt><span class="lang ko">대상</span><span class="lang en">Ages</span></dt>
-            <dd>
-              <span class="lang ko">학습식 영어유치부 5·6·7세, 초등부</span>
-              <span class="lang en">Kindergarten ages 5, 6, 7, and elementary</span>
-            </dd>
-          </div>
-          <div>
-            <dt><span class="lang ko">수업</span><span class="lang en">Classroom</span></dt>
-            <dd>
-              <span class="lang ko">반마다 원어민 교사 1명, 바이링구얼 교사 1명</span>
-              <span class="lang en">One native teacher and one bilingual teacher per class</span>
-            </dd>
-          </div>
-          <div>
-            <dt><span class="lang ko">블로그</span><span class="lang en">Blog</span></dt>
-            <dd><a href={site.blog} target="_blank" rel="noopener noreferrer">blog.naver.com/blendenglish</a></dd>
-          </div>
-        </dl>
+        <p><a href="https://blog.naver.com/blendenglish/224428579068">블렌딩 어학원을 소개합니다</a></p>
       </div>
     </div>
   </section>
-  <Close />
+
+  <section class="section">
+    <div class="wrap">
+      <dl class="facts">
+        <div>
+          <dt><span class="lang ko">원장</span><span class="lang en">Director</span></dt>
+          <dd>{site.director}</dd>
+        </div>
+        <div>
+          <dt><span class="lang ko">주소</span><span class="lang en">Address</span></dt>
+          <dd><span class="lang ko">{site.streetKo} ({site.lotKo})</span><span class="lang en">{site.streetEn}</span></dd>
+        </div>
+        <div>
+          <dt><span class="lang ko">전화</span><span class="lang en">Phone</span></dt>
+          <dd><a class="phone" href={site.phoneTel}>{site.phoneDisplay}</a></dd>
+        </div>
+        <div>
+          <dt><span class="lang ko">운영</span><span class="lang en">Open</span></dt>
+          <dd>{site.hoursOpen}</dd>
+        </div>
+        <div>
+          <dt><span class="lang ko">상담</span><span class="lang en">Consults</span></dt>
+          <dd><span class="lang ko">{site.hoursConsult}</span><span class="lang en">{site.hoursConsultEn}</span></dd>
+        </div>
+        <div>
+          <dt><span class="lang ko">가까운 출구</span><span class="lang en">Nearest exit</span></dt>
+          <dd><span class="lang ko">{site.stationKo}, {site.stationMeters}</span><span class="lang en">{site.stationEn}, {site.stationMeters}</span></dd>
+        </div>
+      </dl>
+      <p class="hint" style="margin-top:1rem">
+        <span class="lang ko">머리말의 왕관 문장은 생일 현수막과 간판의 문장을 따라 다시 그린 SVG입니다. 원본 파일은 따로 공개되어 있지 않습니다.</span>
+        <span class="lang en">The crown in the header is an SVG redrawn from the birthday banner and the sign. A separate logo file was not published.</span>
+      </p>
+    </div>
+  </section>
 </Base>

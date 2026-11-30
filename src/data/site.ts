@@ -6,19 +6,25 @@ export const site = {
   phoneTel: "tel:+82222364100",
   phoneSchema: "+82-2-2236-4100",
   postalCode: "04590",
-  streetKo: "서울특별시 중구 다산로22길 14, 명진빌딩 1–3층",
+  streetKo: "서울특별시 중구 다산로22길 14, 1–3층",
   lotKo: "신당동 333-7",
-  streetEn: "Myungjin Building 1–3F, 14 Dasan-ro 22-gil, Sindang-dong, Jung-gu, Seoul 04590",
+  streetEn: "Floors 1–3, 14 Dasan-ro 22-gil, Sindang-dong, Jung-gu, Seoul",
   lat: 37.5574,
   lng: 127.01306,
+  hoursOpen: "09:00–19:30",
+  hoursConsult: "평일 09:00–16:30",
+  hoursConsultEn: "Weekdays 09:00–16:30",
+  stationKo: "청구역 3번 출구",
+  stationEn: "Cheonggu Station, exit 3",
+  stationMeters: "353m",
   blog: "https://blog.naver.com/blendenglish",
-  kakao: "https://pf.kakao.com/_placeholder",
-  naverBooking: "https://booking.naver.com/",
-  talkTalk: "https://talk.naver.com/",
-  naverMap:
-    "https://map.naver.com/p/search/" +
-    encodeURIComponent("서울특별시 중구 다산로22길 14 블렌딩어학원"),
-  kakaoMap: "https://map.kakao.com/link/to/블렌딩어학원,37.55740,127.01306",
+  blogMobile: "https://m.blog.naver.com/blendenglish",
+  booking: "https://naver.me/xvCDoyAa",
+  bookingHome: "https://m.booking.naver.com/booking/6/bizes/1736171",
+  talk: "https://talk.naver.com/w2seikm",
+  place: "https://m.place.naver.com/place/1253618548/home",
+  naverMap: "https://map.naver.com/p/entry/place/1253618548",
+  kakaoMap: "https://place.map.kakao.com/1593436506",
   googleDir:
     "https://www.google.com/maps/dir/?api=1&destination=37.55740,127.01306&travelmode=walking",
   mapEmbed: "https://maps.google.com/maps?q=37.55740,127.01306&z=16&hl=ko&output=embed",
@@ -26,24 +32,69 @@ export const site = {
 } as const;
 
 export const ages = [
-  { value: "5", ko: "5세", en: "Age 5", markKo: "5세", markEn: "5", id: "age-5" },
-  { value: "6", ko: "6세", en: "Age 6", markKo: "6세", markEn: "6", id: "age-6" },
-  { value: "7", ko: "7세", en: "Age 7", markKo: "7세", markEn: "7", id: "age-7" },
-  { value: "elem", ko: "초등", en: "Elementary", markKo: "초등", markEn: "Elem", id: "age-elem" },
+  { value: "5", ko: "5세", en: "Age 5", id: "age-5" },
+  { value: "6", ko: "6세", en: "Age 6", id: "age-6" },
+  { value: "7", ko: "7세", en: "Age 7", id: "age-7" },
+  { value: "elem", ko: "초등", en: "Elementary", id: "age-elem" },
 ] as const;
 
 export const nav = [
   { href: "/about", ko: "소개", en: "About" },
   { href: "/programs", ko: "프로그램", en: "Programs" },
-  { href: "/debate", ko: "토론", en: "Debate" },
-  { href: "/teachers", ko: "교사", en: "Teachers" },
+  { href: "/journal", ko: "소식", en: "Journal" },
   { href: "/visit", ko: "오시는 길", en: "Visit" },
   { href: "/faq", ko: "질문", en: "FAQ" },
 ] as const;
 
 export const footerNav = [
   ...nav,
-  { href: "/consult", ko: "상담 예약", en: "Consult" },
+  { href: "/consult", ko: "입학 상담", en: "Admissions" },
+  { href: "/teachers", ko: "교실", en: "Rooms" },
 ] as const;
 
-export type NavItem = (typeof nav)[number];
+export const posts = [
+  {
+    href: "https://blog.naver.com/blendenglish/224449953281",
+    date: "2026.10.22",
+    titleKo: "블렌딩의 생일파티는 다릅니다.",
+    titleEn: "Blend’s birthday party is different.",
+    image: "/media/party.jpg",
+    altKo: "10월 생일상. 선생님이 만든 케이크와 음식. 아이 얼굴은 없습니다.",
+    altEn: "October birthday table. Cakes and food the teachers made. No children’s faces.",
+    dekKo: "매달 한 번. 케이터링 대신 선생님들이 음식과 케이크를 직접 준비합니다.",
+    dekEn: "Once a month. Teachers cook the food and bake the cake themselves.",
+  },
+  {
+    href: "https://blog.naver.com/blendenglish/224429248595",
+    date: "2026.10.02",
+    titleKo: "2027학년도 입학설명회 및 입학상담",
+    titleEn: "2027 admissions talk and consult",
+    image: "/media/reception.jpg",
+    altKo: "안내 데스크와 원장실. 설명회 포스터의 아이 사진은 쓰지 않았습니다.",
+    altEn: "Front desk and the director’s room. The admissions poster’s photo of children is not used.",
+    dekKo: "5·6·7세 정규반. 예약은 네이버 예약, 마감이면 전화.",
+    dekEn: "Regular classes for ages 5, 6, and 7. Book on Naver; call if the slots are full.",
+  },
+  {
+    href: "https://blog.naver.com/blendenglish/224429065817",
+    date: "2026.10.02",
+    titleKo: "Halloween Party One Day Class",
+    titleEn: "Halloween Party one-day class",
+    image: "/media/halloween.jpg",
+    altKo: "2026년 10월 31일 할로윈 원데이 클래스 초대장.",
+    altEn: "Invitation for the 31 October 2026 Halloween one-day class.",
+    dekKo: "10월 31일 토요일, 재원생이 아니어도 신청할 수 있었던 체험수업.",
+    dekEn: "A Saturday 31 October trial day, open to children who were not yet enrolled.",
+  },
+  {
+    href: "https://blog.naver.com/blendenglish/224428579068",
+    date: "2026.10.01",
+    titleKo: "블렌딩 어학원을 소개합니다",
+    titleEn: "Introducing Blend English Institute",
+    image: "/media/watercolor.jpg",
+    altKo: "학원이 올린 건물 그림과 BLEND 워드마크.",
+    altEn: "The school’s own drawing of the building and the BLEND wordmark.",
+    dekKo: "운영 09:00–19:30, 상담 09:00–16:30, 청구역 3번 출구.",
+    dekEn: "Open 09:00–19:30, consults 09:00–16:30, Cheonggu Station exit 3.",
+  },
+] as const;

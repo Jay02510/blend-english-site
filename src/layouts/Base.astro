@@ -1,8 +1,8 @@
 ---
 import "@fontsource/pretendard/400.css";
 import "@fontsource/pretendard/700.css";
-import "@fontsource/bricolage-grotesque/latin-600.css";
-import "@fontsource/bricolage-grotesque/latin-700.css";
+import "@fontsource/noto-serif-kr/korean-600.css";
+import "@fontsource/noto-serif-kr/latin-600.css";
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -20,7 +20,7 @@ interface Props {
 const { title, titleEn, description } = Astro.props;
 const origin = Astro.site ?? new URL("https://blendenglish.example");
 const canonical = new URL(Astro.url.pathname, origin);
-const image = new URL("/og.png", origin);
+const image = new URL("/media/building.jpg", origin);
 const schoolId = new URL("/#school", origin).href;
 
 const jsonLd = {
@@ -34,8 +34,8 @@ const jsonLd = {
       description,
       url: origin.href,
       telephone: site.phoneSchema,
-      image: image.href,
-      logo: new URL("/favicon.svg", origin).href,
+      image: new URL("/media/building.jpg", origin).href,
+      logo: new URL("/logo.svg", origin).href,
       address: {
         "@type": "PostalAddress",
         streetAddress: "다산로22길 14, 명진빌딩 1-3층",
@@ -49,13 +49,14 @@ const jsonLd = {
         latitude: site.lat,
         longitude: site.lng,
       },
-      hasMap: site.naverMap,
+      hasMap: site.place,
       areaServed: [
+        { "@type": "Place", name: "청구역" },
         { "@type": "Place", name: "약수역" },
         { "@type": "Place", name: "신당동" },
         { "@type": "AdministrativeArea", name: "서울특별시 중구" },
       ],
-      sameAs: [site.blog],
+      sameAs: [site.blog, site.place],
       employee: {
         "@type": "Person",
         name: site.director,
@@ -173,12 +174,12 @@ const jsonLd = {
     <dialog id="placeholder-dialog" aria-labelledby="placeholder-heading">
       <p class="stamp"><span class="lang ko">샘플</span><span class="lang en">SAMPLE</span></p>
       <h2 id="placeholder-heading">
-        <span class="lang ko">주소 연결 전</span><span class="lang en">Link not connected yet</span>
+        <span class="lang ko">준비 중</span><span class="lang en">Not published yet</span>
       </h2>
       <p id="placeholder-name"></p>
       <p>
-        <span class="lang ko">버튼은 완성되어 있습니다. 카카오톡 채널, 네이버 예약, 톡톡의 실제 주소로 바꾸면 바로 연결됩니다. 전화와 블로그는 이미 실제 주소입니다.</span>
-        <span class="lang en">The button is ready. Swap in the real KakaoTalk channel, Naver Booking, or TalkTalk address and it will connect. The phone number and the blog are already live.</span>
+        <span class="lang ko">이 채널의 공개 주소를 찾지 못했습니다. 네이버 블로그, 네이버 예약, 톡톡, 전화는 이미 연결됩니다.</span>
+        <span class="lang en">No public address was found for this channel. The Naver blog, Naver Booking, TalkTalk, and the phone already connect.</span>
       </p>
       <div class="inline-actions">
         <a class="btn line" id="placeholder-open" href="#" target="_blank" rel="noopener noreferrer nofollow">

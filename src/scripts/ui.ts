@@ -162,16 +162,23 @@ document.querySelectorAll<HTMLButtonElement>("[data-clip]").forEach((btn) => {
 });
 
 const placeholder = document.querySelector<HTMLDialogElement>("#placeholder-dialog");
-document.querySelectorAll<HTMLAnchorElement>("[data-placeholder]").forEach((link) => {
-  link.addEventListener("click", (event) => {
+document.querySelectorAll<HTMLElement>("[data-placeholder]").forEach((el) => {
+  el.addEventListener("click", (event) => {
     event.preventDefault();
     const name = placeholder?.querySelector("#placeholder-name");
     const open = placeholder?.querySelector<HTMLAnchorElement>("#placeholder-open");
     if (name) {
       name.textContent =
-        (lang() === "en" ? link.dataset.placeholderEn : link.dataset.placeholderKo) || "";
+        (lang() === "en" ? el.dataset.placeholderEn : el.dataset.placeholderKo) || "";
     }
-    if (open) open.href = link.href;
+    if (open) {
+      if (el instanceof HTMLAnchorElement && el.getAttribute("href")) {
+        open.hidden = false;
+        open.href = el.href;
+      } else {
+        open.hidden = true;
+      }
+    }
     placeholder?.showModal();
   });
 });
