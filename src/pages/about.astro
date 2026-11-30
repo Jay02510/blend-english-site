@@ -1,0 +1,91 @@
+---
+import Base from "../layouts/Base.astro";
+import Close from "../components/Close.astro";
+import { site } from "../data/site";
+
+const title = "원장 인사 | 블렌딩어학원 신현아";
+const titleEn = "From the director | Blend English Institute";
+const description =
+  "약수역 신당동 블렌딩어학원 원장 신현아. 학습식 영어유치부와 초등부, 원어민·바이링구얼 교사 2인 수업. 데모 페이지의 인사는 자리표시자입니다.";
+---
+
+<Base title={title} titleEn={titleEn} description={description}>
+  <header class="page-hero">
+    <div class="wrap">
+      <h1>
+        <span class="lang ko">{site.director} 원장</span>
+        <span class="lang en">Director {site.director}</span>
+      </h1>
+      <p class="lede">
+        <span class="lang ko">약수역 신당동, 명진빌딩 1–3층. 아래 인사는 데모용 자리표시자이고, 원장님의 글로 교체합니다.</span>
+        <span class="lang en">Yaksu, Sindang-dong, floors 1–3 of Myungjin Building. The letter below is a demo placeholder and will be replaced with the director’s own words.</span>
+      </p>
+    </div>
+  </header>
+
+  <section class="block">
+    <div class="wrap letters">
+      <article class="letter">
+        <p class="stamp"><span class="lang ko">샘플</span><span class="lang en">SAMPLE</span></p>
+        <h2>
+          <span class="lang ko">원장 인사 — 자리표시자</span>
+          <span class="lang en">Director’s letter — placeholder</span>
+        </h2>
+        <p>
+          <span class="lang ko">이 문단은 샘플입니다. 신현아 원장님이 쓰신 인사가 이 자리에 들어갑니다. 경력과 개인적인 문장은 지어 넣지 않았습니다.</span>
+          <span class="lang en">This paragraph is a sample. Director Shin Hyun-a’s own greeting replaces it. No career story was invented for the demo.</span>
+        </p>
+        <p>
+          <span class="lang ko">공개된 사실만 적으면 이렇습니다. 서울 중구 다산로22길 14에서 5·6·7세 학습식 영어유치부와 초등부를 운영하고, 반마다 원어민 교사와 바이링구얼 교사가 읽기, 쓰기, 말하기, 토론을 함께 맡습니다.</span>
+          <span class="lang en">The public facts, and only those: at 14 Dasan-ro 22-gil in Jung-gu, the school runs a learning-style English kindergarten for ages 5, 6, and 7, plus elementary. Each class has one native teacher and one bilingual teacher for reading, writing, speaking, and debate.</span>
+        </p>
+        <p class="letter-meta">
+          <span class="lang ko">— 샘플 문장. 원장님의 서명이 아닙니다.</span>
+          <span class="lang en">— Sample sentences. Not the director’s signature.</span>
+        </p>
+      </article>
+      <div>
+        <h2>
+          <span class="lang ko">알려진 사실</span>
+          <span class="lang en">What is public</span>
+        </h2>
+        <dl class="facts">
+          <div>
+            <dt><span class="lang ko">원장</span><span class="lang en">Director</span></dt>
+            <dd>{site.director}</dd>
+          </div>
+          <div>
+            <dt><span class="lang ko">주소</span><span class="lang en">Address</span></dt>
+            <dd>
+              <span class="lang ko">{site.streetKo} ({site.lotKo})</span>
+              <span class="lang en">{site.streetEn}</span>
+            </dd>
+          </div>
+          <div>
+            <dt><span class="lang ko">전화</span><span class="lang en">Phone</span></dt>
+            <dd><a class="phone" href={site.phoneTel}>{site.phoneDisplay}</a></dd>
+          </div>
+          <div>
+            <dt><span class="lang ko">대상</span><span class="lang en">Ages</span></dt>
+            <dd>
+              <span class="lang ko">학습식 영어유치부 5·6·7세, 초등부</span>
+              <span class="lang en">Kindergarten ages 5, 6, 7, and elementary</span>
+            </dd>
+          </div>
+          <div>
+            <dt><span class="lang ko">수업</span><span class="lang en">Classroom</span></dt>
+            <dd>
+              <span class="lang ko">반마다 원어민 교사 1명, 바이링구얼 교사 1명</span>
+              <span class="lang en">One native teacher and one bilingual teacher per class</span>
+            </dd>
+          </div>
+          <div>
+            <dt><span class="lang ko">블로그</span><span class="lang en">Blog</span></dt>
+            <dd><a href={site.blog} target="_blank" rel="noopener noreferrer">blog.naver.com/blendenglish</a></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+  <Close />
+</Base>

@@ -1,0 +1,199 @@
+---
+import "@fontsource/pretendard/400.css";
+import "@fontsource/pretendard/700.css";
+import "@fontsource/bricolage-grotesque/latin-600.css";
+import "@fontsource/bricolage-grotesque/latin-700.css";
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import BottomBar from "../components/BottomBar.astro";
+import NavLinks from "../components/NavLinks.astro";
+import Icon from "../components/Icon.astro";
+import { nav, site } from "../data/site";
+
+interface Props {
+  title: string;
+  titleEn: string;
+  description: string;
+}
+
+const { title, titleEn, description } = Astro.props;
+const origin = Astro.site ?? new URL("https://blendenglish.example");
+const canonical = new URL(Astro.url.pathname, origin);
+const image = new URL("/og.png", origin);
+const schoolId = new URL("/#school", origin).href;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["EducationalOrganization", "LocalBusiness"],
+      "@id": schoolId,
+      name: site.nameKo,
+      alternateName: [site.nameEn, "Blend English Institute"],
+      description,
+      url: origin.href,
+      telephone: site.phoneSchema,
+      image: image.href,
+      logo: new URL("/favicon.svg", origin).href,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "다산로22길 14, 명진빌딩 1-3층",
+        addressLocality: "중구",
+        addressRegion: "서울특별시",
+        postalCode: site.postalCode,
+        addressCountry: "KR",
+      },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: site.lat,
+        longitude: site.lng,
+      },
+      hasMap: site.naverMap,
+      areaServed: [
+        { "@type": "Place", name: "약수역" },
+        { "@type": "Place", name: "신당동" },
+        { "@type": "AdministrativeArea", name: "서울특별시 중구" },
+      ],
+      sameAs: [site.blog],
+      employee: {
+        "@type": "Person",
+        name: site.director,
+        jobTitle: "원장",
+      },
+      knowsLanguage: ["ko", "en"],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "블렌딩어학원 프로그램",
+        itemListElement: [
+          { "@type": "Offer", itemOffered: { "@type": "Course", name: "학습식 영어유치부 5세", provider: { "@id": schoolId } } },
+          { "@type": "Offer", itemOffered: { "@type": "Course", name: "학습식 영어유치부 6세", provider: { "@id": schoolId } } },
+          { "@type": "Offer", itemOffered: { "@type": "Course", name: "학습식 영어유치부 7세", provider: { "@id": schoolId } } },
+          { "@type": "Offer", itemOffered: { "@type": "Course", name: "초등 영어", provider: { "@id": schoolId } } },
+        ],
+      },
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${canonical.href}#webpage`,
+      url: canonical.href,
+      name: title,
+      description,
+      inLanguage: "ko",
+      isPartOf: { "@id": schoolId },
+      about: { "@id": schoolId },
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="ko" data-title-ko={title} data-title-en={titleEn}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      (function () {
+        try {
+          if (localStorage.getItem("blend-lang") === "en") document.documentElement.lang = "en";
+        } catch (e) {}
+      })();
+    </script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content="약수역 영어학원, 신당동 영어유치원, 중구 영어학원, 블렌딩어학원, 학습식 영어유치부, 약수 영어유치원, 신당동 영어학원" />
+    <meta name="naver-site-verification" content={site.naverVerification} />
+    <meta name="geo.region" content="KR-11" />
+    <meta name="geo.placename" content="서울특별시 중구 신당동" />
+    <meta name="geo.position" content={`${site.lat};${site.lng}`} />
+    <meta name="ICBM" content={`${site.lat}, ${site.lng}`} />
+    <meta name="theme-color" content="#0C2230" />
+    <meta name="format-detection" content="telephone=yes" />
+    <link rel="canonical" href={canonical.href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:site_name" content={site.nameKo} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={image.href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="블렌딩어학원, 약수역 신당동 영어학원" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image.href} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")} />
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      <span class="lang ko">본문으로</span><span class="lang en">Skip to content</span>
+    </a>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <BottomBar />
+
+    <dialog id="nav-dialog" aria-labelledby="menu-title">
+      <div class="dialog-top">
+        <p id="menu-title" class="wordmark" translate="no">BLEND</p>
+        <form method="dialog">
+          <button class="icon-btn on-paper" type="submit">
+            <Icon name="close" />
+            <span class="sr lang ko">닫기</span>
+            <span class="sr lang en">Close</span>
+          </button>
+        </form>
+      </div>
+      <NavLinks class="menu-links" items={[...nav, { href: "/consult", ko: "상담 예약", en: "Book a consult" }]} />
+    </dialog>
+
+    <dialog id="clip-dialog" aria-labelledby="clip-heading">
+      <p class="stamp"><span class="lang ko">샘플</span><span class="lang en">SAMPLE</span></p>
+      <h2 id="clip-heading">
+        <span class="lang ko">영상 준비 중</span><span class="lang en">Video coming soon</span>
+      </h2>
+      <p id="clip-name"></p>
+      <p>
+        <span class="lang ko">이 칸은 실제 수업 영상으로 바뀝니다. 데모에는 학생 얼굴을 넣지 않았습니다.</span>
+        <span class="lang en">This frame will be replaced with a real class video. No child’s face is used in the demo.</span>
+      </p>
+      <form method="dialog" class="inline-actions">
+        <button class="btn dusk" type="submit">
+          <span class="lang ko">닫기</span><span class="lang en">Close</span>
+        </button>
+      </form>
+    </dialog>
+
+    <dialog id="placeholder-dialog" aria-labelledby="placeholder-heading">
+      <p class="stamp"><span class="lang ko">샘플</span><span class="lang en">SAMPLE</span></p>
+      <h2 id="placeholder-heading">
+        <span class="lang ko">주소 연결 전</span><span class="lang en">Link not connected yet</span>
+      </h2>
+      <p id="placeholder-name"></p>
+      <p>
+        <span class="lang ko">버튼은 완성되어 있습니다. 카카오톡 채널, 네이버 예약, 톡톡의 실제 주소로 바꾸면 바로 연결됩니다. 전화와 블로그는 이미 실제 주소입니다.</span>
+        <span class="lang en">The button is ready. Swap in the real KakaoTalk channel, Naver Booking, or TalkTalk address and it will connect. The phone number and the blog are already live.</span>
+      </p>
+      <div class="inline-actions">
+        <a class="btn line" id="placeholder-open" href="#" target="_blank" rel="noopener noreferrer nofollow">
+          <span class="lang ko">자리표시자 주소 열기</span><span class="lang en">Open placeholder URL</span>
+        </a>
+        <form method="dialog">
+          <button class="btn dusk" type="submit">
+            <span class="lang ko">닫기</span><span class="lang en">Close</span>
+          </button>
+        </form>
+      </div>
+    </dialog>
+
+    <script>
+      import "../scripts/ui.ts";
+    </script>
+  </body>
+</html>

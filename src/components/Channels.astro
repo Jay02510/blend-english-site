@@ -1,0 +1,56 @@
+---
+import { site } from "../data/site";
+---
+
+<ul class="channel-list">
+  <li>
+    <a class="btn honey phone" href={site.phoneTel}>
+      <span class="lang ko">전화 {site.phoneDisplay}</span>
+      <span class="lang en">Call {site.phoneDisplay}</span>
+    </a>
+  </li>
+  <li>
+    <a
+      class="btn kakao"
+      href={site.kakao}
+      data-placeholder
+      data-placeholder-ko="카카오톡 채널"
+      data-placeholder-en="KakaoTalk channel"
+      target="_blank"
+      rel="noopener noreferrer nofollow"
+    >
+      <span class="lang ko">카카오톡 채널</span><span class="lang en">KakaoTalk channel</span>
+    </a>
+  </li>
+  <li>
+    <a
+      class="btn dusk"
+      href={site.naverBooking}
+      data-placeholder
+      data-placeholder-ko="네이버 예약"
+      data-placeholder-en="Naver Booking"
+      target="_blank"
+      rel="noopener noreferrer nofollow"
+    >
+      <span class="lang ko">네이버 예약</span><span class="lang en">Naver Booking</span>
+    </a>
+  </li>
+  <li>
+    <a
+      class="btn paper"
+      href={site.talkTalk}
+      data-placeholder
+      data-placeholder-ko="네이버 톡톡"
+      data-placeholder-en="Naver TalkTalk"
+      target="_blank"
+      rel="noopener noreferrer nofollow"
+    >
+      <span class="lang ko">네이버 톡톡</span><span class="lang en">Naver TalkTalk</span>
+    </a>
+  </li>
+  <li>
+    <a class="btn line" href={site.blog} target="_blank" rel="noopener noreferrer">
+      <span class="lang ko">네이버 블로그</span><span class="lang en">Naver blog</span>
+    </a>
+  </li>
+</ul>

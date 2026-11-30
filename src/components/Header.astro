@@ -1,0 +1,29 @@
+---
+import NavLinks from "./NavLinks.astro";
+import Icon from "./Icon.astro";
+---
+
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="/">
+      <span class="wordmark" translate="no">BLEND</span>
+      <span class="brand-sub lang ko">블렌딩어학원</span>
+      <span class="brand-sub lang en">English Institute</span>
+    </a>
+    <NavLinks class="nav-desktop" />
+    <div class="header-tools">
+      <div class="lang-toggle" role="group" aria-label="언어 Language">
+        <button type="button" data-set-lang="ko" aria-pressed="true">KO</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn honey header-cta" href="/consult">
+        <span class="lang ko">상담 예약</span><span class="lang en">Book a consult</span>
+      </a>
+      <button class="icon-btn nav-open" id="nav-open" type="button" aria-expanded="false" aria-controls="nav-dialog">
+        <Icon name="menu" />
+        <span class="sr lang ko">메뉴</span>
+        <span class="sr lang en">Menu</span>
+      </button>
+    </div>
+  </div>
+</header>

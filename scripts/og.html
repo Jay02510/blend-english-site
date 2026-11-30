@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: Pretendard;
+        src: url("../node_modules/@fontsource/pretendard/files/pretendard-latin-700-normal.woff2") format("woff2");
+        font-weight: 700;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Bricolage Grotesque";
+        src: url("../node_modules/@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-700-normal.woff2") format("woff2");
+        font-weight: 700;
+        font-display: block;
+      }
+      html, body { margin: 0; width: 1200px; height: 630px; }
+      body {
+        background: #0c2230;
+        color: #f3eee6;
+        font-family: Pretendard, sans-serif;
+        display: grid;
+        grid-template-rows: 1fr auto;
+      }
+      .glass {
+        background: #143044;
+        margin: 28px 28px 0;
+        padding: 56px 64px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .mark {
+        font-family: "Bricolage Grotesque", Pretendard, sans-serif;
+        font-size: 28px;
+        letter-spacing: -0.03em;
+      }
+      h1 {
+        margin: 0;
+        font-size: 84px;
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        font-weight: 700;
+      }
+      p { margin: 18px 0 0; font-size: 28px; color: #d5e2ea; font-weight: 400; }
+      .sill {
+        background: #e3a227;
+        color: #14202b;
+        margin: 0 28px 28px;
+        padding: 22px 64px;
+        font-size: 28px;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="glass">
+      <div class="mark">BLEND · 블렌딩어학원</div>
+      <div>
+        <h1>두 선생님이<br />한 교실에서.</h1>
+        <p>약수역 신당동 · 5·6·7세 학습식 영어유치부 · 초등</p>
+      </div>
+    </div>
+    <div class="sill">상담 예약 · 02-2236-4100 · 수강료는 상담 시 안내</div>
+  </body>
+</html>

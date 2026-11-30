@@ -1,0 +1,27 @@
+---
+import { nav } from "../data/site";
+
+interface LinkItem {
+  href: string;
+  ko: string;
+  en: string;
+}
+
+interface Props {
+  items?: readonly LinkItem[];
+  class?: string;
+}
+
+const items = Astro.props.items ?? nav;
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+
+<div class={Astro.props.class}>
+  {
+    items.map((item) => (
+      <a href={item.href} aria-current={path === item.href ? "page" : undefined}>
+        <span class="lang ko">{item.ko}</span><span class="lang en">{item.en}</span>
+      </a>
+    ))
+  }
+</div>

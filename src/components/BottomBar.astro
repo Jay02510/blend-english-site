@@ -1,0 +1,26 @@
+---
+import Icon from "./Icon.astro";
+import { site } from "../data/site";
+---
+
+<nav class="dock" aria-label="빠른 연락 Quick contact">
+  <a href={site.phoneTel}>
+    <Icon name="phone" />
+    <span class="lang ko">전화</span><span class="lang en">Call</span>
+  </a>
+  <a
+    href={site.kakao}
+    data-placeholder
+    data-placeholder-ko="카카오톡 채널"
+    data-placeholder-en="KakaoTalk channel"
+    target="_blank"
+    rel="noopener noreferrer nofollow"
+  >
+    <Icon name="chat" />
+    <span class="lang ko">카카오톡</span><span class="lang en">KakaoTalk</span>
+  </a>
+  <a href="/consult">
+    <Icon name="cal" />
+    <span class="lang ko">상담예약</span><span class="lang en">Consult</span>
+  </a>
+</nav>

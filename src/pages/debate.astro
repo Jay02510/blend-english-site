@@ -1,0 +1,112 @@
+---
+import Base from "../layouts/Base.astro";
+import Close from "../components/Close.astro";
+import Icon from "../components/Icon.astro";
+
+const title = "영어 토론 Debate | 약수역 블렌딩어학원";
+const titleEn = "English debate | Blend English Institute, Yaksu";
+const description =
+  "블렌딩어학원의 네 번째 축, Debate. 이유를 대고 듣고 되묻는 영어. 약수역 신당동 5·6·7세와 초등. 수업 영상은 준비 중이며 데모에는 학생 얼굴을 넣지 않았습니다.";
+
+const clips = [
+  {
+    className: "frame-a",
+    ko: "의견 말하기",
+    en: "Stating an opinion",
+    bodyKo: "자기 쪽을 먼저 말로 꺼내는 연습입니다.",
+    bodyEn: "Practice saying which side you are on.",
+  },
+  {
+    className: "frame-b",
+    ko: "이유 대기",
+    en: "Giving a reason",
+    bodyKo: "말한 뒤에 이유를 한 문장 붙입니다.",
+    bodyEn: "After the opinion, one sentence of why.",
+  },
+  {
+    className: "frame-c",
+    ko: "듣고 되묻기",
+    en: "Listening, then asking",
+    bodyKo: "다른 말을 듣고, 되묻는 것으로 끝냅니다.",
+    bodyEn: "Hear the other side, then ask something back.",
+  },
+];
+---
+
+<Base title={title} titleEn={titleEn} description={description}>
+  <header class="page-hero">
+    <div class="wrap">
+      <h1>
+        <span class="lang ko">이유를 대고<br />말하는 영어.</span>
+        <span class="lang en">English with<br />a reason attached.</span>
+      </h1>
+      <p class="lede">
+        <span class="lang ko">토론은 Reading, Writing, Speaking 옆의 네 번째 축입니다. 유치부부터 초등까지 있고, 나이마다 깊이는 상담에서 안내합니다. 대회 실적 같은 숫자는 이 데모에 없습니다.</span>
+        <span class="lang en">Debate sits beside reading, writing, and speaking. It runs from the kindergarten years through elementary. How deep it goes at each age is explained in a consult. This demo claims no trophies.</span>
+      </p>
+    </div>
+  </header>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>
+        <span class="lang ko">영상은 아직 빈칸입니다.</span>
+        <span class="lang en">The videos are still empty frames.</span>
+      </h2>
+      <p class="prose">
+        <span class="lang ko">재생을 눌러도 수업 영상은 나오지 않습니다. 실제 장면을 받으면 이 프레임에 넣습니다. 학생 얼굴은 데모에 사용하지 않았습니다.</span>
+        <span class="lang en">Pressing play does not start a class video. Real footage replaces the frame when the school provides it. No student’s face is used here.</span>
+      </p>
+      <div class="film" style="margin-top: 1.25rem">
+        {
+          clips.map((clip) => (
+            <article class={`frame ${clip.className}`}>
+              <div class="frame-art" aria-hidden="true">
+                <span class="a1" />
+                <span class="a2" />
+                <span class="a3" />
+              </div>
+              <button type="button" data-clip data-clip-ko={clip.ko} data-clip-en={clip.en}>
+                <span class="play"><Icon name="play" /></span>
+                <span class="frame-title">
+                  <span class="lang ko">{clip.ko}</span>
+                  <span class="lang en">{clip.en}</span>
+                </span>
+                <span class="badge">
+                  <span class="lang ko">영상 준비 중</span>
+                  <span class="lang en">Video coming soon</span>
+                </span>
+              </button>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="block dusk">
+    <div class="wrap">
+      <h2>
+        <span class="lang ko">세 장면으로 나눈 이유</span>
+        <span class="lang en">Why three scenes</span>
+      </h2>
+      <div class="trio">
+        {
+          clips.map((clip) => (
+            <div>
+              <h3>
+                <span class="lang ko">{clip.ko}</span>
+                <span class="lang en">{clip.en}</span>
+              </h3>
+              <p>
+                <span class="lang ko">{clip.bodyKo}</span>
+                <span class="lang en">{clip.bodyEn}</span>
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <Close />
+</Base>

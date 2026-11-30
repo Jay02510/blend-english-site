@@ -1,0 +1,61 @@
+---
+import Base from "../layouts/Base.astro";
+import Close from "../components/Close.astro";
+
+const title = "교사 | 블렌딩어학원 원어민 · 바이링구얼";
+const titleEn = "Teachers | Blend English Institute";
+const description =
+  "블렌딩어학원은 반마다 원어민 교사 1명과 바이링구얼 교사 1명이 함께합니다. 약수역 신당동. 데모의 교사 칸은 사진 준비 중이며 이름을 지어 넣지 않았습니다.";
+
+const frames = [
+  { ko: "원어민 교사", en: "Native teacher" },
+  { ko: "바이링구얼 교사", en: "Bilingual teacher" },
+  { ko: "원어민 교사", en: "Native teacher" },
+  { ko: "바이링구얼 교사", en: "Bilingual teacher" },
+];
+---
+
+<Base title={title} titleEn={titleEn} description={description}>
+  <header class="page-hero">
+    <div class="wrap">
+      <h1>
+        <span class="lang ko">반마다<br />선생님 두 분.</span>
+        <span class="lang en">Two teachers<br />in every class.</span>
+      </h1>
+      <p class="lede">
+        <span class="lang ko">원어민 교사 한 명과 바이링구얼 교사 한 명. 이름과 얼굴은 원에서 받아 채웁니다. 데모에는 사람을 지어 넣지 않았습니다.</span>
+        <span class="lang en">One native teacher and one bilingual teacher. Names and faces will come from the school. This demo does not invent people.</span>
+      </p>
+    </div>
+  </header>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>
+        <span class="lang ko">사진 준비 중</span>
+        <span class="lang en">Photos coming soon</span>
+      </h2>
+      <p class="prose">
+        <span class="lang ko">아래 네 칸은 걸 자리입니다. 역할만 적혀 있고, 성함은 비어 있습니다.</span>
+        <span class="lang en">These four frames are hooks on a wall. They name a role and leave the person blank.</span>
+      </p>
+      <div class="mats">
+        {
+          frames.map((frame) => (
+            <article class="portrait">
+              <p class="badge">
+                <span class="lang ko">사진 준비 중</span>
+                <span class="lang en">Photo coming soon</span>
+              </p>
+              <strong>
+                <span class="lang ko">{frame.ko}</span>
+                <span class="lang en">{frame.en}</span>
+              </strong>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <Close />
+</Base>

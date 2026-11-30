@@ -1,0 +1,128 @@
+---
+import Base from "../layouts/Base.astro";
+import Pillars from "../components/Pillars.astro";
+import { ages, site } from "../data/site";
+
+const title = "신당동 영어유치원 · 초등 영어 | 중구 블렌딩어학원";
+const titleEn = "Sindang-dong English kindergarten and elementary | Blend";
+const description =
+  "중구 신당동 영어유치원, 블렌딩어학원 학습식 영어유치부 5·6·7세와 초등부. 읽기·쓰기·말하기·토론. 약수역 인근. 수강료는 상담 시 안내. 02-2236-4100.";
+
+const rows = [
+  {
+    ...ages[0],
+    nameKo: "학습식 영어유치부",
+    nameEn: "Learning-style kindergarten",
+    bodyKo: "다섯 살의 속도로 읽기, 쓰기, 말하기, 토론을 시작합니다. 교재와 하루 일과는 상담에서 안내합니다.",
+    bodyEn: "Age 5 starts reading, writing, speaking, and debate at a five-year-old pace. Materials and the shape of the day are explained in a consult.",
+  },
+  {
+    ...ages[1],
+    nameKo: "학습식 영어유치부",
+    nameEn: "Learning-style kindergarten",
+    bodyKo: "여섯 살도 같은 네 축입니다. 깊이만 달라지고, 반마다 원어민 교사와 바이링구얼 교사가 함께합니다.",
+    bodyEn: "Age 6 keeps the same four strands. Only the depth changes. Each class still has one native teacher and one bilingual teacher.",
+  },
+  {
+    ...ages[2],
+    nameKo: "학습식 영어유치부",
+    nameEn: "Learning-style kindergarten",
+    bodyKo: "일곱 살은 유치부의 마지막 해입니다. 초등으로 이어지는 읽기와 쓰기를 상담에서 구체적으로 들으실 수 있습니다.",
+    bodyEn: "Age 7 is the last kindergarten year. The consult is where you hear how reading and writing carry into elementary school.",
+  },
+  {
+    ...ages[3],
+    nameKo: "초등 영어",
+    nameEn: "Elementary English",
+    bodyKo: "초등부는 학원 수업입니다. 읽고, 쓰고, 말하고, 이유를 대며 토론합니다. 학년별 시간표는 상담 시 안내합니다.",
+    bodyEn: "Elementary classes are academy lessons: read, write, speak, and debate with a reason. The timetable by grade is shared at the consult.",
+  },
+];
+---
+
+<Base title={title} titleEn={titleEn} description={description}>
+  <header class="page-hero">
+    <div class="wrap">
+      <h1>
+        <span class="lang ko">신당동에서,<br />5세부터 초등까지.</span>
+        <span class="lang en">Sindang-dong.<br />From age 5 through elementary.</span>
+      </h1>
+      <p class="lede">
+        <span class="lang ko">학습식 영어유치부(학원 과정)와 초등 영어. 축은 읽기, 쓰기, 말하기, 토론이고, 수강료는 상담 시 안내합니다.</span>
+        <span class="lang en">A learning-style English kindergarten, run as an academy, plus elementary English. The strands are reading, writing, speaking, and debate. Tuition is shared at the consult.</span>
+      </p>
+      <nav class="age-jump" aria-label="나이로 이동">
+        {
+          ages.map((age) => (
+            <a href={`#${age.id}`}>
+              <span class="lang ko">{age.ko}</span>
+              <span class="lang en">{age.en}</span>
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+  </header>
+
+  <div class="age-list">
+    <div class="wrap">
+      {
+        rows.map((row) => (
+          <article class="age-row" id={row.id}>
+            <h2>
+              <span class="lang ko">
+                <span class="age-num">{row.markKo}</span>
+                <span class="age-name">{row.nameKo}</span>
+              </span>
+              <span class="lang en">
+                <span class="age-num">{row.markEn}</span>
+                <span class="age-name">{row.nameEn}</span>
+              </span>
+            </h2>
+            <p>
+              <span class="lang ko">{row.bodyKo}</span>
+              <span class="lang en">{row.bodyEn}</span>
+            </p>
+            <a class="btn dusk" href={`/consult?age=${row.value}`}>
+              <span class="lang ko">이 나이로 상담</span>
+              <span class="lang en">Consult for this age</span>
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+
+  <section class="block flush">
+    <div class="wrap">
+      <h2>
+        <span class="lang ko">어느 나이든 이 네 가지입니다.</span>
+        <span class="lang en">Every age works these four.</span>
+      </h2>
+      <p class="prose">
+        <span class="lang ko">세부를 나이보다 앞서 약속하지 않습니다. 교재 이름과 하루 시간은 상담에서 현재 반을 기준으로 안내합니다.</span>
+        <span class="lang en">We don’t promise the fine print ahead of the child’s age. Book titles and daily hours are explained against the current classes.</span>
+      </p>
+    </div>
+  </section>
+  <Pillars linked={false} />
+
+  <section class="block leaf tuition">
+    <div class="wrap">
+      <h2>
+        <span class="lang ko">수강료는 상담 시 안내합니다.</span>
+        <span class="lang en">Tuition is shared at the consult.</span>
+      </h2>
+      <p class="prose">
+        <span class="lang ko">반과 시간에 따라 다르고, 이 페이지에는 금액을 적지 않습니다. {site.phoneDisplay}으로 물어보시면 됩니다.</span>
+        <span class="lang en">It depends on the class and the hours, so no figure is printed here. Ask at {site.phoneDisplay}.</span>
+      </p>
+      <div class="inline-actions">
+        <a class="btn honey" href="/consult">
+          <span class="lang ko">상담 예약</span><span class="lang en">Book a consult</span>
+        </a>
+        <a class="btn paper phone" href={site.phoneTel}>{site.phoneDisplay}</a>
+      </div>
+    </div>
+  </section>
+</Base>

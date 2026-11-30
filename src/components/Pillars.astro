@@ -1,0 +1,87 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  linked?: boolean;
+}
+
+const linked = Astro.props.linked !== false;
+
+const pillars = [
+  {
+    id: "reading",
+    className: "read",
+    href: "/programs#reading",
+    titleKo: "읽기 · Reading",
+    titleEn: "Reading · 읽기",
+    bodyKo: "글을 읽고, 읽은 내용을 파악합니다.",
+    bodyEn: "Children read, then show they understood it.",
+  },
+  {
+    id: "writing",
+    className: "write",
+    href: "/programs#writing",
+    titleKo: "쓰기 · Writing",
+    titleEn: "Writing · 쓰기",
+    bodyKo: "문장을 직접 손으로 써 봅니다.",
+    bodyEn: "They write the sentence themselves.",
+  },
+  {
+    id: "speaking",
+    className: "speak",
+    href: "/programs#speaking",
+    titleKo: "말하기 · Speaking",
+    titleEn: "Speaking · 말하기",
+    bodyKo: "생각을 소리 내어 꺼냅니다.",
+    bodyEn: "They say what they think, out loud.",
+  },
+  {
+    id: "debate",
+    className: "debate",
+    href: "/debate",
+    titleKo: "토론 · Debate",
+    titleEn: "Debate · 토론",
+    bodyKo: "자기 말에 이유를 붙이고, 다른 말을 듣습니다.",
+    bodyEn: "They give a reason, then listen to someone else’s.",
+  },
+];
+---
+
+<div class="pillars">
+  {
+    pillars.map((item) =>
+      linked ? (
+        <a class={`band ${item.className}`} href={item.href}>
+          <div class="wrap">
+            <h3>
+              <span class="lang ko">{item.titleKo}</span>
+              <span class="lang en">{item.titleEn}</span>
+            </h3>
+            <p>
+              <span class="lang ko">{item.bodyKo}</span>
+              <span class="lang en">{item.bodyEn}</span>
+            </p>
+            <span class="go">
+              <span class="lang ko">자세히</span>
+              <span class="lang en">Read more</span>
+              <Icon name="arrow" />
+            </span>
+          </div>
+        </a>
+      ) : (
+        <article class={`band ${item.className}`} id={item.id}>
+          <div class="wrap">
+            <h3>
+              <span class="lang ko">{item.titleKo}</span>
+              <span class="lang en">{item.titleEn}</span>
+            </h3>
+            <p>
+              <span class="lang ko">{item.bodyKo}</span>
+              <span class="lang en">{item.bodyEn}</span>
+            </p>
+          </div>
+        </article>
+      ),
+    )
+  }
+</div>

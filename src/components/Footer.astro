@@ -1,0 +1,29 @@
+---
+import NavLinks from "./NavLinks.astro";
+import { footerNav, site } from "../data/site";
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="footer-brand" href="/" translate="no">BLEND</a>
+      <p>
+        <span class="lang ko">{site.nameKo}</span>
+        <span class="lang en">{site.nameEn}</span>
+      </p>
+      <p>
+        <span class="lang ko">{site.streetKo}<br />({site.lotKo})</span>
+        <span class="lang en">{site.streetEn}</span>
+      </p>
+      <p><a class="phone" href={site.phoneTel}>{site.phoneDisplay}</a></p>
+      <p><a href={site.blog} target="_blank" rel="noopener noreferrer">blog.naver.com/blendenglish</a></p>
+    </div>
+    <NavLinks class="footer-links" items={footerNav} />
+  </div>
+  <div class="wrap">
+    <p class="demo-note">
+      <span class="lang ko">이 웹사이트는 블렌딩어학원 리뉴얼을 위한 데모 컨셉입니다. 실제 운영 사이트가 아닙니다. 원장 인사, 교사 사진, 수업 영상, 학부모 후기는 자리표시자이며, 수강료는 의도적으로 적지 않았습니다.</span>
+      <span class="lang en">This is a demo concept for a Blend English Institute site rebuild, not the live school site. The director’s letter, teacher photos, class videos, and parent reviews are placeholders. Tuition is intentionally unpublished.</span>
+    </p>
+  </div>
+</footer>

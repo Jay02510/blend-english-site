@@ -1,0 +1,150 @@
+---
+import Base from "../layouts/Base.astro";
+import Channels from "../components/Channels.astro";
+import { ages, site } from "../data/site";
+
+const title = "상담 예약 | 블렌딩어학원 약수역";
+const titleEn = "Book a consult | Blend English Institute";
+const description =
+  "블렌딩어학원 상담 예약. 5·6·7세 학습식 영어유치부와 초등부. 전화 02-2236-4100. 수강료와 일정은 상담 시 안내. 서울 중구 신당동 약수역.";
+
+const ageLabels = ages.map((age) => ({ value: age.value, ko: age.ko, en: age.en }));
+---
+
+<Base title={title} titleEn={titleEn} description={description}>
+  <header class="page-hero">
+    <div class="wrap">
+      <h1>
+        <span class="lang ko">상담 예약</span>
+        <span class="lang en">Book a consult</span>
+      </h1>
+      <p class="lede">
+        <span class="lang ko">나이와 연락처를 남기는 화면입니다. 이 데모는 학원으로 내용을 보내지 않습니다. 실제 예약은 {site.phoneDisplay}입니다.</span>
+        <span class="lang en">This screen collects an age and a phone number. The demo does not send it to the school. A real booking is the call to {site.phoneDisplay}.</span>
+      </p>
+    </div>
+  </header>
+
+  <section class="block">
+    <div class="wrap consult-grid">
+      <div>
+        <p id="age-opened" hidden>
+          <span class="lang ko"></span>
+          <span class="lang en"></span>
+        </p>
+        <p id="sent-note" class="form-error" role="status" hidden>
+          <span class="lang ko">브라우저가 내용을 학원으로 보내지 못했습니다. 전화 {site.phoneDisplay}으로 이어서 예약해 주세요.</span>
+          <span class="lang en">This page did not send anything to the school. Continue by phone at {site.phoneDisplay}.</span>
+        </p>
+        <form id="consult-form" action="/consult" method="get" novalidate>
+          <input type="hidden" name="sent" value="1" />
+          <fieldset class="field plain-set">
+            <legend>
+              <span class="lang ko">자녀 나이</span><span class="lang en">Child’s age</span>
+            </legend>
+            <div class="age-picks">
+              {
+                ages.map((age) => (
+                  <label class="age">
+                    <input type="radio" name="age" value={age.value} required />
+                    <span class="age-face">
+                      <span class="lang ko">{age.markKo}</span>
+                      <span class="lang en">{age.markEn}</span>
+                    </span>
+                  </label>
+                ))
+              }
+            </div>
+          </fieldset>
+          <label class="field">
+            <span class="lang ko">학부모 성함</span><span class="lang en">Parent’s name</span>
+            <input name="name" autocomplete="name" required minlength="2" />
+          </label>
+          <label class="field">
+            <span class="lang ko">전화번호</span><span class="lang en">Phone</span>
+            <input name="phone" type="tel" autocomplete="tel" inputmode="tel" required />
+          </label>
+          <label class="field">
+            <span class="lang ko">희망 시간</span><span class="lang en">Preferred time</span>
+            <select name="when">
+              <option value="">선택 안 함 · No preference</option>
+              <option value="morning">평일 오전 · Weekday morning</option>
+              <option value="afternoon">평일 오후 · Weekday afternoon</option>
+              <option value="either">시간 무관 · Either</option>
+            </select>
+          </label>
+          <p class="hint" style="margin-top:-0.4rem">
+            <span class="lang ko">확정은 전화로 합니다. 토요일 상담 가능 여부는 이 데모에서 단정하지 않습니다.</span>
+            <span class="lang en">The phone call confirms the time. This demo does not claim Saturday hours.</span>
+          </p>
+          <label class="field">
+            <span class="lang ko">메모</span><span class="lang en">Note</span>
+            <textarea name="note" maxlength="400"></textarea>
+          </label>
+          <p id="consult-alert" class="form-error" role="alert" hidden></p>
+          <button class="btn dusk" type="submit">
+            <span class="btn-label">
+              <span class="lang ko">상담 요청 화면 보기</span>
+              <span class="lang en">Preview the request</span>
+            </span>
+            <span class="btn-loading" hidden>
+              <span class="lang ko">확인하는 중</span>
+              <span class="lang en">Checking</span>
+            </span>
+          </button>
+        </form>
+
+        <div id="consult-success" class="success" hidden tabindex="-1">
+          <p class="stamp"><span class="lang ko">샘플</span><span class="lang en">SAMPLE</span></p>
+          <h2>
+            <span class="lang ko">전송되지 않았습니다.</span>
+            <span class="lang en">Nothing was sent.</span>
+          </h2>
+          <p>
+            <span class="lang ko">입력 확인 화면만 보여 드렸습니다. 학원 상담 시스템으로는 가지 않습니다. 실제 예약은 전화 {site.phoneDisplay}, 또는 연결 후의 네이버 예약·톡톡입니다.</span>
+            <span class="lang en">This is only the confirmation screen. It does not reach the school. A real booking is the call to {site.phoneDisplay}, or Naver Booking and TalkTalk once those addresses are connected.</span>
+          </p>
+          <div class="inline-actions">
+            <a class="btn honey phone" href={site.phoneTel}>{site.phoneDisplay}</a>
+            <button class="btn paper" id="consult-reset" type="button">
+              <span class="lang ko">다시 작성</span><span class="lang en">Start again</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <aside id="channels">
+        <h2>
+          <span class="lang ko">바로 연결되는 것</span>
+          <span class="lang en">What already connects</span>
+        </h2>
+        <p>
+          <span class="lang ko">전화와 네이버 블로그는 실제입니다. 카카오톡 채널, 네이버 예약, 톡톡은 자리표시자 주소입니다.</span>
+          <span class="lang en">The phone and the Naver blog are real. KakaoTalk, Naver Booking, and TalkTalk still use placeholder addresses.</span>
+        </p>
+        <Channels />
+      </aside>
+    </div>
+    <script is:inline define:vars={{ ageLabels }}>
+      (function () {
+        var params = new URLSearchParams(location.search);
+        var age = params.get("age");
+        if (age) {
+          var input = document.querySelector('#consult-form input[name="age"][value="' + CSS.escape(age) + '"]');
+          if (input) input.checked = true;
+          var found = ageLabels.find(function (item) { return item.value === age; });
+          var note = document.getElementById("age-opened");
+          if (found && note) {
+            note.hidden = false;
+            note.querySelector(".lang.ko").textContent = found.ko + "로 열었습니다. 바꿔도 됩니다.";
+            note.querySelector(".lang.en").textContent = "Opened for " + found.en + ". You can change it.";
+          }
+        }
+        if (params.get("sent") === "1") {
+          var sent = document.getElementById("sent-note");
+          if (sent) sent.hidden = false;
+        }
+      })();
+    </script>
+  </section>
+</Base>
