@@ -12,7 +12,7 @@
   --forest-hot: var(--brown-hot);
   --serif: "Noto Serif KR", "Song Myung", serif;
   --sans: "Pretendard", "Apple SD Gothic Neo", sans-serif;
-  --header: 4.4rem;
+  --header: 5.6rem;
   --dock: 4.25rem;
   color-scheme: light;
 }
@@ -117,7 +117,7 @@ html[lang="en"] .lang.ko { display: none !important; }
   display: flex; align-items: center; gap: 0.55rem;
   text-decoration: none; color: var(--ink); flex: none;
 }
-.brand img { width: auto; height: 3.15rem; }
+.brand img { width: auto; height: 4.7rem; }
 .brand-en {
   font-family: var(--serif);
   font-size: 1.25rem;
@@ -165,19 +165,38 @@ html[lang="en"] .lang.ko { display: none !important; }
 
 .spread {
   display: grid;
-  gap: 1.25rem;
-  padding: 1rem 0 2.5rem;
+  gap: 0;
+  padding: 0 0 2rem;
 }
-.spread figure { margin: 0; overflow: hidden; }
-.spread img {
+.spread figure { margin: 0; position: relative; }
+.spread img.parallax {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: center 46%;
-  max-height: 70vh;
+  object-position: center 42%;
+  max-height: 78vh;
 }
-.spread figcaption { margin-top: 0.45rem; color: var(--ink-soft); font-size: 0.92rem; }
-.spread-copy { display: grid; align-content: end; gap: 0.9rem; padding-bottom: 0.2rem; }
+.hero-crest {
+  position: absolute;
+  width: min(42vw, 8.5rem);
+  height: auto;
+  left: 0.8rem;
+  top: 0.8rem;
+  z-index: 1;
+}
+.gold-mark { width: 3.4rem; height: 5px; background: var(--gold); }
+.spread figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 0.55rem 0.8rem;
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+.spread-copy { display: grid; align-content: end; gap: 0.95rem; padding: 1.35rem 1.2rem 1.5rem; }
 .spread-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
 .hours-line { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 
@@ -372,8 +391,20 @@ html[lang="en"] .lang.ko { display: none !important; }
 }
 
 @media (min-width: 800px) {
-  .spread { grid-template-columns: 0.9fr 1.15fr; gap: 2rem; align-items: center; padding-top: 1.4rem; }
-  .spread img { aspect-ratio: 3 / 4; max-height: calc(100svh - var(--header) - 7rem); }
+  .spread {
+    grid-template-columns: minmax(20rem, 0.78fr) 1.22fr;
+    align-items: stretch;
+    min-height: calc(100svh - var(--header));
+    padding: 0;
+  }
+  .spread-copy { padding: 2.4rem 2rem 2.6rem 3.5vw; }
+  .spread img.parallax {
+    height: 100%;
+    min-height: calc(100svh - var(--header));
+    max-height: none;
+    aspect-ratio: auto;
+  }
+  .hero-crest { width: 9.5rem; left: -3.4rem; top: 1.5rem; }
   .age-index li { grid-template-columns: 7rem 1fr auto; align-items: baseline; gap: 1.2rem; }
   .two, .event, .photo-break { grid-template-columns: 1.05fr 0.95fr; align-items: end; gap: 2rem; }
   .event.poster { grid-template-columns: 0.7fr 1.1fr; }
@@ -388,12 +419,19 @@ html[lang="en"] .lang.ko { display: none !important; }
   .nav-desktop { display: flex; }
   .header-tools { margin-left: 0.6rem; }
   .btn.header-cta { display: inline-flex; }
+  .brand img { height: 6.1rem; }
   .icon-btn.nav-open { display: none; }
   .dock { display: none; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .spread img { animation: settle 900ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .spread figure { animation: settle 1000ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .spread-copy, .hero-crest { animation: enter 800ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .hero-crest { animation-delay: 140ms; }
+}
+@keyframes enter {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
 }
 @keyframes settle {
   from { transform: scale(1.03); }
