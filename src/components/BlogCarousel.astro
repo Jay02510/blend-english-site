@@ -1,0 +1,42 @@
+---
+import { posts } from "../data/site";
+---
+
+<div class="carousel-head">
+  <div>
+    <h2>
+      <span class="lang ko">네이버 블로그</span>
+      <span class="lang en">Naver blog</span>
+    </h2>
+  </div>
+  <div class="carousel-arrows">
+    <button class="arrow prev" type="button" data-carousel-for="blog-reel" data-dir="-1">
+      <span class="sr"><span class="lang ko">이전 글</span><span class="lang en">Previous post</span></span>
+    </button>
+    <button class="arrow" type="button" data-carousel-for="blog-reel" data-dir="1">
+      <span class="sr"><span class="lang ko">다음 글</span><span class="lang en">Next post</span></span>
+    </button>
+  </div>
+</div>
+<ul class="carousel" id="blog-reel">
+  {
+    posts.map((post) => (
+      <li>
+        <a class="card" href={post.href} target="_blank" rel="noopener noreferrer">
+          <img src={post.image} alt={post.altKo} width="1200" height="675" />
+          <div class="pad">
+            <time datetime={post.date.replaceAll(".", "-")}>{post.date}</time>
+            <h3>
+              <span class="lang ko">{post.titleKo}</span>
+              <span class="lang en">{post.titleEn}</span>
+            </h3>
+            <p>
+              <span class="lang ko">{post.dekKo}</span>
+              <span class="lang en">{post.dekEn}</span>
+            </p>
+          </div>
+        </a>
+      </li>
+    ))
+  }
+</ul>

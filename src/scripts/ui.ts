@@ -223,13 +223,27 @@ document.querySelectorAll<HTMLElement>("[data-tabs]").forEach((group) => {
   });
 });
 
-const reel = document.querySelector<HTMLElement>("#reel");
-document.querySelectorAll<HTMLButtonElement>("[data-reel]").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    if (!reel) return;
-    const dir = Number(btn.dataset.reel);
-    reel.scrollBy({ left: dir * Math.min(reel.clientWidth * 0.8, 320), behavior: "smooth" });
+document.querySelectorAll<HTMLElement>(".carousel").forEach((scroller) => {
+  const buttons = document.querySelectorAll<HTMLButtonElement>(`[data-carousel-for="${scroller.id}"]`);
+  const sync = () => {
+    const max = scroller.scrollWidth - scroller.clientWidth;
+    buttons.forEach((btn) => {
+      const dir = Number(btn.dataset.dir || "1");
+      btn.disabled = dir < 0 ? scroller.scrollLeft <= 2 : scroller.scrollLeft >= max - 2;
+    });
+  };
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const card = scroller.querySelector<HTMLElement>(":scope > *");
+      if (!card) return;
+      const dir = Number(btn.dataset.dir || "1");
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      scroller.scrollBy({ left: dir * (card.offsetWidth + 16), behavior: reduce ? "auto" : "smooth" });
+    });
   });
+  scroller.addEventListener("scroll", sync, { passive: true });
+  window.addEventListener("resize", sync);
+  sync();
 });
 
 const counter = document.querySelector<HTMLElement>("[data-count]");

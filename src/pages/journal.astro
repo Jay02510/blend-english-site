@@ -1,49 +1,32 @@
 ---
 import Base from "../layouts/Base.astro";
-import { posts, site } from "../data/site";
+import BlogCarousel from "../components/BlogCarousel.astro";
+import YoutubeCarousel from "../components/YoutubeCarousel.astro";
+import { site } from "../data/site";
 
-const title = "소식 | 블렌딩어학원 네이버 블로그";
-const titleEn = "Journal | Blend English Institute";
-const description =
-  "블렌딩어학원 네이버 블로그의 글 네 편. 소개, 2027 입학설명회, 할로윈 원데이 클래스, 생일파티. blog.naver.com/blendenglish";
+const title = "소식 | 블렌딩어학원";
+const titleEn = "News | Blend English Institute";
+const description = "블렌딩어학원 네이버 블로그. blog.naver.com/blendenglish";
 ---
 
 <Base title={title} titleEn={titleEn} description={description}>
   <header class="page-intro wrap">
     <h1>
-      <span class="lang ko">블로그에 있는 네 편.</span>
-      <span class="lang en">Four posts on the blog.</span>
+      <span class="lang ko">소식</span>
+      <span class="lang en">News</span>
     </h1>
     <p class="lead">
-      <span class="lang ko">2026년 10월에 올라온 글입니다. 제목과 날짜는 네이버 블로그 그대로입니다.</span>
-      <span class="lang en">Posted in October 2026. Titles and dates are the blog’s own.</span>
+      <a href={site.blog}>blog.naver.com/blendenglish</a>
     </p>
   </header>
   <section class="section">
     <div class="wrap">
-      <ul class="posts">
-        {
-          posts.map((post) => (
-            <li>
-              <a href={post.href} target="_blank" rel="noopener noreferrer">
-                <img src={post.image} alt={post.altKo} width="1200" height="800" />
-                <div>
-                  <time datetime={post.date.replaceAll(".", "-")}>{post.date}</time>
-                  <h2>
-                    <span class="lang ko">{post.titleKo}</span>
-                    <span class="lang en">{post.titleEn}</span>
-                  </h2>
-                  <p>
-                    <span class="lang ko">{post.dekKo}</span>
-                    <span class="lang en">{post.dekEn}</span>
-                  </p>
-                </div>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-      <p class="stack-title"><a href={site.blog}>blog.naver.com/blendenglish</a></p>
+      <BlogCarousel />
+    </div>
+  </section>
+  <section class="section band">
+    <div class="wrap">
+      <YoutubeCarousel />
     </div>
   </section>
 </Base>
