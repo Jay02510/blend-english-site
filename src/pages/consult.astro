@@ -35,8 +35,8 @@ const ageLabels = ages.map((age) => ({ value: age.value, ko: age.ko, en: age.en 
           <a class="btn quiet phone" href={site.phoneTel}>{site.phoneDisplay}</a>
         </div>
         <p class="hint" style="margin-top:0.8rem">
-          <span class="lang ko">예약 주소는 입학 안내 글에 있는 naver.me/xvCDoyAa 입니다. 플레이스에 연결된 예약실 번호는 1736171입니다.</span>
-          <span class="lang en">The booking link is the one in the admissions post, naver.me/xvCDoyAa. Naver Place connects booking biz 1736171.</span>
+          <span class="lang ko">상담 시간은 {site.hoursConsult}입니다.</span>
+          <span class="lang en">Consult hours are {site.hoursConsultEn}.</span>
         </p>
 
         <h2 class="stack-title">
@@ -44,8 +44,8 @@ const ageLabels = ages.map((age) => ({ value: age.value, ko: age.ko, en: age.en 
           <span class="lang en">A note here is not sent.</span>
         </h2>
         <p class="prose">
-          <span class="lang ko">아래 칸은 사이트에 문의 폼이 있으면 어떻게 보이는지 보여 주는 데모입니다. 학원으로 가지 않습니다.</span>
-          <span class="lang en">The form below only shows what an inquiry form would look like. It does not reach the school.</span>
+          <span class="lang ko">상담 신청은 위의 네이버 예약입니다.</span>
+          <span class="lang en">Book the consult with Naver, above.</span>
         </p>
 
         <p id="age-opened" hidden><span class="lang ko"></span><span class="lang en"></span></p>

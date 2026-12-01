@@ -9,194 +9,115 @@ const description =
 ---
 
 <Base title={title} titleEn={titleEn} description={description}>
-  <section class="spread wrap-wide">
-    <div class="spread-copy">
-      <div class="gold-mark" aria-hidden="true"></div>
+  <section class="section center" style="padding-top: 64px">
+    <div class="wrap">
+      <img class="hero-mark" src="/logo.png" alt="" width="470" height="520" />
       <h1>
         <span class="lang ko">읽고, 생각하고,<br />자기 말로.</span>
         <span class="lang en">Read it.<br />Think it.<br />Say it.</span>
       </h1>
       <p class="lead">
-        <span class="lang ko">5·6·7세 정규반과 초등부. Reading, Writing, Speaking, Debate를 한 줄로 잇습니다. 청구역 3번 출구에서 {site.stationMeters}.</span>
-        <span class="lang en">Regular classes for ages 5, 6, and 7, plus elementary. Reading, writing, speaking, and debate in one line. {site.stationMeters} from Cheonggu Station, exit 3.</span>
+        <span class="lang ko">5·6·7세 정규반과 초등부. 읽기, 쓰기, 말하기, 토론.</span>
+        <span class="lang en">Ages 5, 6, and 7, plus elementary. Reading, writing, speaking, and debate.</span>
       </p>
-      <div class="spread-actions">
+      <div class="inline-actions">
         <a class="btn" href={site.booking} target="_blank" rel="noopener noreferrer">
           <span class="lang ko">2027 입학 상담 예약</span>
           <span class="lang en">Book a 2027 consult</span>
         </a>
         <a class="phone" href={site.phoneTel}>{site.phoneDisplay}</a>
       </div>
-      <p class="hours-line">
-        <span class="lang ko">운영 {site.hoursOpen} · 상담 {site.hoursConsult} · 수강료는 상담 시 안내</span>
-        <span class="lang en">Open {site.hoursOpen} · Consults {site.hoursConsultEn} · Tuition at the consult</span>
-      </p>
-    </div>
-    <figure>
       <img
-        class="parallax"
+        class="shot parallax reveal"
+        style="margin-top: 40px"
         src="/media/building.jpg"
         width="1600"
-        height="1600"
-        alt="신당동 다산로22길 14, 벽돌과 유리로 된 블렌딩어학원 건물"
+        height="900"
+        alt="신당동 다산로22길 14, 블렌딩어학원"
       />
-      <img class="hero-crest" src="/logo.png" alt="" width="470" height="520" />
-      <figcaption>
-        <span class="lang ko">{site.streetKo}. 네이버 플레이스에 올라 있는 외관.</span>
-        <span class="lang en">{site.streetEn}. The facade on Naver Place.</span>
-      </figcaption>
-    </figure>
-  </section>
-
-  <section class="pull">
-    <div class="wrap">
-      <q>
-        <span class="lang ko">배운 영어가 아이의 생각이 되고, 그 생각을 자신의 언어로 표현할 수 있도록.</span>
-        <span class="lang en">What they learn becomes what they think, and what they think becomes something they can say.</span>
-      </q>
-      <cite>
-        <span class="lang ko">2026년 10월 1일 소개 글</span>
-        <span class="lang en">Introduction, 1 October 2026</span>
-      </cite>
     </div>
   </section>
 
-  <section class="section reveal">
-    <div class="wrap bento">
-      <div class="cell">
-        <h2>
-          <span class="lang ko">손으로 만든 생일.</span>
-          <span class="lang en">Cakes made by hand.</span>
-        </h2>
-        <p class="count" data-count="6">6</p>
-        <div class="count-rule" aria-hidden="true"></div>
-        <p>
-          <span class="lang ko">생일 글에, 케이크를 직접 만든 지 6년째라고 적혀 있습니다.</span>
-          <span class="lang en">The birthday post says the teachers have baked the cakes themselves for six years.</span>
-        </p>
-      </div>
-      <div class="cell">
-        <h2>
-          <span class="lang ko">하루의 뼈대</span>
-          <span class="lang en">The shape of a day</span>
-        </h2>
-        <div class="day" role="tablist">
-          <button type="button" role="tab" aria-selected="true" data-day="open">
-            <span class="lang ko">문을 엽니다</span><span class="lang en">Doors open</span>
-            <time>09:00</time>
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-day="consult">
-            <span class="lang ko">상담</span><span class="lang en">Consults</span>
-            <time>09:00–16:30</time>
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-day="class">
-            <span class="lang ko">네 축</span><span class="lang en">Four strands</span>
-            <time><span class="lang ko">낮</span><span class="lang en">Day</span></time>
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-day="close">
-            <span class="lang ko">문을 닫습니다</span><span class="lang en">Doors close</span>
-            <time>19:30</time>
-          </button>
+  <section class="section band reveal">
+    <div class="wrap center">
+      <h2>
+        <span class="lang ko">한눈에</span>
+        <span class="lang en">At a glance</span>
+      </h2>
+      <div class="glance">
+        <div>
+          <strong>5세–초등</strong>
+          <span class="lang ko">정규반과 초등부</span>
+          <span class="lang en">Regular and elementary</span>
         </div>
-        <p id="day-copy">
-          <span class="lang ko">소개 글의 운영 시작은 오전 9시입니다. 분 단위 시간표는 공개되지 않았습니다.</span>
-          <span class="lang en">The introduction opens the day at 9:00. A minute-by-minute timetable was not published.</span>
-        </p>
-      </div>
-      <div class="cell wide">
-        <h2>
-          <span class="lang ko">네 축을 눌러 보세요.</span>
-          <span class="lang en">Open a strand.</span>
-        </h2>
-        <div class="seg" role="tablist" data-tabs="strand">
-          <button type="button" role="tab" aria-selected="true" data-tab="reading">Reading</button>
-          <button type="button" role="tab" aria-selected="false" data-tab="writing">Writing</button>
-          <button type="button" role="tab" aria-selected="false" data-tab="speaking">Speaking</button>
-          <button type="button" role="tab" aria-selected="false" data-tab="debate">Debate</button>
+        <div>
+          <strong>{site.hoursOpen}</strong>
+          <span class="lang ko">운영</span>
+          <span class="lang en">Open</span>
         </div>
-        <div data-panel="reading">
-          <p><span class="lang ko">읽고, 읽은 내용을 이해합니다. 소개 글이 네 축의 첫 자리로 둔 일입니다.</span><span class="lang en">Read, then understand. The introduction puts this first.</span></p>
+        <div>
+          <strong>09:00–16:30</strong>
+          <span class="lang ko">상담, 평일</span>
+          <span class="lang en">Consults, weekdays</span>
         </div>
-        <div data-panel="writing" hidden>
-          <p><span class="lang ko">이해한 것을 글로 남깁니다. 초등에서는 쓰기가 발표와 함께 넓어진다고 했습니다.</span><span class="lang en">What they understood is written down. Elementary widens writing alongside presentation.</span></p>
-        </div>
-        <div data-panel="speaking" hidden>
-          <p><span class="lang ko">생각을 자신의 말로 꺼냅니다. 배운 영어가 아이의 말이 되는 지점입니다.</span><span class="lang en">The thought comes out in their own words. This is where learned English becomes the child’s speech.</span></p>
-        </div>
-        <div data-panel="debate" hidden>
-          <p><span class="lang ko">그 말에 이유를 붙입니다. 따로 둔 과목이 아니라, 읽고 쓰고 말한 것을 논리로 잇는 축입니다.</span><span class="lang en">A reason is attached to the words. Not a separate subject: the strand that ties reading, writing, and speaking into an argument.</span></p>
+        <div>
+          <strong><span class="lang ko">약수 · 청구</span><span class="lang en">Yaksu · Cheonggu</span></strong>
+          <span class="lang ko">{site.stationKo} {site.stationMeters}</span>
+          <span class="lang en">{site.stationEn}, {site.stationMeters}</span>
         </div>
       </div>
     </div>
   </section>
 
   <section class="section reveal">
-    <div class="wrap">
-      <div class="reel-bar">
-        <h2>
-          <span class="lang ko">토론은 영상으로 남길 자리.</span>
-          <span class="lang en">A place for debate, once it is filmed.</span>
-        </h2>
-        <div class="inline-actions">
-          <button class="btn quiet" type="button" data-reel="-1"><span class="lang ko">이전</span><span class="lang en">Back</span></button>
-          <button class="btn quiet" type="button" data-reel="1"><span class="lang ko">다음</span><span class="lang en">Next</span></button>
-        </div>
-      </div>
-      <div class="reel" id="reel">
-        <button class="vcard" type="button" data-clip data-clip-ko="읽기" data-clip-en="Reading">
-          <span class="play" aria-hidden="true"></span>
-          <em><span class="lang ko">영상 준비 중</span><span class="lang en">Video coming soon</span></em>
-          <strong>Reading</strong>
-        </button>
-        <button class="vcard" type="button" data-clip data-clip-ko="쓰기" data-clip-en="Writing">
-          <span class="play" aria-hidden="true"></span>
-          <em><span class="lang ko">영상 준비 중</span><span class="lang en">Video coming soon</span></em>
-          <strong>Writing</strong>
-        </button>
-        <button class="vcard" type="button" data-clip data-clip-ko="말하기" data-clip-en="Speaking">
-          <span class="play" aria-hidden="true"></span>
-          <em><span class="lang ko">영상 준비 중</span><span class="lang en">Video coming soon</span></em>
-          <strong>Speaking</strong>
-        </button>
-        <button class="vcard" type="button" data-clip data-clip-ko="토론" data-clip-en="Debate">
-          <span class="play" aria-hidden="true"></span>
-          <em><span class="lang ko">영상 준비 중</span><span class="lang en">Video coming soon</span></em>
-          <strong>Debate</strong>
-        </button>
-      </div>
-      <p class="hint">
-        <span class="lang ko">공개된 수업 영상이 없습니다. 칸은 비어 있고, 누르면 그 사실만 말합니다.</span>
-        <span class="lang en">No class video has been published. The frames are empty, and pressing one only says so.</span>
+    <div class="wrap center">
+      <h2>
+        <span class="lang ko">네 가지를 한 줄로.</span>
+        <span class="lang en">Four strands, one line.</span>
+      </h2>
+      <p class="lead">
+        <span class="lang ko">읽고 이해한 내용을 자신의 생각으로 만들고, 영어로 말합니다.</span>
+        <span class="lang en">Understand what you read, make it your own thought, and say it in English.</span>
       </p>
+      <div class="seg" role="tablist" data-tabs="strand">
+        <button type="button" role="tab" aria-selected="true" data-tab="reading">Reading</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="writing">Writing</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="speaking">Speaking</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="debate">Debate</button>
+      </div>
+      <div data-panel="reading"><p class="prose"><span class="lang ko">글을 읽고, 읽은 내용을 이해합니다.</span><span class="lang en">Read, then understand what was read.</span></p></div>
+      <div data-panel="writing" hidden><p class="prose"><span class="lang ko">이해한 것을 글로 남깁니다. 초등에서는 쓰기와 발표가 넓어집니다.</span><span class="lang en">What they understood is written down. Elementary widens writing and presentation.</span></p></div>
+      <div data-panel="speaking" hidden><p class="prose"><span class="lang ko">생각을 자신의 말로 꺼냅니다.</span><span class="lang en">The thought comes out in their own words.</span></p></div>
+      <div data-panel="debate" hidden><p class="prose"><span class="lang ko">그 말에 이유를 붙입니다. 읽기, 쓰기, 말하기와 함께 갑니다.</span><span class="lang en">A reason is attached to the words, alongside reading, writing, and speaking.</span></p></div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap photo-break">
-      <img src="/media/hall.jpg" width="1400" height="933" alt="분홍 아치 문과 유리 칸막이가 있는 복도. 사람은 없습니다." />
+  <section class="section band reveal">
+    <div class="wrap split">
+      <img class="shot" src="/media/hall.jpg" width="1400" height="788" alt="아치형 문과 유리 교실이 있는 복도" />
       <div>
         <h2>
-          <span class="lang ko">1층에서 3층까지.</span>
-          <span class="lang en">Floors one through three.</span>
+          <span class="lang ko">1층에서 3층.</span>
+          <span class="lang en">Floors one to three.</span>
         </h2>
         <p>
-          <span class="lang ko">교실 사진은 네이버 플레이스에 올라 있는 빈 공간입니다. 아이 얼굴은 넣지 않았습니다.</span>
-          <span class="lang en">These are the empty rooms on Naver Place. No child’s face is on this site.</span>
+          <span class="lang ko">{site.streetKo}. 원어민 교사와 바이링구얼 교사가 한 교실에서 수업합니다.</span>
+          <span class="lang en">{site.streetEn}. A native teacher and a bilingual teacher share each class.</span>
         </p>
-        <p><a href="/teachers"><span class="lang ko">교실 더 보기</span><span class="lang en">More rooms</span></a></p>
+        <p><a href="/teachers"><span class="lang ko">교실 보기</span><span class="lang en">See the rooms</span></a></p>
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section center reveal">
     <div class="wrap">
       <h2>
         <span class="lang ko">2027학년도 정규반</span>
         <span class="lang en">2027 regular classes</span>
       </h2>
       <p class="lead">
-        <span class="lang ko">5세, 6세, 7세. 입학설명회에서 교육 방향, 연령별 로드맵, 수업 자료, 입학 과정을 안내합니다. 일정은 네이버 예약이고, 마감되어도 전화하면 상담이 될 수 있습니다.</span>
-        <span class="lang en">Ages 5, 6, and 7. The session covers direction, the age-by-age map, class materials, and how admission works. Times are on Naver Booking. If they are full, a phone call may still find a slot.</span>
+        <span class="lang ko">5세, 6세, 7세. 설명회에서 방향, 연령별 로드맵, 수업 자료를 안내합니다. 예약이 마감이면 {site.phoneDisplay}으로 문의해 주세요.</span>
+        <span class="lang en">Ages 5, 6, and 7. The session covers direction, the age-by-age map, and class materials. If the calendar is full, call {site.phoneDisplay}.</span>
       </p>
       <div class="inline-actions">
         <a class="btn" href={site.booking} target="_blank" rel="noopener noreferrer">
@@ -207,38 +128,41 @@ const description =
         </a>
       </div>
     </div>
-    <div class="wrap event">
-      <img src="/media/party.jpg" width="1400" height="1866" alt="할로윈 색깔의 케이크와 음식이 놓인 생일상. 뒤 현수막에 블렌딩 로고." />
+  </section>
+
+  <section class="section band reveal">
+    <div class="wrap split">
       <div>
         <h2>
           <span class="lang ko">생일상은 선생님이 차립니다.</span>
           <span class="lang en">Teachers set the birthday table.</span>
         </h2>
         <p>
-          <span class="lang ko">한 달에 한 번, 그달 생일을 함께합니다. 음식과 케이크는 케이터링이 아니라 선생님이 직접 만들고, 그렇게 한 지 6년째라고 적혀 있습니다. 10월 컨셉은 할로윈이었습니다.</span>
-          <span class="lang en">Once a month the school celebrates that month’s birthdays. The blog says teachers have cooked the food and baked the cakes themselves for six years. October’s table was Halloween.</span>
+          <span class="lang ko">한 달에 한 번, 그달 생일을 함께합니다. 음식과 케이크는 선생님이 직접 준비합니다. 6년째입니다.</span>
+          <span class="lang en">Once a month the school celebrates that month’s birthdays. Teachers prepare the food and the cake themselves. This is the sixth year.</span>
         </p>
         <p><a href={posts[0].href}><span class="lang ko">생일파티 글</span><span class="lang en">Birthday post</span></a></p>
       </div>
+      <img class="shot" src="/media/party.jpg" width="1400" height="788" alt="선생님이 준비한 케이크와 생일 음식" />
     </div>
   </section>
 
-  <section class="section" id="journal">
-    <div class="wrap">
+  <section class="section reveal" id="journal">
+    <div class="wrap center">
       <h2>
-        <span class="lang ko">블로그에 올라온 것</span>
-        <span class="lang en">What the blog has posted</span>
+        <span class="lang ko">블로그</span>
+        <span class="lang en">Blog</span>
       </h2>
-      <p class="prose">
-        <span class="lang ko">네이버 블로그에 글이 네 편 있습니다. 모두 2026년 10월입니다.</span>
-        <span class="lang en">The Naver blog has four posts, all from October 2026.</span>
+      <p class="lead">
+        <span class="lang ko">2026년 10월, 네 편의 글.</span>
+        <span class="lang en">Four posts from October 2026.</span>
       </p>
       <ul class="posts">
         {
           posts.map((post) => (
             <li>
               <a href={post.href} target="_blank" rel="noopener noreferrer">
-                <img src={post.image} alt={post.altKo} width="1200" height="800" />
+                <img src={post.image} alt="" width="1200" height="675" />
                 <div>
                   <time datetime={post.date.replaceAll(".", "-")}>{post.date}</time>
                   <h3>
@@ -279,10 +203,6 @@ const description =
           </button>
         </li>
       </ul>
-      <p class="hint" style="margin-top:0.8rem">
-        <span class="lang ko">공개된 주소가 없습니다. 버튼은 눌러도 나가지 않습니다. 블로그와 톡톡, 네이버 예약은 실제 주소입니다.</span>
-        <span class="lang en">No public address was found. These buttons stay on the page. The blog, TalkTalk, and Naver Booking are real links.</span>
-      </p>
     </div>
   </section>
 </Base>

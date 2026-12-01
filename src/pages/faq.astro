@@ -17,8 +17,8 @@ const items = [
   {
     qKo: "어느 출구로 가나요?",
     qEn: "Which exit?",
-    aKo: `소개 글과 네이버 플레이스는 ${site.stationKo}, ${site.stationMeters}라고 적습니다. 약수역도 가깝습니다. 분 단위 안내는 출구마다 달라 적지 않았습니다.`,
-    aEn: `The introduction and Naver Place say ${site.stationEn}, ${site.stationMeters}. Yaksu Station is also nearby. Minutes are not printed because they change with the exit.`,
+    aKo: `${site.stationKo}에서 ${site.stationMeters}. 약수역 3·6호선도 가깝습니다.`,
+    aEn: `${site.stationMeters} from ${site.stationEn}. Yaksu Station, lines 3 and 6, is also nearby.`,
   },
   {
     qKo: "몇 시에 하나요?",
@@ -35,13 +35,13 @@ const items = [
   {
     qKo: "무엇을 배우나요?",
     qEn: "What do they study?",
-    aKo: "Reading, Writing, Speaking, Debate를 연결합니다. 초등에서는 어휘, 문법, 독해, 쓰기, 토론, 발표를 넓힌다고 했습니다. 단원 이름은 공개 글에 없습니다.",
+    aKo: "Reading, Writing, Speaking, Debate를 한 줄로 잇습니다. 초등에서는 어휘, 문법, 독해, 쓰기, 토론, 발표를 넓힙니다.",
     aEn: "Reading, writing, speaking, and debate, connected. Elementary adds vocabulary, grammar, reading, writing, debate, and presentation. Unit names are not in the public posts.",
   },
   {
     qKo: "수강료는요?",
     qEn: "What about tuition?",
-    aKo: "상담 시 안내합니다. 이 사이트에는 금액을 적지 않습니다.",
+    aKo: "상담 시 안내합니다.",
     aEn: "It is shared at the consult. No price is printed here.",
   },
   {
@@ -62,8 +62,8 @@ const items = [
 <Base title={title} titleEn={titleEn} description={description}>
   <header class="page-intro wrap">
     <h1>
-      <span class="lang ko">공개된 것만.</span>
-      <span class="lang en">Only what was published.</span>
+      <span class="lang ko">자주 묻는 질문</span>
+      <span class="lang en">Questions</span>
     </h1>
   </header>
   <section class="section">
