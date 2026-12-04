@@ -16,7 +16,7 @@
   /* floor colours, used on the dark building band */
   --f1: #ffb340;
   --f2: #ff6b8b;
-  --f3: #3fd0c0;
+  --f3: #8fd16a;
 
   /* old names still used by inner pages */
   --paper: var(--bg);

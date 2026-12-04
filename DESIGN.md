@@ -14,7 +14,7 @@ Big-brand product-page language, applied to a neighbourhood English kindergarten
 | `--night` | #000000 | The one dark band (building section) |
 | `--night-soft` | #a1a1a6 | Secondary text on night |
 | `--accent` | #0b6e64 | Links (`.more`), focus ring, caret |
-| `--f1` / `--f2` / `--f3` | #ffb340 / #ff6b8b / #3fd0c0 | Floor colours 1F / 2F / 3F, night band only |
+| `--f1` / `--f2` / `--f3` | #ffb340 / #ff6b8b / #8fd16a | Floor colours 1F / 2F / 3F, night band only |
 
 ## Type
 
