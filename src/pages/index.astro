@@ -2,160 +2,119 @@
 import Base from "../layouts/Base.astro";
 import BlogCarousel from "../components/BlogCarousel.astro";
 import YoutubeCarousel from "../components/YoutubeCarousel.astro";
+import Building from "../components/Building.astro";
 import { posts, site } from "../data/site";
 
 const title = "약수역·청구역 영어학원 | 블렌딩어학원 신당동";
 const titleEn = "Blend English Institute, Sindang-dong";
 const description =
   "서울 중구 다산로22길 14, 블렌딩어학원. 5·6·7세 정규반과 초등부. Reading·Writing·Speaking·Debate. 운영 09:00–19:30, 상담 평일 09:00–16:30. 청구역 3번 출구. 02-2236-4100.";
+
+const strands = [
+  { en: "Reading", ko: "글을 읽고, 읽은 내용을 이해합니다.", koEn: "Read, then understand what was read." },
+  { en: "Writing", ko: "이해한 것을 글로 남깁니다.", koEn: "Write down what was understood." },
+  { en: "Speaking", ko: "생각을 자신의 말로 꺼냅니다.", koEn: "Say the thought in their own words." },
+  { en: "Debate", ko: "그 말에 이유를 붙입니다.", koEn: "Give the words a reason." },
+];
+
+// Words light up one by one as the statement scrolls through the viewport.
+const words = (t: string) => t.split(" ");
+const statementKo = "한 반에 원어민 선생님 한 분, 바이링구얼 선생님 한 분. 두 선생님이 같은 교실에서 함께 수업합니다.";
+const statementEn = "Every class has one native teacher and one bilingual teacher, teaching together in the same room.";
 ---
 
 <Base title={title} titleEn={titleEn} description={description}>
-  <section class="section center" style="padding-top: 64px">
-    <div class="wrap">
-      <img class="hero-mark" src="/logo.png" alt="" width="470" height="520" />
+  <section class="hero">
+    <div class="hero-copy wrap">
       <h1>
         <span class="lang ko">5세부터 초등까지.</span>
-        <span class="lang en">From age 5 through elementary.</span>
+        <span class="lang en">From age 5 to elementary.</span>
       </h1>
-      <p class="lead">
-        <span class="lang ko">읽기, 쓰기, 말하기, 토론. 신당동, 다산로22길 14.</span>
-        <span class="lang en">Reading, writing, speaking and debate. Sindang-dong, 14 Dasan-ro 22-gil.</span>
+      <p class="hero-sub">
+        <span class="lang ko">신당동 학습식 영어유치부. 5·6·7세 정규반과 초등부.</span>
+        <span class="lang en">A learning-style English kindergarten in Sindang-dong. Ages 5, 6, 7 and elementary.</span>
       </p>
-      <div class="inline-actions">
+      <div class="hero-actions">
         <a class="btn" href={site.booking} target="_blank" rel="noopener noreferrer">
           <span class="lang ko">2027 입학 상담 예약</span>
           <span class="lang en">Book a 2027 consult</span>
         </a>
-        <a class="phone" href={site.phoneTel}>{site.phoneDisplay}</a>
-      </div>
-      <img
-        class="shot parallax reveal"
-        style="margin-top: 40px"
-        src="/media/building.jpg"
-        width="1600"
-        height="900"
-        alt="신당동 다산로22길 14, 블렌딩어학원"
-      />
-    </div>
-  </section>
-
-  <section class="section band reveal">
-    <div class="wrap center">
-      <h2>
-        <span class="lang ko">한눈에</span>
-        <span class="lang en">At a glance</span>
-      </h2>
-      <div class="glance">
-        <div>
-          <strong>5세–초등</strong>
-          <span class="lang ko">정규반과 초등부</span>
-          <span class="lang en">Regular and elementary</span>
-        </div>
-        <div>
-          <strong>{site.hoursOpen}</strong>
-          <span class="lang ko">운영</span>
-          <span class="lang en">Open</span>
-        </div>
-        <div>
-          <strong>09:00–16:30</strong>
-          <span class="lang ko">상담, 평일</span>
-          <span class="lang en">Consults, weekdays</span>
-        </div>
-        <div>
-          <strong><span class="lang ko">약수 · 청구</span><span class="lang en">Yaksu · Cheonggu</span></strong>
-          <span class="lang ko">{site.stationKo} {site.stationMeters}</span>
-          <span class="lang en">{site.stationEn}, {site.stationMeters}</span>
-        </div>
+        <a class="more" href={site.phoneTel}>
+          <span class="lang ko">전화 {site.phoneDisplay}</span><span class="lang en">Call {site.phoneDisplay}</span>
+        </a>
       </div>
     </div>
+    <figure class="hero-photo">
+      <img src="/media/building.jpg" width="1600" height="1600" fetchpriority="high"
+        alt="신당동 다산로22길 14, 블렌딩어학원 건물" />
+      <figcaption>
+        <span class="lang ko">다산로22길 14, 명진빌딩 1–3층 · {site.stationKo} {site.stationMeters}</span>
+        <span class="lang en">14 Dasan-ro 22-gil, floors 1–3 · {site.stationEn}, {site.stationMeters}</span>
+      </figcaption>
+    </figure>
   </section>
 
-  <section class="section reveal">
-    <div class="wrap center">
-      <h2>
-        <span class="lang ko">수업</span>
-        <span class="lang en">Classes</span>
-      </h2>
-      <p class="lead">
-        <span class="lang ko">읽기, 쓰기, 말하기, 토론.</span>
-        <span class="lang en">Reading, writing, speaking and debate.</span>
-      </p>
-      <div class="seg" role="tablist" data-tabs="strand">
-        <button type="button" role="tab" aria-selected="true" data-tab="reading">Reading</button>
-        <button type="button" role="tab" aria-selected="false" data-tab="writing">Writing</button>
-        <button type="button" role="tab" aria-selected="false" data-tab="speaking">Speaking</button>
-        <button type="button" role="tab" aria-selected="false" data-tab="debate">Debate</button>
-      </div>
-      <div data-panel="reading"><p class="prose"><span class="lang ko">글을 읽고, 읽은 내용을 이해합니다.</span><span class="lang en">Read, then understand what was read.</span></p></div>
-      <div data-panel="writing" hidden><p class="prose"><span class="lang ko">이해한 것을 글로 남깁니다. 초등에서는 쓰기와 발표가 넓어집니다.</span><span class="lang en">What they understood is written down. Elementary widens writing and presentation.</span></p></div>
-      <div data-panel="speaking" hidden><p class="prose"><span class="lang ko">생각을 자신의 말로 꺼냅니다.</span><span class="lang en">The thought comes out in their own words.</span></p></div>
-      <div data-panel="debate" hidden><p class="prose"><span class="lang ko">그 말에 이유를 붙입니다. 읽기, 쓰기, 말하기와 함께 갑니다.</span><span class="lang en">A reason is attached to the words, alongside reading, writing, and speaking.</span></p></div>
-    </div>
+  <section class="statement wrap" aria-label="한 반에, 두 선생님 Two teachers">
+    <p class="lit lang ko">{words(statementKo).map((w) => <span>{w} </span>)}</p>
+    <p class="lit lang en">{words(statementEn).map((w) => <span>{w} </span>)}</p>
+    <a class="more" href="/teachers"><span class="lang ko">선생님과 교실 보기</span><span class="lang en">Meet the teachers</span></a>
   </section>
 
-  <section class="section band reveal">
-    <div class="wrap split">
-      <img class="shot" src="/media/stock/classroom.jpg" width="1600" height="900" alt="밝은 교실" />
-      <div>
-        <h2>
-          <span class="lang ko">1층에서 3층.</span>
-          <span class="lang en">Floors 1 to 3.</span>
-        </h2>
-        <p>
-          <span class="lang ko">{site.streetKo}. 원어민 선생님과 한국인 선생님이 함께 수업합니다.</span>
-          <span class="lang en">{site.streetEn}. A native teacher and a Korean teacher teach together.</span>
-        </p>
-        <p><a href="/teachers"><span class="lang ko">교실 보기</span><span class="lang en">See the rooms</span></a></p>
-      </div>
-    </div>
-  </section>
+  <Building />
 
-  <section class="section center reveal">
+  <section class="bill" aria-labelledby="bill-title">
     <div class="wrap">
-      <h2>
-        <span class="lang ko">2027학년도 정규반</span>
-        <span class="lang en">2027 regular classes</span>
+      <h2 id="bill-title">
+        <span class="lang ko">매일의 네 가지.</span>
+        <span class="lang en">Four things, every day.</span>
       </h2>
-      <p class="lead">
-        <span class="lang ko">5세, 6세, 7세 정규반 상담을 받습니다. 예약이 끝나면 {site.phoneDisplay}으로 전화해 주세요.</span>
-        <span class="lang en">Consults are open for ages 5, 6 and 7. If the calendar is full, call {site.phoneDisplay}.</span>
+      <ol class="bill-list">
+        {
+          strands.map((s) => (
+            <li>
+              <span class="word" translate="no">{s.en}</span>
+              <span class="line">
+                <span class="lang ko">{s.ko}</span>
+                <span class="lang en">{s.koEn}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="bill-foot">
+        <span class="lang ko">학습식 영어유치부 5·6·7세, 그리고 초등부.</span>
+        <span class="lang en">Learning-style English kindergarten for ages 5, 6 and 7, and elementary.</span>
+        <a class="more" href="/programs"><span class="lang ko">프로그램 보기</span><span class="lang en">See programs</span></a>
       </p>
-      <div class="inline-actions">
-        <a class="btn" href={site.booking} target="_blank" rel="noopener noreferrer">
-          <span class="lang ko">네이버 예약</span><span class="lang en">Naver Booking</span>
-        </a>
-        <a class="btn quiet" href={site.talk} target="_blank" rel="noopener noreferrer">
-          <span class="lang ko">네이버 톡톡</span><span class="lang en">Naver TalkTalk</span>
-        </a>
-      </div>
     </div>
   </section>
 
-  <section class="section band reveal">
-    <div class="wrap split">
-      <div>
+  <section class="party">
+    <div class="party-grid wrap">
+      <figure class="party-photo">
+        <img src="/media/party.jpg" width="1400" height="788" alt="선생님이 준비한 케이크와 생일 음식" loading="lazy" />
+      </figure>
+      <div class="party-copy">
         <h2>
-          <span class="lang ko">생일상은 선생님이 차립니다.</span>
+          <span class="lang ko">생일상은<br />선생님이 차립니다.</span>
           <span class="lang en">Teachers set the birthday table.</span>
         </h2>
         <p>
           <span class="lang ko">매달 한 번 생일파티를 합니다. 음식과 케이크는 선생님이 준비합니다.</span>
           <span class="lang en">There is a birthday party once a month. Teachers prepare the food and the cake.</span>
         </p>
-        <p><a href={posts[0].href}><span class="lang ko">생일파티 글</span><span class="lang en">Birthday post</span></a></p>
+        <p><a class="more" href={posts[0].href} target="_blank" rel="noopener noreferrer"><span class="lang ko">블로그에서 보기</span><span class="lang en">See it on the blog</span></a></p>
       </div>
-      <img class="shot" src="/media/party.jpg" width="1400" height="788" alt="선생님이 준비한 케이크와 생일 음식" />
     </div>
   </section>
 
-  <section class="section reveal" id="journal">
+  <section class="journal" id="journal">
     <div class="wrap">
       <BlogCarousel />
     </div>
   </section>
 
-  <section class="section band reveal">
+  <section class="videos">
     <div class="wrap">
       <YoutubeCarousel />
       <ul class="sns">
@@ -174,4 +133,122 @@ const description =
       </ul>
     </div>
   </section>
+
+  <section class="close" aria-labelledby="close-title">
+    <div class="close-card wrap">
+      <h2 id="close-title">
+        <span class="lang ko">2027학년도<br />정규반 상담</span>
+        <span class="lang en">2027 regular<br />class consults</span>
+      </h2>
+      <p>
+        <span class="lang ko">5세, 6세, 7세 정규반 상담을 받습니다. 예약이 끝나면 전화해 주세요. 수강료는 상담 때 안내합니다.</span>
+        <span class="lang en">Consults are open for ages 5, 6 and 7. If the calendar is full, please call. Tuition is explained at the consult.</span>
+      </p>
+      <div class="close-actions">
+        <a class="btn" href={site.booking} target="_blank" rel="noopener noreferrer">
+          <span class="lang ko">네이버 예약</span><span class="lang en">Naver Booking</span>
+        </a>
+        <a class="btn quiet" href={site.talk} target="_blank" rel="noopener noreferrer">
+          <span class="lang ko">네이버 톡톡</span><span class="lang en">Naver TalkTalk</span>
+        </a>
+        <a class="btn quiet" href={site.phoneTel}>{site.phoneDisplay}</a>
+      </div>
+      <p class="close-hours">
+        <span class="lang ko">상담 {site.hoursConsult} · {site.stationKo} {site.stationMeters}</span>
+        <span class="lang en">Consults {site.hoursConsultEn} · {site.stationEn}, {site.stationMeters}</span>
+      </p>
+    </div>
+  </section>
 </Base>
+
+<style>
+  /* Hero: headline, then the school itself opening up to full width as you scroll */
+  .hero { padding: 56px 0 0; text-align: center; }
+  .hero h1 { font-size: clamp(2.9rem, 11vw, 6rem); letter-spacing: -0.04em; line-height: 1.04; }
+  .hero-sub { font-size: clamp(1.05rem, 2.4vw, 1.35rem); color: var(--ink-soft); margin: 16px auto 0; max-width: 32em; font-weight: 500; }
+  .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 26px; margin-top: 26px; }
+  .hero-photo {
+    --inset: 16px;
+    position: relative;
+    margin: 40px 0 0;
+    height: min(78svh, 760px);
+    overflow: hidden;
+    clip-path: inset(0 var(--inset) round 22px);
+  }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; }
+  .hero-photo figcaption {
+    position: absolute;
+    left: 50%;
+    bottom: 20px;
+    translate: -50% 0;
+    width: max-content;
+    max-width: calc(100% - 64px);
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: saturate(180%) blur(16px);
+    -webkit-backdrop-filter: saturate(180%) blur(16px);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-photo { animation: open linear both; animation-timeline: view(); animation-range: cover 8% cover 48%; }
+      .hero-photo img { animation: settle linear both; animation-timeline: view(); animation-range: cover 0% cover 60%; }
+    }
+  }
+  @keyframes open { to { clip-path: inset(0 0 round 0); } }
+  @keyframes settle { from { scale: 1.12; } }
+
+  /* Statement: each word lights as it crosses the middle of the screen */
+  .statement { padding: 120px 0 112px; }
+  .lit { font-size: clamp(1.9rem, 5.4vw, 3.6rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.22; margin: 0 0 28px; max-width: 22em; }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .lit span { color: #86868b; animation: lit linear both; animation-timeline: view(); animation-range: cover 30% cover 45%; }
+    }
+  }
+  @keyframes lit { to { color: var(--ink); } }
+  .statement .more { font-size: 1.1rem; }
+
+  /* Four strands */
+  .bill { padding: 112px 0; background: var(--bg-alt); }
+  .bill-list { list-style: none; margin: 36px 0 0; padding: 0; }
+  .bill-list li { display: grid; gap: 6px; padding: 22px 0; border-top: 1px solid var(--line); }
+  .bill-list li:last-child { border-bottom: 1px solid var(--line); }
+  .word { font-weight: 700; font-size: clamp(3rem, 13vw, 6rem); line-height: 0.95; letter-spacing: -0.045em; }
+  .line { color: var(--ink-soft); font-size: 1.1rem; font-weight: 500; }
+  .bill-foot { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--ink-soft); }
+
+  /* Birthday */
+  .party { padding: 112px 0; }
+  .party-grid { display: grid; gap: 32px; align-items: center; }
+  .party-photo { margin: 0; }
+  .party-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 22px; }
+  .party-copy h2 { margin-bottom: 14px; }
+  .party-copy p { color: var(--ink-soft); font-size: 1.1rem; }
+
+  .journal { padding: 96px 0; background: var(--bg-alt); }
+  .videos { padding: 96px 0; }
+  .sns li { border-top: 1px solid var(--line); }
+
+  /* Closing */
+  .close { padding: 32px 0 120px; }
+  .close-card { text-align: center; }
+  .close-card h2 { font-size: clamp(2.4rem, 8vw, 4.5rem); letter-spacing: -0.04em; margin: 0 0 16px; }
+  .close-card p { max-width: 34em; margin-inline: auto; color: var(--ink-soft); font-size: 1.1rem; }
+  .close-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 28px 0 20px; }
+  .close-hours { font-size: 0.9rem; }
+
+  @media (min-width: 900px) {
+    .hero { padding-top: 88px; }
+    .hero-photo { --inset: max(32px, calc((100vw - 1280px) / 2)); margin-top: 56px; height: min(86svh, 900px); clip-path: inset(0 var(--inset) round 28px); }
+    .statement { padding: 180px 0 160px; }
+    .bill { padding: 160px 0; }
+    .bill-list li { grid-template-columns: 1fr 22rem; align-items: end; gap: 24px; }
+    .party { padding: 160px 0; }
+    .party-grid { grid-template-columns: 1.2fr 0.8fr; gap: 72px; }
+    .journal, .videos { padding: 128px 0; }
+    .close { padding: 64px 0 160px; }
+  }
+</style>

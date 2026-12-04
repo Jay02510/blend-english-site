@@ -704,6 +704,13 @@ html[lang="en"] .lang.ko { display: none !important; }
   object-position: center 18%;
   display: block;
 }
+.card > .noimg {
+  aspect-ratio: 4 / 5;
+  display: grid;
+  place-items: center;
+  background: var(--paper-deep, #e6dece);
+}
+.card > .noimg img { width: 38%; height: auto; opacity: 0.85; }
 .thumb img {
   width: 100%;
   height: auto;

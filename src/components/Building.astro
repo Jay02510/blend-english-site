@@ -1,0 +1,450 @@
+---
+// Signature section: the school as a 3D stack of three floors. Scrolling through the floor
+// notes lifts each floor out of the stack; the age picker lights the rooms for that age.
+// Room layout on each floor is illustrative (labelled), the floor contents are real.
+import { site } from "../data/site";
+
+const floors = [
+  {
+    n: 1,
+    color: "var(--f1)",
+    ko: "1층",
+    titleKo: "처음 오시면 여기서 만나요",
+    titleEn: "Where every visit starts",
+    bodyKo: "안내데스크에서 맞이하고, 원장실에서 상담합니다. 아이들이 뛰어노는 체육관도 1층에 있습니다.",
+    bodyEn: "The reception desk greets you and consults happen in the director's office. The gym where the children play is here too.",
+    rooms: [
+      { ko: "체육관", en: "Gym", ages: [], area: "gym" },
+      { ko: "안내데스크", en: "Reception", ages: [], area: "desk" },
+      { ko: "원장실", en: "Director", ages: [], area: "office" },
+    ],
+  },
+  {
+    n: 2,
+    color: "var(--f2)",
+    ko: "2층",
+    titleKo: "5세, 6세 교실",
+    titleEn: "Classrooms for ages 5 and 6",
+    bodyKo: "학습식 영어유치부 5세와 6세 반이 2층에서 수업합니다. 한 반에 원어민 선생님 한 분, 한국인 선생님 한 분.",
+    bodyEn: "The age 5 and age 6 kindergarten classes are on the second floor, each with one native and one bilingual teacher.",
+    rooms: [
+      { ko: "5세 교실", en: "Age 5", ages: ["5"], area: "a" },
+      { ko: "6세 교실", en: "Age 6", ages: ["6"], area: "b" },
+    ],
+  },
+  {
+    n: 3,
+    color: "var(--f3)",
+    ko: "3층",
+    titleKo: "6세, 7세 교실",
+    titleEn: "Classrooms for ages 6 and 7",
+    bodyKo: "6세와 7세 반이 3층에서 수업합니다. 읽기, 쓰기, 말하기, 토론이 한 교실에서 이어집니다.",
+    bodyEn: "The age 6 and age 7 classes are on the third floor, where reading, writing, speaking and debate continue in one room.",
+    rooms: [
+      { ko: "6세 교실", en: "Age 6", ages: ["6"], area: "a" },
+      { ko: "7세 교실", en: "Age 7", ages: ["7"], area: "b" },
+    ],
+  },
+];
+
+const ages = [
+  { v: "5", ko: "5세", en: "Age 5" },
+  { v: "6", ko: "6세", en: "Age 6" },
+  { v: "7", ko: "7세", en: "Age 7" },
+  { v: "elem", ko: "초등", en: "Elementary" },
+];
+---
+
+<section class="bld" id="building" aria-labelledby="bld-title" data-active="1">
+  <div class="bld-head wrap">
+    <h2 id="bld-title">
+      <span class="lang ko">우리 아이 교실은<br />몇 층일까요?</span>
+      <span class="lang en">Which floor is<br />your child on?</span>
+    </h2>
+  </div>
+
+  <div class="bld-grid wrap">
+    <div class="bld-sticky">
+      <div class="ages" role="group" aria-label="아이 나이 Age">
+        {
+          ages.map((a) => (
+            <button type="button" data-pick={a.v} aria-pressed="false">
+              <span class="lang ko">{a.ko}</span>
+              <span class="lang en">{a.en}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="stage">
+        <ol class="gauge" aria-label="층 Floors">
+          {
+            [...floors].reverse().map((f) => (
+              <li>
+                <button type="button" data-go={f.n} style={`--c:${f.color}`}>
+                  {f.n}F
+                </button>
+              </li>
+            ))
+          }
+        </ol>
+
+        <div class="iso" aria-hidden="true">
+          {
+            floors.map((f, i) => (
+              <div class="floor" data-floor={f.n} style={`--i:${i};--c:${f.color}`}>
+                <div class="face front" />
+                <div class="face side" />
+                <div class={`face top plan-${f.n}`}>
+                  {f.rooms.map((r) => (
+                    <div class={`room ${r.area}`} data-ages={r.ages.join(" ")}>
+                      <span class="tag">
+                        <span class="lang ko">{r.ko}</span>
+                        <span class="lang en">{r.en}</span>
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <p class="note" aria-live="polite">
+        <span data-note="none">
+          <span class="lang ko">나이를 고르면 교실에 불이 켜집니다.</span>
+          <span class="lang en">Pick an age to light up the classroom.</span>
+        </span>
+        <span data-note="5" hidden>
+          <span class="lang ko">5세는 <b>2층</b>에서 수업합니다.</span>
+          <span class="lang en">Age 5 is on <b>floor 2</b>.</span>
+        </span>
+        <span data-note="6" hidden>
+          <span class="lang ko">6세 반은 <b>2층과 3층</b>에 있습니다.</span>
+          <span class="lang en">Age 6 classes are on <b>floors 2 and 3</b>.</span>
+        </span>
+        <span data-note="7" hidden>
+          <span class="lang ko">7세는 <b>3층</b>에서 수업합니다.</span>
+          <span class="lang en">Age 7 is on <b>floor 3</b>.</span>
+        </span>
+        <span data-note="elem" hidden>
+          <span class="lang ko">초등부 교실은 상담 때 안내해 드립니다.</span>
+          <span class="lang en">Elementary rooms are shown at the consult.</span>
+        </span>
+        <span class="sample"><span class="lang ko">배치는 예시</span><span class="lang en">Layout is illustrative</span></span>
+      </p>
+    </div>
+
+    <div class="steps">
+      {
+        floors.map((f) => (
+          <article class="step" data-step={f.n} style={`--c:${f.color}`}>
+            <p class="floor-no" aria-hidden="true">{f.n}F</p>
+            <h3>
+              <span class="lang ko">{f.titleKo}</span>
+              <span class="lang en">{f.titleEn}</span>
+            </h3>
+            <p>
+              <span class="lang ko">{f.bodyKo}</span>
+              <span class="lang en">{f.bodyEn}</span>
+            </p>
+          </article>
+        ))
+      }
+      <div class="step-end">
+        <a class="btn light" href={site.booking} target="_blank" rel="noopener noreferrer">
+          <span class="lang ko">교실 직접 보러 오기</span>
+          <span class="lang en">Come see the rooms</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* The dark band: the one cinematic moment after the hero. */
+  .bld {
+    --edge: rgba(255, 255, 255, 0.28);
+    background: var(--night);
+    color: #f5f5f7;
+    padding: 96px 0 112px;
+  }
+  .bld-head h2 { margin: 0 0 32px; max-width: 14em; color: #f5f5f7; }
+
+  .bld-grid { display: grid; gap: 8px; }
+
+  .bld-sticky {
+    position: sticky;
+    top: var(--header);
+    z-index: 2;
+    background: var(--night);
+    padding: 12px 0 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  /* Segmented control */
+  .ages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); }
+  .ages button {
+    appearance: none;
+    min-height: 40px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: #f5f5f7;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background-color 240ms var(--ease-out), color 240ms var(--ease-out);
+  }
+  .ages button:hover { background: rgba(255, 255, 255, 0.1); }
+  .ages button[aria-pressed="true"] { background: #f5f5f7; color: var(--ink); }
+
+  .stage {
+    position: relative;
+    height: min(36vh, 300px);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+
+  .gauge {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+  }
+  .gauge button {
+    appearance: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--edge);
+    background: transparent;
+    color: #f5f5f7;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background-color 300ms var(--ease-out), color 300ms var(--ease-out), border-color 300ms var(--ease-out);
+  }
+
+  /* The isometric stack. Units scale with the stage. */
+  .iso {
+    --w: min(46vw, 210px);
+    --d: calc(var(--w) * 0.72);
+    --h: calc(var(--w) * 0.14);
+    --gap: calc(var(--w) * 0.24);
+    position: relative;
+    width: var(--w);
+    height: var(--d);
+    margin-left: 40px;
+    transform-style: preserve-3d;
+    transform: translateY(calc(var(--w) * 0.18)) rotateX(58deg) rotateZ(-38deg);
+  }
+  .floor {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform: translateZ(calc(var(--i) * var(--gap)));
+    transition: transform 1000ms var(--ease-out), opacity 600ms var(--ease-out), filter 600ms var(--ease-out);
+  }
+  .face {
+    position: absolute;
+    border: 1px solid var(--edge);
+    transition: background-color 500ms var(--ease-out), border-color 500ms var(--ease-out);
+  }
+  .top {
+    inset: 0;
+    background: var(--c);
+    transform: translateZ(var(--h));
+    transform-style: preserve-3d;
+    display: grid;
+    gap: 5px;
+    padding: 7px;
+  }
+  .front {
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: var(--h);
+    transform-origin: bottom;
+    transform: rotateX(-90deg);
+    background: color-mix(in srgb, var(--c) 55%, #000);
+  }
+  .side {
+    right: 0;
+    top: 0;
+    width: var(--h);
+    height: 100%;
+    transform-origin: right;
+    transform: rotateY(90deg);
+    background: color-mix(in srgb, var(--c) 38%, #000);
+  }
+
+  .plan-1 { grid-template: "gym gym desk" 1fr "gym gym office" 1fr / 1fr 1fr 1fr; }
+  .plan-2, .plan-3 { grid-template: "a b" 1fr / 1fr 1fr; }
+  .room.gym { grid-area: gym; }
+  .room.desk { grid-area: desk; }
+  .room.office { grid-area: office; }
+  .room.a { grid-area: a; }
+  .room.b { grid-area: b; }
+
+  .room {
+    position: relative;
+    background: color-mix(in srgb, var(--c) 70%, #fff);
+    border-radius: 3px;
+    transform-style: preserve-3d;
+    transition: background-color 500ms var(--ease-out);
+  }
+  /* Labels stand up out of the plan and face the viewer. */
+  .tag {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    white-space: nowrap;
+    font-size: clamp(0.7rem, 2.6vw, 0.85rem);
+    font-weight: 600;
+    color: var(--ink);
+    background: #fff;
+    border-radius: 999px;
+    padding: 2px 9px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    translate: -50% -100%;
+    transform: translateZ(2px) rotateZ(38deg) rotateX(-58deg);
+    transform-origin: 50% 100%;
+  }
+
+  /* Active floor: floors above it lift away and fade so its plan shows. */
+  .bld[data-active="1"] .floor[data-floor="2"],
+  .bld[data-active="1"] .floor[data-floor="3"],
+  .bld[data-active="2"] .floor[data-floor="3"] {
+    transform: translateZ(calc(var(--i) * var(--gap) + var(--w) * 0.55));
+    opacity: 0.1;
+  }
+  .bld[data-active="1"] .floor[data-floor="1"],
+  .bld[data-active="2"] .floor[data-floor="2"],
+  .bld[data-active="3"] .floor[data-floor="3"] {
+    transform: translateZ(calc(var(--i) * var(--gap) + var(--w) * 0.08));
+  }
+  .bld[data-active="1"] [data-go="1"],
+  .bld[data-active="2"] [data-go="2"],
+  .bld[data-active="3"] [data-go="3"] { background: var(--c); border-color: var(--c); color: var(--ink); }
+
+  /* Age picked: the child's rooms turn white; floors without one go to outline. */
+  .bld[data-age] .room.match { background: #fff; }
+  .bld[data-age] .room.match .tag { background: var(--ink); color: #fff; }
+  .bld[data-age] .floor:not(.has-match) .top { background: transparent; border-style: dashed; }
+  .bld[data-age] .floor:not(.has-match) .room { background: rgba(255, 255, 255, 0.06); }
+  .bld[data-age] .floor:not(.has-match) .front,
+  .bld[data-age] .floor:not(.has-match) .side { background: transparent; border-style: dashed; }
+
+  /* Floors under the active one keep their shape but drop their labels. */
+  .bld[data-active="2"] .floor[data-floor="1"] .tag,
+  .bld[data-active="3"] .floor[data-floor="1"] .tag,
+  .bld[data-active="3"] .floor[data-floor="2"] .tag { opacity: 0; }
+  .tag { transition: opacity 400ms var(--ease-out); }
+
+  .note {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: baseline;
+    margin: 4px 0 0;
+    font-weight: 600;
+    min-height: 1.6em;
+  }
+  .note b { color: #fff; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .sample { font-size: 0.78rem; font-weight: 500; white-space: nowrap; color: var(--night-soft); }
+
+  .steps { display: grid; }
+  .step {
+    min-height: 60vh;
+    padding: 32px 0 24px;
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    scroll-margin-top: calc(var(--header) + min(36vh, 300px) + 110px);
+  }
+  .step .floor-no {
+    margin: 0;
+    font-weight: 700;
+    font-size: clamp(4rem, 14vw, 6rem);
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+    color: var(--c);
+  }
+  .step h3 { font-size: clamp(1.6rem, 4.5vw, 2.4rem); margin: 0; color: #f5f5f7; }
+  .step p { max-width: 30em; margin: 0; color: var(--night-soft); font-size: 1.1rem; }
+  .step-end { padding: 24px 0 0; }
+  .btn.light { background: #f5f5f7; color: var(--ink); }
+  .btn.light:hover { background: #fff; }
+
+  @media (min-width: 900px) {
+    .bld { padding: 160px 0 160px; }
+    .bld-grid { grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: start; }
+    .bld-sticky {
+      order: 2;
+      top: calc(var(--header) + 32px);
+      border-bottom: 0;
+      padding: 0;
+    }
+    .stage { height: min(62vh, 560px); }
+    .iso { --w: min(26vw, 340px); }
+    .steps { order: 1; }
+    .step { min-height: 80vh; align-content: center; scroll-margin-top: var(--header); }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>("#building");
+  if (root) {
+    const setActive = (n: string) => (root.dataset.active = n);
+    const steps = root.querySelectorAll<HTMLElement>("[data-step]");
+
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.getAttribute("data-step")!)),
+      { rootMargin: "-62% 0px -33% 0px" },
+    );
+    steps.forEach((s) => io.observe(s));
+
+    const goTo = (n: string) => {
+      setActive(n);
+      const step = root.querySelector<HTMLElement>(`[data-step="${n}"]`);
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      step?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: matchMedia("(min-width: 900px)").matches ? "center" : "start" });
+    };
+    root.querySelectorAll<HTMLButtonElement>("[data-go]").forEach((b) =>
+      b.addEventListener("click", () => goTo(b.dataset.go!)),
+    );
+
+    const firstFloor: Record<string, string> = { "5": "2", "6": "2", "7": "3" };
+    root.querySelectorAll<HTMLButtonElement>("[data-pick]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const age = btn.dataset.pick!;
+        const off = root.dataset.age === age;
+        root.querySelectorAll<HTMLButtonElement>("[data-pick]").forEach((b) =>
+          b.setAttribute("aria-pressed", String(!off && b === btn)),
+        );
+        if (off) delete root.dataset.age;
+        else root.dataset.age = age;
+
+        root.querySelectorAll<HTMLElement>(".room").forEach((r) =>
+          r.classList.toggle("match", !off && (r.dataset.ages ?? "").split(" ").includes(age)),
+        );
+        root.querySelectorAll<HTMLElement>(".floor").forEach((f) =>
+          f.classList.toggle("has-match", !!f.querySelector(".room.match")),
+        );
+        root.querySelectorAll<HTMLElement>("[data-note]").forEach((n) => {
+          n.hidden = n.dataset.note !== (off ? "none" : age);
+        });
+        if (!off && firstFloor[age]) goTo(firstFloor[age]);
+      }),
+    );
+  }
+</script>
