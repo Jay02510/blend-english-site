@@ -28,8 +28,8 @@ const floors = [
     bodyKo: "학습식 영어유치부 5세와 6세 반이 2층에서 수업합니다. 한 반에 원어민 선생님 한 분, 한국인 선생님 한 분.",
     bodyEn: "The age 5 and age 6 kindergarten classes are on the second floor, each with one native and one bilingual teacher.",
     rooms: [
-      { ko: "5세 교실", en: "Age 5", ages: ["5"], area: "a" },
-      { ko: "6세 교실", en: "Age 6", ages: ["6"], area: "b" },
+      { ko: "6세 교실", en: "Age 6", ages: ["6"], area: "a" },
+      { ko: "5세 교실", en: "Age 5", ages: ["5"], area: "b" },
     ],
   },
   {
@@ -90,6 +90,7 @@ const ages = [
         </ol>
 
         <div class="iso" aria-hidden="true">
+          <div class="ground" />
           {
             floors.map((f, i) => (
               <div class="floor" data-floor={f.n} style={`--i:${i};--c:${f.color}`}>
@@ -247,7 +248,7 @@ const ages = [
     height: var(--d);
     margin-left: 40px;
     transform-style: preserve-3d;
-    transform: translateY(calc(var(--w) * 0.18)) rotateX(58deg) rotateZ(-38deg);
+    transform: translateY(calc(var(--w) * var(--drop, 0.26))) rotateX(58deg) rotateZ(-38deg);
   }
   .floor {
     position: absolute;
@@ -261,9 +262,30 @@ const ages = [
     border: 1px solid var(--edge);
     transition: background-color 500ms var(--ease-out), border-color 500ms var(--ease-out);
   }
+  /* A pool of light on the floor of the stage, so the stack has something to stand on. */
+  .ground {
+    position: absolute;
+    inset: -45%;
+    transform: translateZ(calc(var(--gap) * -0.35));
+    background:
+      radial-gradient(closest-side, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.04) 60%, transparent),
+      repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 28px),
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 28px);
+    -webkit-mask: radial-gradient(closest-side, #000 40%, transparent);
+    mask: radial-gradient(closest-side, #000 40%, transparent);
+  }
+  /* Each slab casts a soft shadow straight down. */
+  .floor::before {
+    content: "";
+    position: absolute;
+    inset: 2%;
+    background: rgba(0, 0, 0, 0.7);
+    filter: blur(10px);
+    transform: translateZ(-2px) translate(5%, 5%);
+  }
   .top {
     inset: 0;
-    background: var(--c);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--c) 72%, #fff), var(--c) 55%, color-mix(in srgb, var(--c) 88%, #000));
     transform: translateZ(var(--h));
     transform-style: preserve-3d;
     display: grid;
@@ -277,7 +299,7 @@ const ages = [
     height: var(--h);
     transform-origin: bottom;
     transform: rotateX(-90deg);
-    background: color-mix(in srgb, var(--c) 55%, #000);
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--c) 62%, #000), color-mix(in srgb, var(--c) 42%, #000));
   }
   .side {
     right: 0;
@@ -286,7 +308,7 @@ const ages = [
     height: 100%;
     transform-origin: right;
     transform: rotateY(90deg);
-    background: color-mix(in srgb, var(--c) 38%, #000);
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--c) 40%, #000), color-mix(in srgb, var(--c) 26%, #000));
   }
 
   .plan-1 { grid-template: "gym gym desk" 1fr "gym gym office" 1fr / 1fr 1fr 1fr; }
@@ -341,7 +363,8 @@ const ages = [
   /* Age picked: the child's rooms turn white; floors without one go to outline. */
   .bld[data-age] .room.match { background: #fff; }
   .bld[data-age] .room.match .tag { background: var(--ink); color: #fff; }
-  .bld[data-age] .floor:not(.has-match) .top { background: transparent; border-style: dashed; }
+  .bld[data-age] .floor:not(.has-match) .top { background: rgba(255, 255, 255, 0.03); border-style: dashed; }
+  .bld[data-age] .floor:not(.has-match)::before { opacity: 0; }
   .bld[data-age] .floor:not(.has-match) .room { background: rgba(255, 255, 255, 0.06); }
   .bld[data-age] .floor:not(.has-match) .front,
   .bld[data-age] .floor:not(.has-match) .side { background: transparent; border-style: dashed; }
@@ -356,6 +379,8 @@ const ages = [
   /* A floor holding the picked age always shows in full, even when lifted away. */
   .bld[data-age] .floor.has-match { opacity: 1; }
   .bld[data-age] .floor.has-match .tag { opacity: 1; }
+  /* With an age picked, only that age's rooms keep their labels. */
+  .bld[data-age] .room:not(.match) .tag { opacity: 0; }
   .tag { transition: opacity 400ms var(--ease-out); }
 
   .note {
@@ -403,7 +428,7 @@ const ages = [
       padding: 0;
     }
     .stage { height: min(62vh, 560px); }
-    .iso { --w: min(26vw, 340px); --lift: calc(var(--w) * 0.55); }
+    .iso { --w: min(24vw, 320px); --lift: calc(var(--w) * 0.42); --drop: 0.42; }
     .steps { order: 1; }
     .step { min-height: 80vh; align-content: center; scroll-margin-top: var(--header); }
   }
