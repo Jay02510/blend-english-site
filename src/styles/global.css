@@ -11,7 +11,7 @@
   --forest: var(--brown);
   --forest-hot: var(--brown-hot);
   --serif: "Noto Serif KR", "Song Myung", serif;
-  --sans: "Pretendard", "Apple SD Gothic Neo", sans-serif;
+  --sans: "Pretendard Variable", "Pretendard", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --header: 5.6rem;
   --dock: 4.25rem;
   color-scheme: light;

@@ -2,7 +2,20 @@
 // Signature section: the school as a 3D stack of three floors. Scrolling through the floor
 // notes lifts each floor out of the stack; the age picker lights the rooms for that age.
 // Room layout on each floor is illustrative (labelled), the floor contents are real.
+import { existsSync } from "node:fs";
 import { site } from "../data/site";
+
+// Room photos: drop real pictures into public/media/rooms/ named <room id>-<n>.jpg
+// (e.g. gym-1.jpg, f2-5-2.jpg) and rebuild. Empty slots show a labelled frame.
+const CLASSROOM_SHOTS = [
+  { ko: "교실 전경", en: "The room" },
+  { ko: "책상과 교구", en: "Desks and materials" },
+  { ko: "게시판과 작품", en: "Board and work" },
+];
+const photo = (id: string, n: number) => {
+  const src = `/media/rooms/${id}-${n}.jpg`;
+  return existsSync(`public${src}`) ? src : "";
+};
 
 const floors = [
   {
@@ -14,9 +27,9 @@ const floors = [
     bodyKo: "안내데스크에서 맞이하고, 원장실에서 상담합니다. 아이들이 뛰어노는 체육관도 1층에 있습니다.",
     bodyEn: "The reception desk greets you and consults happen in the director's office. The gym where the children play is here too.",
     rooms: [
-      { ko: "체육관", en: "Gym", ages: [], area: "gym" },
-      { ko: "안내데스크", en: "Reception", ages: [], area: "desk" },
-      { ko: "원장실", en: "Director", ages: [], area: "office" },
+      { id: "gym", ko: "체육관", en: "Gym", ages: [], area: "gym", shots: [{ ko: "체육관 전경", en: "The gym" }, { ko: "놀이 시간", en: "Play time" }, { ko: "운동 기구", en: "Equipment" }] },
+      { id: "desk", ko: "안내데스크", en: "Reception", ages: [], area: "desk", shots: [{ ko: "입구", en: "Entrance" }, { ko: "안내데스크", en: "Reception desk" }, { ko: "대기 공간", en: "Waiting area" }] },
+      { id: "office", ko: "원장실", en: "Director", ages: [], area: "office", shots: [{ ko: "원장실", en: "Director’s office" }, { ko: "상담 테이블", en: "Consult table" }] },
     ],
   },
   {
@@ -28,8 +41,8 @@ const floors = [
     bodyKo: "학습식 영어유치부 5세와 6세 반이 2층에서 수업합니다. 한 반에 원어민 선생님 한 분, 한국인 선생님 한 분.",
     bodyEn: "The age 5 and age 6 kindergarten classes are on the second floor, each with one native and one bilingual teacher.",
     rooms: [
-      { ko: "6세 교실", en: "Age 6", ages: ["6"], area: "a" },
-      { ko: "5세 교실", en: "Age 5", ages: ["5"], area: "b" },
+      { id: "f2-6", ko: "6세 교실", en: "Age 6", ages: ["6"], area: "a", shots: CLASSROOM_SHOTS },
+      { id: "f2-5", ko: "5세 교실", en: "Age 5", ages: ["5"], area: "b", shots: CLASSROOM_SHOTS },
     ],
   },
   {
@@ -41,8 +54,8 @@ const floors = [
     bodyKo: "6세와 7세 반이 3층에서 수업합니다. 읽기, 쓰기, 말하기, 토론이 한 교실에서 이어집니다.",
     bodyEn: "The age 6 and age 7 classes are on the third floor, where reading, writing, speaking and debate continue in one room.",
     rooms: [
-      { ko: "6세 교실", en: "Age 6", ages: ["6"], area: "a" },
-      { ko: "7세 교실", en: "Age 7", ages: ["7"], area: "b" },
+      { id: "f3-6", ko: "6세 교실", en: "Age 6", ages: ["6"], area: "a", shots: CLASSROOM_SHOTS },
+      { id: "f3-7", ko: "7세 교실", en: "Age 7", ages: ["7"], area: "b", shots: CLASSROOM_SHOTS },
     ],
   },
 ];
@@ -98,12 +111,12 @@ const ages = [
                 <div class="face side" />
                 <div class={`face top plan-${f.n}`}>
                   {f.rooms.map((r) => (
-                    <div class={`room ${r.area}`} data-ages={r.ages.join(" ")}>
+                    <button type="button" tabindex="-1" class={`room ${r.area}`} data-ages={r.ages.join(" ")} data-room={r.id}>
                       <span class="tag">
                         <span class="lang ko">{r.ko}</span>
                         <span class="lang en">{r.en}</span>
                       </span>
-                    </div>
+                    </button>
                   ))}
                 </div>
               </div>
@@ -114,8 +127,8 @@ const ages = [
 
       <p class="note" aria-live="polite">
         <span data-note="none">
-          <span class="lang ko">나이를 고르면 교실에 불이 켜집니다.</span>
-          <span class="lang en">Pick an age to light up the classroom.</span>
+          <span class="lang ko">나이를 고르거나, 교실을 눌러 사진을 보세요.</span>
+          <span class="lang en">Pick an age, or tap a room to see it.</span>
         </span>
         <span data-note="5" hidden>
           <span class="lang ko">5세는 <b>2층</b>에서 수업합니다.</span>
@@ -150,6 +163,14 @@ const ages = [
               <span class="lang ko">{f.bodyKo}</span>
               <span class="lang en">{f.bodyEn}</span>
             </p>
+            <div class="room-links">
+              {f.rooms.map((r) => (
+                <button type="button" class="room-link" data-room={r.id} aria-haspopup="dialog">
+                  <span class="lang ko">{r.ko} 사진</span>
+                  <span class="lang en">{r.en} photos</span>
+                </button>
+              ))}
+            </div>
           </article>
         ))
       }
@@ -161,6 +182,53 @@ const ages = [
       </div>
     </div>
   </div>
+
+  <dialog id="room-dialog" class="room-dialog" aria-labelledby="room-title">
+    <form method="dialog" class="rd-close-form">
+      <button class="rd-close" aria-label="닫기 Close">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+    </form>
+    <h3 id="room-title" class="sr">Room</h3>
+    {
+      floors.flatMap((f) =>
+        f.rooms.map((r) => (
+          <div class="rd-panel" data-panel={r.id} data-title-ko={`${f.n}층 ${r.ko}`} data-title-en={`Floor ${f.n} · ${r.en}`} style={`--c:${f.color}`} hidden>
+            <p class="rd-floor">{f.n}F</p>
+            <p class="rd-title">
+              <span class="lang ko">{r.ko}</span>
+              <span class="lang en">{r.en}</span>
+            </p>
+            <ul class="rd-gallery">
+              {r.shots.map((shot, i) => {
+                const src = photo(r.id, i + 1);
+                return (
+                  <li>
+                    {src ? (
+                      <img src={src} alt={shot.ko} loading="lazy" width="1200" height="900" />
+                    ) : (
+                      <div class="rd-empty">
+                        <span class="lang ko">사진 준비 중</span>
+                        <span class="lang en">Photo coming</span>
+                      </div>
+                    )}
+                    <p>
+                      <span class="lang ko">{shot.ko}</span>
+                      <span class="lang en">{shot.en}</span>
+                    </p>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )),
+      )
+    }
+    <a class="btn rd-cta" href={site.booking} target="_blank" rel="noopener noreferrer">
+      <span class="lang ko">직접 보러 오기</span>
+      <span class="lang en">Come and see it</span>
+    </a>
+  </dialog>
 </section>
 
 <style>
@@ -279,8 +347,7 @@ const ages = [
     content: "";
     position: absolute;
     inset: 2%;
-    background: rgba(0, 0, 0, 0.7);
-    filter: blur(10px);
+    background: radial-gradient(closest-side, rgba(0, 0, 0, 0.75), transparent);
     transform: translateZ(-2px) translate(5%, 5%);
   }
   .top {
@@ -350,6 +417,7 @@ const ages = [
   .bld[data-active="2"] .floor[data-floor="3"] {
     transform: translateZ(calc(var(--i) * var(--gap) + var(--lift)));
     opacity: 0.1;
+    pointer-events: none;
   }
   .bld[data-active="1"] .floor[data-floor="1"],
   .bld[data-active="2"] .floor[data-floor="2"],
@@ -377,7 +445,8 @@ const ages = [
   .bld[data-active="1"] .floor[data-floor="3"] .tag,
   .bld[data-active="2"] .floor[data-floor="3"] .tag { opacity: 0; }
   /* A floor holding the picked age always shows in full, even when lifted away. */
-  .bld[data-age] .floor.has-match { opacity: 1; }
+  .bld[data-age] .floor.has-match { opacity: 1; pointer-events: auto; }
+  .bld[data-age] .floor:not(.has-match) { pointer-events: none; }
   .bld[data-age] .floor.has-match .tag { opacity: 1; }
   /* With an age picked, only that age's rooms keep their labels. */
   .bld[data-age] .room:not(.match) .tag { opacity: 0; }
@@ -415,6 +484,83 @@ const ages = [
   .step h3 { font-size: clamp(1.6rem, 4.5vw, 2.4rem); margin: 0; color: #f5f5f7; }
   .step p { max-width: 30em; margin: 0; color: var(--night-soft); font-size: 1.1rem; }
   .step-end { padding: 24px 0 0; }
+
+  /* Rooms open their photos */
+  .room { appearance: none; border: 0; padding: 0; font: inherit; cursor: pointer; display: block; }
+  .room:hover { box-shadow: inset 0 0 0 2px #fff; }
+  .room-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .room-link {
+    appearance: none;
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: transparent;
+    color: #f5f5f7;
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out);
+  }
+  .room-link:hover { background: rgba(255, 255, 255, 0.1); border-color: var(--c); }
+
+  .room-dialog {
+    width: min(960px, calc(100% - 32px));
+    max-height: min(88dvh, 820px);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 28px;
+    background: #fff;
+    color: var(--ink);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .room-dialog::backdrop { background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .room-dialog[open] { animation: sheet 360ms var(--ease-out); }
+  @keyframes sheet { from { opacity: 0; translate: 0 24px; } }
+  .rd-close-form { position: sticky; top: 0; z-index: 2; display: flex; justify-content: flex-end; padding: 18px 18px 0; height: 0; overflow: visible; }
+  .rd-close {
+    appearance: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--bg-alt);
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+  .rd-close:hover { background: #e8e8ed; }
+  .rd-panel { padding: 28px 28px 0; }
+  .rd-floor { margin: 0; font-weight: 700; font-size: 0.9rem; color: color-mix(in srgb, var(--c) 55%, #000); }
+  .rd-title { margin: 2px 0 20px; font-weight: 700; font-size: clamp(1.8rem, 5vw, 2.6rem); letter-spacing: -0.035em; line-height: 1.1; }
+  .rd-gallery {
+    list-style: none;
+    margin: 0 -28px;
+    padding: 0 28px 4px;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(78%, 420px);
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 28px;
+    scrollbar-width: none;
+  }
+  .rd-gallery li { scroll-snap-align: start; }
+  .rd-gallery img, .rd-empty { width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; object-fit: cover; }
+  .rd-empty { display: grid; place-items: center; background: var(--bg-alt); color: var(--ink-soft); font-weight: 600; font-size: 0.92rem; }
+  .rd-gallery p { margin: 10px 2px 0; font-size: 0.92rem; color: var(--ink-soft); font-weight: 500; }
+  .rd-cta { margin: 24px 28px 28px; }
+
+  @media (max-width: 599px) {
+    .room-dialog { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 24px 24px 0 0; }
+    .rd-panel { padding: 24px 20px 0; }
+    .rd-gallery { margin: 0 -20px; padding: 0 20px 4px; scroll-padding: 0 20px; }
+    .rd-cta { margin: 20px 20px calc(20px + env(safe-area-inset-bottom)); }
+  }
   .btn.light { background: #f5f5f7; color: var(--ink); }
   .btn.light:hover { background: #fff; }
 
@@ -455,6 +601,24 @@ const ages = [
     root.querySelectorAll<HTMLButtonElement>("[data-go]").forEach((b) =>
       b.addEventListener("click", () => goTo(b.dataset.go!)),
     );
+
+    const dialog = root.querySelector<HTMLDialogElement>("#room-dialog")!;
+    const openRoom = (id: string) => {
+      let title = "";
+      dialog.querySelectorAll<HTMLElement>("[data-panel]").forEach((p) => {
+        p.hidden = p.dataset.panel !== id;
+        if (!p.hidden) title = document.documentElement.lang === "en" ? p.dataset.titleEn! : p.dataset.titleKo!;
+      });
+      dialog.querySelector("#room-title")!.textContent = title;
+      dialog.querySelector(".rd-gallery:not([hidden])")?.scrollTo(0, 0);
+      dialog.showModal();
+    };
+    root.querySelectorAll<HTMLElement>("[data-room]").forEach((el) =>
+      el.addEventListener("click", () => openRoom(el.dataset.room!)),
+    );
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) dialog.close(); // backdrop tap closes
+    });
 
     const firstFloor: Record<string, string> = { "5": "2", "6": "2", "7": "3" };
     root.querySelectorAll<HTMLButtonElement>("[data-pick]").forEach((btn) =>

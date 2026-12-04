@@ -3,6 +3,8 @@ import Base from "../layouts/Base.astro";
 import BlogCarousel from "../components/BlogCarousel.astro";
 import YoutubeCarousel from "../components/YoutubeCarousel.astro";
 import Building from "../components/Building.astro";
+import { Picture } from "astro:assets";
+import building from "../assets/building.jpg";
 import { posts, site } from "../data/site";
 
 const title = "약수역·청구역 영어학원 | 블렌딩어학원 신당동";
@@ -25,33 +27,36 @@ const statementEn = "Every class has one native teacher and one bilingual teache
 
 <Base title={title} titleEn={titleEn} description={description}>
   <section class="hero">
-    <div class="hero-copy wrap">
-      <h1>
-        <span class="lang ko">5세부터 초등까지.</span>
-        <span class="lang en">From age 5 to elementary.</span>
-      </h1>
-      <p class="hero-sub">
-        <span class="lang ko">신당동 학습식 영어유치부. 5·6·7세 정규반과 초등부.</span>
-        <span class="lang en">A learning-style English kindergarten in Sindang-dong. Ages 5, 6, 7 and elementary.</span>
-      </p>
-      <div class="hero-actions">
-        <a class="btn" href={site.booking} target="_blank" rel="noopener noreferrer">
-          <span class="lang ko">2027 입학 상담 예약</span>
-          <span class="lang en">Book a 2027 consult</span>
-        </a>
-        <a class="more" href={site.phoneTel}>
-          <span class="lang ko">전화 {site.phoneDisplay}</span><span class="lang en">Call {site.phoneDisplay}</span>
-        </a>
+    <div class="hero-grid wrap-wide">
+      <div class="hero-copy">
+        <h1>
+          <span class="lang ko">5세부터<br />초등까지.</span>
+          <span class="lang en">From age 5<br />to elementary.</span>
+        </h1>
+        <p class="hero-sub">
+          <span class="lang ko">신당동 학습식 영어유치부. 5·6·7세 정규반과 초등부.</span>
+          <span class="lang en">A learning-style English kindergarten in Sindang-dong. Ages 5, 6, 7 and elementary.</span>
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href={site.booking} target="_blank" rel="noopener noreferrer">
+            <span class="lang ko">2027 입학 상담 예약</span>
+            <span class="lang en">Book a 2027 consult</span>
+          </a>
+          <a class="more" href={site.phoneTel}>
+            <span class="lang ko">전화 {site.phoneDisplay}</span><span class="lang en">Call {site.phoneDisplay}</span>
+          </a>
+        </div>
       </div>
+      <figure class="hero-photo">
+        <Picture src={building} formats={["avif", "webp"]} widths={[480, 800, 1200]}
+          sizes="(min-width: 900px) 46vw, calc(100vw - 2rem)" loading="eager" fetchpriority="high"
+          alt="신당동 다산로22길 14, 블렌딩어학원 건물" />
+        <figcaption>
+          <span class="lang ko">다산로22길 14, 명진빌딩 1–3층 · {site.stationKo} {site.stationMeters}</span>
+          <span class="lang en">14 Dasan-ro 22-gil, floors 1–3 · {site.stationEn}, {site.stationMeters}</span>
+        </figcaption>
+      </figure>
     </div>
-    <figure class="hero-photo">
-      <img src="/media/building.jpg" width="1600" height="1600" fetchpriority="high"
-        alt="신당동 다산로22길 14, 블렌딩어학원 건물" />
-      <figcaption>
-        <span class="lang ko">다산로22길 14, 명진빌딩 1–3층 · {site.stationKo} {site.stationMeters}</span>
-        <span class="lang en">14 Dasan-ro 22-gil, floors 1–3 · {site.stationEn}, {site.stationMeters}</span>
-      </figcaption>
-    </figure>
   </section>
 
   <section class="statement wrap" aria-label="한 반에, 두 선생님 Two teachers">
@@ -162,43 +167,25 @@ const statementEn = "Every class has one native teacher and one bilingual teache
 </Base>
 
 <style>
-  /* Hero: headline, then the school itself opening up to full width as you scroll */
-  .hero { padding: 56px 0 0; text-align: center; }
-  .hero h1 { font-size: clamp(2.9rem, 11vw, 6rem); letter-spacing: -0.04em; line-height: 1.04; }
-  .hero-sub { font-size: clamp(1.05rem, 2.4vw, 1.35rem); color: var(--ink-soft); margin: 16px auto 0; max-width: 32em; font-weight: 500; }
-  .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 26px; margin-top: 26px; }
-  .hero-photo {
-    --inset: 16px;
-    position: relative;
-    margin: 40px 0 0;
-    height: min(78svh, 760px);
-    overflow: hidden;
-    clip-path: inset(0 var(--inset) round 22px);
-  }
-  .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; }
+  /* Hero: headline beside the whole school, nothing cropped */
+  .hero { padding: 40px 0 24px; }
+  .hero-grid { display: grid; gap: 36px; }
+  .hero h1 { font-size: clamp(3rem, 13vw, 6rem); letter-spacing: -0.045em; line-height: 1.02; }
+  .hero-sub { font-size: clamp(1.05rem, 2.4vw, 1.3rem); color: var(--ink-soft); margin: 18px 0 0; max-width: 26em; font-weight: 500; }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 28px; }
+  .hero-photo { position: relative; margin: 0; }
+  .hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 24px; }
   .hero-photo figcaption {
     position: absolute;
-    left: 50%;
-    bottom: 20px;
-    translate: -50% 0;
-    width: max-content;
-    max-width: calc(100% - 64px);
-    padding: 8px 16px;
+    left: 14px;
+    bottom: 14px;
+    max-width: calc(100% - 28px);
+    padding: 7px 14px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.82);
-    backdrop-filter: saturate(180%) blur(16px);
-    -webkit-backdrop-filter: saturate(180%) blur(16px);
-    font-size: 0.85rem;
+    background: rgba(255, 255, 255, 0.9);
+    font-size: 0.8rem;
     font-weight: 600;
   }
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .hero-photo { animation: open linear both; animation-timeline: view(); animation-range: cover 8% cover 48%; }
-      .hero-photo img { animation: settle linear both; animation-timeline: view(); animation-range: cover 0% cover 60%; }
-    }
-  }
-  @keyframes open { to { clip-path: inset(0 0 round 0); } }
-  @keyframes settle { from { scale: 1.12; } }
 
   /* Statement: each word lights as it crosses the middle of the screen */
   .statement { padding: 120px 0 112px; }
@@ -241,9 +228,10 @@ const statementEn = "Every class has one native teacher and one bilingual teache
   .close-hours { font-size: 0.9rem; }
 
   @media (min-width: 900px) {
-    .hero { padding-top: 88px; }
-    .hero-photo img { object-position: 50% 0%; }
-    .hero-photo { --inset: max(32px, calc((100vw - 1280px) / 2)); margin-top: 56px; height: min(86svh, 900px); clip-path: inset(0 var(--inset) round 28px); }
+    .hero { padding: 48px 0 64px; }
+    .hero-grid { grid-template-columns: 1fr 1fr; align-items: center; gap: 64px; min-height: calc(100svh - var(--header) - 112px); }
+    .hero-photo { justify-self: end; width: min(100%, calc(100svh - var(--header) - 112px)); }
+    .hero-photo img { border-radius: 28px; }
     .statement { padding: 180px 0 160px; }
     .bill { padding: 160px 0; }
     .bill-list li { grid-template-columns: 1fr 22rem; align-items: end; gap: 24px; }

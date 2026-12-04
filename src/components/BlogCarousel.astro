@@ -27,7 +27,7 @@ const posts = await latestPosts();
           {post.image ? (
             <img src={post.image} alt={post.altKo} width="1200" height="675" loading="lazy" />
           ) : (
-            <div class="noimg" aria-hidden="true"><img src="/logo.png" alt="" width="104" height="116" /></div>
+            <div class="noimg" aria-hidden="true"><img src="/logo-sm.png" alt="" width="104" height="116" /></div>
           )}
           <div class="pad">
             <time datetime={post.date.replaceAll(".", "-")}>{post.date}</time>
