@@ -1,0 +1,87 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
+
+const title = "질문 | 블렌딩어학원 약수·청구";
+const titleEn = "Questions | Blend English Institute";
+const description =
+  "블렌딩어학원 자주 묻는 질문. 위치, 청구역 3번 출구, 운영 시간과 상담 시간, 5·6·7세 정규반, 수강료, 네이버 예약.";
+
+const items = [
+  {
+    qKo: "어디에 있나요?",
+    qEn: "Where is it?",
+    aKo: `${site.streetKo} (${site.lotKo})입니다.`,
+    aEn: site.streetEn + ".",
+  },
+  {
+    qKo: "어느 출구로 가나요?",
+    qEn: "Which exit?",
+    aKo: `${site.stationKo}에서 ${site.stationMeters}. 약수역 3·6호선도 가깝습니다.`,
+    aEn: `${site.stationMeters} from ${site.stationEn}. Yaksu Station, lines 3 and 6, is also nearby.`,
+  },
+  {
+    qKo: "몇 시에 하나요?",
+    qEn: "What are the hours?",
+    aKo: `운영은 ${site.hoursOpen}, 상담은 ${site.hoursConsult}입니다. 소개 글의 시간입니다.`,
+    aEn: `Open ${site.hoursOpen}. Consults ${site.hoursConsultEn}. Those times are from the school’s introduction.`,
+  },
+  {
+    qKo: "누가 대상인가요?",
+    qEn: "Who is it for?",
+    aKo: "5·6·7세 정규반과 초등부입니다. 2027학년도 설명회 모집은 5세, 6세, 7세입니다.",
+    aEn: "Regular classes for ages 5, 6, and 7, plus elementary. The 2027 session is recruiting ages 5, 6, and 7.",
+  },
+  {
+    qKo: "무엇을 배우나요?",
+    qEn: "What do they study?",
+    aKo: "Reading, Writing, Speaking, Debate를 한 줄로 잇습니다. 초등에서는 어휘, 문법, 독해, 쓰기, 토론, 발표를 넓힙니다.",
+    aEn: "Reading, writing, speaking, and debate, connected. Elementary adds vocabulary, grammar, reading, writing, debate, and presentation. Unit names are not in the public posts.",
+  },
+  {
+    qKo: "수강료는요?",
+    qEn: "What about tuition?",
+    aKo: "상담 시 안내합니다.",
+    aEn: "It is shared at the consult. No price is printed here.",
+  },
+  {
+    qKo: "상담은 어떻게 하나요?",
+    qEn: "How do we book?",
+    aKo: `네이버 예약, 전화 ${site.phoneDisplay}, 네이버 톡톡입니다. 예약이 마감이어도 전화 문의가 가능하다고 안내되어 있습니다.`,
+    aEn: `Naver Booking, ${site.phoneDisplay}, or Naver TalkTalk. The school says to call if the booking calendar is full.`,
+  },
+  {
+    qKo: "할로윈 수업은 아직 하나요?",
+    qEn: "Is the Halloween class still open?",
+    aKo: "2026년 10월 31일 토요일에 진행된 원데이 클래스입니다. 신청 링크는 지난 행사의 기록으로만 블로그에 남아 있습니다.",
+    aEn: "It was a one-day class on Saturday 31 October 2026. The signup link remains on the blog as a record of that day.",
+  },
+];
+---
+
+<Base title={title} titleEn={titleEn} description={description}>
+  <header class="page-intro wrap">
+    <h1>
+      <span class="lang ko">자주 묻는 질문</span>
+      <span class="lang en">Questions</span>
+    </h1>
+  </header>
+  <section class="section">
+    <div class="wrap faq">
+      {
+        items.map((item) => (
+          <details>
+            <summary>
+              <span class="lang ko">{item.qKo}</span>
+              <span class="lang en">{item.qEn}</span>
+            </summary>
+            <p>
+              <span class="lang ko">{item.aKo}</span>
+              <span class="lang en">{item.aEn}</span>
+            </p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+</Base>

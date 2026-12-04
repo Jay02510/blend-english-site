@@ -1,0 +1,32 @@
+---
+import NavLinks from "./NavLinks.astro";
+import { footerNav, site } from "../data/site";
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="footer-brand" href="/" translate="no">BLEND</a>
+      <p>
+        <span class="lang ko">{site.nameKo}</span>
+        <span class="lang en">{site.nameEn}</span>
+      </p>
+      <p>
+        <span class="lang ko">{site.streetKo}<br />{site.lotKo}</span>
+        <span class="lang en">{site.streetEn}</span>
+      </p>
+      <p><a class="phone" href={site.phoneTel}>{site.phoneDisplay}</a></p>
+      <p class="soft">
+        <span class="lang ko">운영 {site.hoursOpen} · 상담 {site.hoursConsult}</span>
+        <span class="lang en">Open {site.hoursOpen} · Consults {site.hoursConsultEn}</span>
+      </p>
+    </div>
+    <NavLinks class="footer-links" items={footerNav} />
+  </div>
+  <div class="wrap">
+    <p class="demo-note">
+      <span class="lang ko">이 웹사이트는 리뉴얼 제안용 데모입니다. 일부 이미지는 예시 이미지입니다.</span>
+      <span class="lang en">This website is a demo concept for a rebuild. Some images are illustrative.</span>
+    </p>
+  </div>
+</footer>

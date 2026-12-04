@@ -1,0 +1,32 @@
+---
+import Base from "../layouts/Base.astro";
+import BlogCarousel from "../components/BlogCarousel.astro";
+import YoutubeCarousel from "../components/YoutubeCarousel.astro";
+import { site } from "../data/site";
+
+const title = "소식 | 블렌딩어학원";
+const titleEn = "News | Blend English Institute";
+const description = "블렌딩어학원 네이버 블로그. blog.naver.com/blendenglish";
+---
+
+<Base title={title} titleEn={titleEn} description={description}>
+  <header class="page-intro wrap">
+    <h1>
+      <span class="lang ko">소식</span>
+      <span class="lang en">News</span>
+    </h1>
+    <p class="lead">
+      <a href={site.blog}>blog.naver.com/blendenglish</a>
+    </p>
+  </header>
+  <section class="section">
+    <div class="wrap">
+      <BlogCarousel />
+    </div>
+  </section>
+  <section class="section band">
+    <div class="wrap">
+      <YoutubeCarousel />
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,37 @@
+---
+import Base from "../layouts/Base.astro";
+
+const title = "교실 | 블렌딩어학원";
+const titleEn = "Rooms | Blend English Institute";
+const description =
+  "블렌딩어학원 내부. 네이버 플레이스의 빈 교실과 복도. 선생님 얼굴 사진은 공개된 프로필이 없어 올리지 않았습니다.";
+---
+
+<Base title={title} titleEn={titleEn} description={description}>
+  <header class="page-intro wrap">
+    <h1>
+      <span class="lang ko">1층에서 3층.</span>
+      <span class="lang en">Floors one to three.</span>
+    </h1>
+    <p class="lead">
+      <span class="lang ko">반마다 원어민 교사와 바이링구얼 교사가 함께 수업합니다.</span>
+      <span class="lang en">A native teacher and a bilingual teacher share each class.</span>
+    </p>
+  </header>
+  <section class="section">
+    <div class="wrap frames">
+      <figure>
+        <img src="/media/stock/classroom.jpg" width="1600" height="900" alt="교실" />
+        <figcaption class="soft"><span class="lang ko">복도</span><span class="lang en">Corridor</span></figcaption>
+      </figure>
+      <figure>
+        <img src="/media/stock/books.jpg" width="1600" height="900" alt="책" />
+        <figcaption class="soft"><span class="lang ko">아치 문</span><span class="lang en">Arched doors</span></figcaption>
+      </figure>
+      <figure>
+        <img src="/media/stock/desk.jpg" width="1600" height="900" alt="노트와 펜" />
+        <figcaption class="soft"><span class="lang ko">안내 데스크와 원장실</span><span class="lang en">Desk and the director’s room</span></figcaption>
+      </figure>
+    </div>
+  </section>
+</Base>

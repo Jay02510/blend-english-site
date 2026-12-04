@@ -1,0 +1,70 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
+
+const title = "소개 | 블렌딩어학원";
+const titleEn = "About | Blend English Institute";
+const description =
+  "블렌딩어학원. 신당동 다산로22길 14. 원장 신현아. 5·6·7세 정규반과 초등부. Reading, Writing, Speaking, Debate.";
+---
+
+<Base title={title} titleEn={titleEn} description={description}>
+  <header class="page-intro wrap">
+    <h1>
+      <span class="lang ko">영어가 시작되는 곳.</span>
+      <span class="lang en">Where English starts.</span>
+    </h1>
+    <p class="lead">
+      <span class="lang ko">원장 {site.director}. {site.lotKo}.</span>
+      <span class="lang en">Director {site.director}. Sindang-dong.</span>
+    </p>
+  </header>
+
+  <section class="section">
+    <div class="wrap">
+      <img class="shot" src="/media/building.jpg" width="1600" height="900" alt="블렌딩어학원 건물" />
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap split">
+      <div class="prose">
+        <p>
+          <span class="lang ko">5세, 6세, 7세 정규반과 초등부에서 읽기, 쓰기, 말하기, 토론을 합니다.</span>
+          <span class="lang en">Ages 5, 6 and 7, and elementary, study reading, writing, speaking and debate.</span>
+        </p>
+        <p>
+          <span class="lang ko">초등부에서는 어휘, 문법, 독해, 쓰기, 토론, 발표를 합니다.</span>
+          <span class="lang en">Elementary adds vocabulary, grammar, reading, writing, debate and presentation.</span>
+        </p>
+        <p><a href="https://blog.naver.com/blendenglish/224428579068"><span class="lang ko">소개 글</span><span class="lang en">Introduction</span></a></p>
+      </div>
+      <dl class="facts">
+        <div>
+          <dt><span class="lang ko">원장</span><span class="lang en">Director</span></dt>
+          <dd>{site.director}</dd>
+        </div>
+        <div>
+          <dt><span class="lang ko">주소</span><span class="lang en">Address</span></dt>
+          <dd><span class="lang ko">{site.streetKo}</span><span class="lang en">{site.streetEn}</span></dd>
+        </div>
+        <div>
+          <dt><span class="lang ko">전화</span><span class="lang en">Phone</span></dt>
+          <dd><a class="phone" href={site.phoneTel}>{site.phoneDisplay}</a></dd>
+        </div>
+        <div>
+          <dt><span class="lang ko">운영</span><span class="lang en">Open</span></dt>
+          <dd>{site.hoursOpen}</dd>
+        </div>
+        <div>
+          <dt><span class="lang ko">상담</span><span class="lang en">Consults</span></dt>
+          <dd><span class="lang ko">{site.hoursConsult}</span><span class="lang en">{site.hoursConsultEn}</span></dd>
+        </div>
+        <div>
+          <dt><span class="lang ko">가까운 역</span><span class="lang en">Stations</span></dt>
+          <dd><span class="lang ko">{site.stationKo} {site.stationMeters} · 약수역</span><span class="lang en">{site.stationEn}, {site.stationMeters} · Yaksu</span></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+</Base>

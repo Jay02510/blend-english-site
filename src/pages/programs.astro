@@ -1,0 +1,109 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
+
+const title = "신당동 영어유치원 · 5·6·7세 정규반 | 블렌딩어학원";
+const titleEn = "Ages 5, 6, 7 and elementary | Blend English Institute";
+const description =
+  "중구 신당동 블렌딩어학원 프로그램. 5·6·7세 정규반과 초등부. 읽기, 쓰기, 말하기, 토론. 수강료는 상담 시 안내. 청구역 3번 출구. 02-2236-4100.";
+---
+
+<Base title={title} titleEn={titleEn} description={description}>
+  <header class="page-intro wrap">
+    <h1>
+      <span class="lang ko">정규반은 5세, 6세, 7세.</span>
+      <span class="lang en">Regular classes are 5, 6, and 7.</span>
+    </h1>
+    <p class="lead">
+      <span class="lang ko">초등부도 있습니다. 읽기, 쓰기, 말하기, 토론. 수강료는 상담 때 안내합니다.</span>
+      <span class="lang en">There is also an elementary class. Reading, writing, speaking and debate. Tuition is explained at the consult.</span>
+    </p>
+  </header>
+
+  <section class="section">
+    <div class="wrap split">
+      <img class="shot" src="/media/stock/books.jpg" width="1600" height="900" alt="책" />
+      <div>
+        <h2>
+          <span class="lang ko">1층부터 3층.</span>
+          <span class="lang en">Three floors.</span>
+        </h2>
+        <p>
+          <span class="lang ko">{site.streetKo}. 반마다 원어민 교사와 바이링구얼 교사가 함께합니다.</span>
+          <span class="lang en">{site.streetEn}. Each class has a native teacher and a bilingual teacher.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap center">
+      <h2>
+        <span class="lang ko">나이를 고르세요.</span>
+        <span class="lang en">Choose an age.</span>
+      </h2>
+      <div class="seg" role="tablist" aria-label="나이">
+        <button type="button" role="tab" aria-selected="true" data-age="5">5세</button>
+        <button type="button" role="tab" aria-selected="false" data-age="6">6세</button>
+        <button type="button" role="tab" aria-selected="false" data-age="7">7세</button>
+        <button type="button" role="tab" aria-selected="false" data-age="elem"><span class="lang ko">초등</span><span class="lang en">Elem</span></button>
+      </div>
+      <article id="age-5" data-age-panel="5">
+        <h3>5세</h3>
+        <p class="prose">
+          <span class="lang ko">2027학년도 정규반입니다. 설명회에서 이 나이의 로드맵과 수업 자료를 안내합니다.</span>
+          <span class="lang en">A 2027 regular class. The session covers this age’s map and the class materials.</span>
+        </p>
+        <p><a class="btn" href="/consult?age=5"><span class="lang ko">이 나이로 상담</span><span class="lang en">Consult for this age</span></a></p>
+      </article>
+      <article id="age-6" data-age-panel="6" hidden>
+        <h3>6세</h3>
+        <p class="prose">
+          <span class="lang ko">같은 네 축입니다. 깊이와 교재는 상담에서 안내합니다.</span>
+          <span class="lang en">The same four strands. Depth and books are explained at the consult.</span>
+        </p>
+        <p><a class="btn" href="/consult?age=6"><span class="lang ko">이 나이로 상담</span><span class="lang en">Consult for this age</span></a></p>
+      </article>
+      <article id="age-7" data-age-panel="7" hidden>
+        <h3>7세</h3>
+        <p class="prose">
+          <span class="lang ko">정규반의 마지막 해입니다. 초등의 독해와 쓰기로 이어집니다.</span>
+          <span class="lang en">The last regular-class year, leading into elementary reading and writing.</span>
+        </p>
+        <p><a class="btn" href="/consult?age=7"><span class="lang ko">이 나이로 상담</span><span class="lang en">Consult for this age</span></a></p>
+      </article>
+      <article id="age-elem" data-age-panel="elem" hidden>
+        <h3><span class="lang ko">초등</span><span class="lang en">Elementary</span></h3>
+        <p class="prose">
+          <span class="lang ko">어휘, 문법, 독해, 쓰기, 토론, 발표를 넓힙니다. 학년별 시간은 상담에서 안내합니다.</span>
+          <span class="lang en">Vocabulary, grammar, reading, writing, debate, and presentation. Hours by grade are shared at the consult.</span>
+        </p>
+        <p><a class="btn" href="/consult?age=elem"><span class="lang ko">초등 상담</span><span class="lang en">Elementary consult</span></a></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section center">
+    <div class="wrap">
+      <h2>Reading · Writing · Speaking · Debate</h2>
+      <p class="prose">
+        <span class="lang ko">읽고, 쓰고, 말하고, 토론합니다.</span>
+        <span class="lang en">Children read, write, speak and debate.</span>
+      </p>
+      <p class="lead" style="margin-top: 32px">
+        <span class="lang ko">수강료는 상담 시 안내합니다.</span>
+        <span class="lang en">Tuition is shared at the consult.</span>
+      </p>
+      <p>
+        <span class="lang ko">운영 {site.hoursOpen} · 상담 {site.hoursConsult}</span>
+        <span class="lang en">Open {site.hoursOpen} · Consults {site.hoursConsultEn}</span>
+      </p>
+      <div class="inline-actions">
+        <a class="btn" href={site.booking} target="_blank" rel="noopener noreferrer">
+          <span class="lang ko">네이버 예약</span><span class="lang en">Naver Booking</span>
+        </a>
+        <a class="btn quiet phone" href={site.phoneTel}>{site.phoneDisplay}</a>
+      </div>
+    </div>
+  </section>
+</Base>

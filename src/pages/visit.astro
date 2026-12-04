@@ -1,0 +1,51 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
+
+const title = "오시는 길 | 청구역 3번 출구 블렌딩어학원";
+const titleEn = "Visit | Blend English Institute, Cheonggu exit 3";
+const description =
+  "블렌딩어학원 오시는 길. 서울 중구 다산로22길 14 1–3층, 신당동 333-7. 청구역 3번 출구에서 353m. 약수역도 가깝습니다. 02-2236-4100.";
+---
+
+<Base title={title} titleEn={titleEn} description={description}>
+  <header class="page-intro wrap">
+    <h1>
+      <span class="lang ko">청구역 3번 출구.</span>
+      <span class="lang en">Cheonggu, exit 3.</span>
+    </h1>
+    <p class="lead">
+      <span class="lang ko">{site.stationKo}에서 {site.stationMeters}. 약수역 3·6호선도 가깝습니다.</span>
+      <span class="lang en">{site.stationMeters} from {site.stationEn}. Yaksu Station, lines 3 and 6, is also nearby.</span>
+    </p>
+  </header>
+  <section class="section">
+    <div class="wrap two">
+      <div>
+        <p>
+          <span class="lang ko">{site.streetKo}<br />{site.lotKo}</span>
+          <span class="lang en">{site.streetEn}</span>
+        </p>
+        <p class="hours-line">
+          <span class="lang ko">운영 {site.hoursOpen}<br />상담 {site.hoursConsult}</span>
+          <span class="lang en">Open {site.hoursOpen}<br />Consults {site.hoursConsultEn}</span>
+        </p>
+        <p><a class="phone" href={site.phoneTel}>{site.phoneDisplay}</a></p>
+        <div class="route-links">
+          <a class="btn" href={site.naverMap} target="_blank" rel="noopener noreferrer">
+            <span class="lang ko">네이버 플레이스</span><span class="lang en">Naver Place</span>
+          </a>
+          <a class="btn quiet" href={site.kakaoMap} target="_blank" rel="noopener noreferrer">
+            <span class="lang ko">카카오맵</span><span class="lang en">Kakao Map</span>
+          </a>
+          <a class="btn quiet" href={site.googleDir} target="_blank" rel="noopener noreferrer">
+            <span class="lang ko">구글 도보</span><span class="lang en">Google walking</span>
+          </a>
+        </div>
+      </div>
+      <div class="map-frame">
+        <iframe title="블렌딩어학원 위치" src={site.mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,100 @@
+export const site = {
+  nameKo: "블렌딩어학원",
+  nameEn: "BLEND ENGLISH INSTITUTE",
+  director: "신현아",
+  phoneDisplay: "02-2236-4100",
+  phoneTel: "tel:+82222364100",
+  phoneSchema: "+82-2-2236-4100",
+  postalCode: "04590",
+  streetKo: "서울특별시 중구 다산로22길 14, 1–3층",
+  lotKo: "신당동 333-7",
+  streetEn: "Floors 1–3, 14 Dasan-ro 22-gil, Sindang-dong, Jung-gu, Seoul",
+  lat: 37.5574,
+  lng: 127.01306,
+  hoursOpen: "09:00–19:30",
+  hoursConsult: "평일 09:00–16:30",
+  hoursConsultEn: "Weekdays 09:00–16:30",
+  stationKo: "청구역 3번 출구",
+  stationEn: "Cheonggu Station, exit 3",
+  stationMeters: "353m",
+  blog: "https://blog.naver.com/blendenglish",
+  blogMobile: "https://m.blog.naver.com/blendenglish",
+  booking: "https://naver.me/xvCDoyAa",
+  bookingHome: "https://m.booking.naver.com/booking/6/bizes/1736171",
+  talk: "https://talk.naver.com/w2seikm",
+  place: "https://m.place.naver.com/place/1253618548/home",
+  naverMap: "https://map.naver.com/p/entry/place/1253618548",
+  kakaoMap: "https://place.map.kakao.com/1593436506",
+  googleDir:
+    "https://www.google.com/maps/dir/?api=1&destination=37.55740,127.01306&travelmode=walking",
+  mapEmbed: "https://maps.google.com/maps?q=37.55740,127.01306&z=16&hl=ko&output=embed",
+  naverVerification: "NAVER_SITE_VERIFICATION_PLACEHOLDER",
+} as const;
+
+export const ages = [
+  { value: "5", ko: "5세", en: "Age 5", id: "age-5" },
+  { value: "6", ko: "6세", en: "Age 6", id: "age-6" },
+  { value: "7", ko: "7세", en: "Age 7", id: "age-7" },
+  { value: "elem", ko: "초등", en: "Elementary", id: "age-elem" },
+] as const;
+
+export const nav = [
+  { href: "/about", ko: "소개", en: "About" },
+  { href: "/programs", ko: "프로그램", en: "Programs" },
+  { href: "/journal", ko: "소식", en: "Journal" },
+  { href: "/visit", ko: "오시는 길", en: "Visit" },
+  { href: "/faq", ko: "질문", en: "FAQ" },
+] as const;
+
+export const footerNav = [
+  ...nav,
+  { href: "/consult", ko: "입학 상담", en: "Admissions" },
+  { href: "/teachers", ko: "교실", en: "Rooms" },
+] as const;
+
+export const posts = [
+  {
+    href: "https://blog.naver.com/blendenglish/224449953281",
+    date: "2026.10.22",
+    titleKo: "블렌딩의 생일파티는 다릅니다.",
+    titleEn: "Our birthday parties",
+    image: "/media/posts/party.jpg",
+    altKo: "생일 케이크와 음식",
+    altEn: "Birthday cakes and food",
+    dekKo: "매달 한 번, 선생님들이 준비합니다.",
+    dekEn: "Once a month. The teachers prepare it.",
+  },
+  {
+    href: "https://blog.naver.com/blendenglish/224429248595",
+    date: "2026.10.02",
+    titleKo: "2027학년도 입학설명회 및 입학상담",
+    titleEn: "2027 admissions talk and consult",
+    image: "/media/posts/admissions.jpg",
+    altKo: "2027학년도 입학설명회 안내",
+    altEn: "2027 admissions notice",
+    dekKo: "5세, 6세, 7세 정규반 상담.",
+    dekEn: "Consults for ages 5, 6 and 7.",
+  },
+  {
+    href: "https://blog.naver.com/blendenglish/224429065817",
+    date: "2026.10.02",
+    titleKo: "Halloween Party One Day Class",
+    titleEn: "Halloween Party one-day class",
+    image: "/media/posts/halloween.jpg",
+    altKo: "2026년 10월 31일 할로윈 원데이 클래스 초대장.",
+    altEn: "Invitation for the 31 October 2026 Halloween one-day class.",
+    dekKo: "10월 31일 토요일, 재원생이 아니어도 신청할 수 있었던 체험수업.",
+    dekEn: "A Saturday 31 October trial day, open to children who were not yet enrolled.",
+  },
+  {
+    href: "https://blog.naver.com/blendenglish/224428579068",
+    date: "2026.10.01",
+    titleKo: "블렌딩 어학원을 소개합니다",
+    titleEn: "Introducing Blend English Institute",
+    image: "/media/posts/intro.jpg",
+    altKo: "학원이 올린 건물 그림과 BLEND 워드마크.",
+    altEn: "The school’s own drawing of the building and the BLEND wordmark.",
+    dekKo: "운영 09:00–19:30, 상담 09:00–16:30, 청구역 3번 출구.",
+    dekEn: "Open 09:00–19:30, consults 09:00–16:30, Cheonggu Station exit 3.",
+  },
+] as const;

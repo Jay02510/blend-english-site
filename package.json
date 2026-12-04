@@ -1,0 +1,21 @@
+{
+  "name": "blend-english-institute",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev --host 0.0.0.0 --port 43123",
+    "build": "astro build",
+    "preview": "astro preview --host 0.0.0.0 --port 43123",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "@fontsource/bricolage-grotesque": "^5.3.0",
+    "@fontsource/noto-serif-kr": "^5.3.1",
+    "@fontsource/pretendard": "^5.3.0",
+    "astro": "^7.4.13"
+  }
+}

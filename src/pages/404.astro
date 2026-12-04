@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
+
+const title = "없는 주소 | 블렌딩어학원";
+const titleEn = "Missing page | Blend English Institute";
+const description = "블렌딩어학원 데모에서 이 주소의 페이지는 없습니다.";
+---
+
+<Base title={title} titleEn={titleEn} description={description}>
+  <header class="page-intro wrap">
+    <h1>
+      <span class="lang ko">이 주소는 비어 있습니다.</span>
+      <span class="lang en">This address is empty.</span>
+    </h1>
+    <div class="inline-actions">
+      <a class="btn" href="/"><span class="lang ko">홈</span><span class="lang en">Home</span></a>
+      <a class="btn quiet" href="/programs"><span class="lang ko">프로그램</span><span class="lang en">Programs</span></a>
+      <a class="btn quiet phone" href={site.phoneTel}>{site.phoneDisplay}</a>
+    </div>
+  </header>
+</Base>

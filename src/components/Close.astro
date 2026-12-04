@@ -1,0 +1,22 @@
+---
+import { site } from "../data/site";
+---
+
+<section class="block sill">
+  <div class="wrap">
+    <h2>
+      <span class="lang ko">일정과 수강료는<br />상담에서 안내합니다.</span>
+      <span class="lang en">Schedule and tuition<br />are shared in a consult.</span>
+    </h2>
+    <p class="prose">
+      <span class="lang ko">이 사이트에는 금액을 올리지 않습니다. 전화 또는 상담 예약으로 반과 시간을 확인해 주세요.</span>
+      <span class="lang en">Prices are not listed here. Call or book a consult to confirm the class and the hours.</span>
+    </p>
+    <div class="close-actions">
+      <a class="btn dusk" href="/consult">
+        <span class="lang ko">상담 예약</span><span class="lang en">Book a consult</span>
+      </a>
+      <a class="btn line phone" href={site.phoneTel}>{site.phoneDisplay}</a>
+    </div>
+  </div>
+</section>
