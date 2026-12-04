@@ -13,12 +13,12 @@ const ageLabels = ages.map((age) => ({ value: age.value, ko: age.ko, en: age.en 
 <Base title={title} titleEn={titleEn} description={description}>
   <header class="page-intro wrap">
     <h1>
-      <span class="lang ko">상담은 예약으로 받습니다.</span>
-      <span class="lang en">Consults are booked.</span>
+      <span class="lang ko">2027 입학 상담을 예약하세요.</span>
+      <span class="lang en">Book a 2027 consult.</span>
     </h1>
     <p class="lead">
-      <span class="lang ko">2027학년도 5·6·7세 정규반 설명회와 상담은 네이버 예약입니다. 일정이 마감이어도 전화하면 될 수 있다고 글에 적혀 있습니다. 상담 시간은 {site.hoursConsult}.</span>
-      <span class="lang en">The 2027 session for ages 5, 6, and 7 is on Naver Booking. The post says a phone call may still work after the calendar fills. Consult hours are {site.hoursConsultEn}.</span>
+      <span class="lang ko">2027학년도 5·6·7세 정규반 설명회와 상담은 네이버 예약으로 받습니다. 예약이 마감되었으면 전화로 문의해 주세요.</span>
+      <span class="lang en">The 2027 information session and consults for ages 5, 6 and 7 are booked on Naver Booking. If the calendar is full, please call.</span>
     </p>
   </header>
 
@@ -40,12 +40,12 @@ const ageLabels = ages.map((age) => ({ value: age.value, ko: age.ko, en: age.en 
         </p>
 
         <h2 class="stack-title">
-          <span class="lang ko">메모는 전송되지 않습니다.</span>
-          <span class="lang en">A note here is not sent.</span>
+          <span class="lang ko">상담 전에 메모해 두세요.</span>
+          <span class="lang en">Note your questions before the consult.</span>
         </h2>
         <p class="prose">
-          <span class="lang ko">상담 신청은 위의 네이버 예약입니다.</span>
-          <span class="lang en">Book the consult with Naver, above.</span>
+          <span class="lang ko">메모는 학원으로 전송되지 않습니다. 신청은 위의 네이버 예약으로 해 주세요.</span>
+          <span class="lang en">Notes are not sent to the school. Book with Naver, above.</span>
         </p>
 
         <p id="age-opened" hidden><span class="lang ko"></span><span class="lang en"></span></p>
@@ -115,7 +115,7 @@ const ageLabels = ages.map((age) => ({ value: age.value, ko: age.ko, en: age.en 
         </div>
       </div>
       <figure>
-        <img class="shot" src="/media/stock/classroom.jpg" width="1600" height="900" alt="교실" />
+        <img class="shot" src="/media/building.jpg" width="1600" height="1600" alt="다산로22길 14, 블렌딩어학원 건물" loading="lazy" />
       </figure>
     </div>
     <script is:inline define:vars={{ ageLabels }}>

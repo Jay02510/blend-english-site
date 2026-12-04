@@ -63,7 +63,7 @@ h2 { font-size: clamp(2rem, 5vw, 3.5rem); }
 .more:hover { text-decoration: underline; }
 
 /* Header: thin translucent bar */
-.site-header { background: rgba(255, 255, 255, 0.94); border-bottom: 1px solid rgba(0, 0, 0, 0.08); }
+.site-header { background: #fff; border-bottom: 1px solid rgba(0, 0, 0, 0.08); }
 .brand img { height: 36px; }
 .nav-desktop a { font-size: 0.88rem; color: var(--ink); opacity: 0.85; }
 .nav-desktop a:hover { opacity: 1; }
@@ -105,7 +105,11 @@ h2 { font-size: clamp(2rem, 5vw, 3.5rem); }
 /* Blog and video cards */
 .card { background: #fff; border: 0; border-radius: 22px; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06); transition: transform 300ms var(--ease-out), box-shadow 300ms var(--ease-out); }
 .card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1); }
+.card > img, .card > .noimg { aspect-ratio: 4 / 3; }
 .card > .noimg { background: var(--bg-alt); }
+.card > .noimg img { width: 22%; }
+.thumb { aspect-ratio: 16 / 9; background: var(--bg-alt); }
+.empty-frame { aspect-ratio: 16 / 9; border-radius: 22px; background: var(--bg-alt); display: grid; place-items: center; color: var(--ink-soft); font-weight: 600; font-size: 0.95rem; }
 .card time { color: var(--ink-soft); font-weight: 600; font-size: 0.82rem; }
 .card h3 { font-weight: 700; }
 .arrow { border: 0; background: rgba(0, 0, 0, 0.06); border-radius: 999px; }
@@ -113,3 +117,4 @@ h2 { font-size: clamp(2rem, 5vw, 3.5rem); }
 .soon-label { background: var(--bg-alt); border: 0; }
 .thumb .play { background: rgba(255, 255, 255, 0.9); border: 0; }
 .carousel-head h2 { margin: 0; }
+.thumb::after { display: none; }

@@ -203,6 +203,7 @@ const ages = [
   .stage {
     position: relative;
     height: min(36vh, 300px);
+    padding-top: 24px;
     display: grid;
     place-items: center;
     overflow: hidden;
@@ -240,6 +241,7 @@ const ages = [
     --d: calc(var(--w) * 0.72);
     --h: calc(var(--w) * 0.14);
     --gap: calc(var(--w) * 0.24);
+    --lift: calc(var(--w) * 0.36);
     position: relative;
     width: var(--w);
     height: var(--d);
@@ -324,7 +326,7 @@ const ages = [
   .bld[data-active="1"] .floor[data-floor="2"],
   .bld[data-active="1"] .floor[data-floor="3"],
   .bld[data-active="2"] .floor[data-floor="3"] {
-    transform: translateZ(calc(var(--i) * var(--gap) + var(--w) * 0.55));
+    transform: translateZ(calc(var(--i) * var(--gap) + var(--lift)));
     opacity: 0.1;
   }
   .bld[data-active="1"] .floor[data-floor="1"],
@@ -347,7 +349,13 @@ const ages = [
   /* Floors under the active one keep their shape but drop their labels. */
   .bld[data-active="2"] .floor[data-floor="1"] .tag,
   .bld[data-active="3"] .floor[data-floor="1"] .tag,
-  .bld[data-active="3"] .floor[data-floor="2"] .tag { opacity: 0; }
+  .bld[data-active="3"] .floor[data-floor="2"] .tag,
+  .bld[data-active="1"] .floor[data-floor="2"] .tag,
+  .bld[data-active="1"] .floor[data-floor="3"] .tag,
+  .bld[data-active="2"] .floor[data-floor="3"] .tag { opacity: 0; }
+  /* A floor holding the picked age always shows in full, even when lifted away. */
+  .bld[data-age] .floor.has-match { opacity: 1; }
+  .bld[data-age] .floor.has-match .tag { opacity: 1; }
   .tag { transition: opacity 400ms var(--ease-out); }
 
   .note {
@@ -395,7 +403,7 @@ const ages = [
       padding: 0;
     }
     .stage { height: min(62vh, 560px); }
-    .iso { --w: min(26vw, 340px); }
+    .iso { --w: min(26vw, 340px); --lift: calc(var(--w) * 0.55); }
     .steps { order: 1; }
     .step { min-height: 80vh; align-content: center; scroll-margin-top: var(--header); }
   }
