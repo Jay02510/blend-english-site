@@ -1,6 +1,6 @@
 ---
-// Signature section: the school as a 3D stack of three floors. Scrolling through the floor
-// notes lifts each floor out of the stack; the age picker lights the rooms for that age.
+// Signature section: the school as a 3D stack of three floors. Swiping the floor cards
+// sideways lifts each floor out of the stack; the age picker lights the rooms for that age.
 // Room layout on each floor is illustrative (labelled), the floor contents are real.
 import { existsSync } from "node:fs";
 import { site } from "../data/site";
@@ -77,7 +77,7 @@ const ages = [
   </div>
 
   <div class="bld-grid wrap">
-    <div class="bld-sticky">
+    <div class="bld-model">
       <div class="ages" role="group" aria-label="아이 나이 Age">
         {
           ages.map((a) => (
@@ -150,7 +150,8 @@ const ages = [
       </p>
     </div>
 
-    <div class="steps">
+    <div class="rail">
+    <div class="steps" tabindex="0" aria-label="층별 안내 Floors">
       {
         floors.map((f) => (
           <article class="step" data-step={f.n} style={`--c:${f.color}`}>
@@ -174,12 +175,25 @@ const ages = [
           </article>
         ))
       }
-      <div class="step-end">
+      <div class="step step-end">
+        <h3>
+          <span class="lang ko">사진보다<br />직접 보는 게 좋아요.</span>
+          <span class="lang en">Better than<br />photos: a visit.</span>
+        </h3>
         <a class="btn light" href={site.booking} target="_blank" rel="noopener noreferrer">
           <span class="lang ko">교실 직접 보러 오기</span>
           <span class="lang en">Come see the rooms</span>
         </a>
       </div>
+    </div>
+    <div class="rail-nav">
+      <button type="button" data-dir="-1" aria-label="이전 Previous" disabled>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <button type="button" data-dir="1" aria-label="다음 Next">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+    </div>
     </div>
   </div>
 
@@ -241,16 +255,8 @@ const ages = [
   }
   .bld-head h2 { margin: 0 0 32px; max-width: 14em; color: #f5f5f7; }
 
-  .bld-grid { display: grid; gap: 8px; }
-
-  .bld-sticky {
-    position: sticky;
-    top: var(--header);
-    z-index: 2;
-    background: var(--night);
-    padding: 12px 0 12px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-  }
+  .bld-grid { display: grid; gap: 16px; }
+  .bld-model, .rail { min-width: 0; }
 
   /* Segmented control */
   .ages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); }
@@ -271,7 +277,7 @@ const ages = [
 
   .stage {
     position: relative;
-    height: min(36vh, 300px);
+    height: clamp(230px, 34vh, 300px);
     padding-top: 24px;
     display: grid;
     place-items: center;
@@ -453,6 +459,7 @@ const ages = [
   .tag { transition: opacity 400ms var(--ease-out); }
 
   .note {
+    font-size: 0.95rem;
     display: flex;
     justify-content: space-between;
     gap: 12px;
@@ -464,26 +471,59 @@ const ages = [
   .note b { color: #fff; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
   .sample { font-size: 0.78rem; font-weight: 500; white-space: nowrap; color: var(--night-soft); }
 
-  .steps { display: grid; }
+  /* Floor cards: a sideways strip. The card in view picks the floor. */
+  .steps {
+    position: relative;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 86%;
+    gap: 12px;
+    margin-inline: -20px;
+    padding: 0 20px 4px;
+    scroll-padding-inline: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .steps::-webkit-scrollbar { display: none; }
   .step {
-    min-height: 60vh;
-    padding: 32px 0 24px;
+    scroll-snap-align: start;
     display: grid;
     align-content: start;
     gap: 12px;
-    scroll-margin-top: calc(var(--header) + min(36vh, 300px) + 110px);
+    padding: 28px 24px;
+    border-radius: 24px;
+    background: #1d1d1f;
+    box-shadow: inset 0 3px 0 var(--c, transparent);
   }
+  .step-end { align-content: center; justify-items: start; gap: 24px; }
+  .rail-nav { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+  .rail-nav button {
+    appearance: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 0;
+    background: rgba(255, 255, 255, 0.14);
+    color: #f5f5f7;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background-color 200ms var(--ease-out), opacity 200ms var(--ease-out);
+  }
+  .rail-nav button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.24); }
+  .rail-nav button:disabled { opacity: 0.3; cursor: default; }
   .step .floor-no {
     margin: 0;
     font-weight: 700;
-    font-size: clamp(4rem, 14vw, 6rem);
+    font-size: clamp(3rem, 12vw, 6rem);
     letter-spacing: -0.05em;
     line-height: 0.9;
     color: var(--c);
   }
   .step h3 { font-size: clamp(1.6rem, 4.5vw, 2.4rem); margin: 0; color: #f5f5f7; }
   .step p { max-width: 30em; margin: 0; color: var(--night-soft); font-size: 1.1rem; }
-  .step-end { padding: 24px 0 0; }
 
   /* Rooms open their photos */
   .room { appearance: none; border: 0; padding: 0; font: inherit; cursor: pointer; display: block; }
@@ -566,17 +606,11 @@ const ages = [
 
   @media (min-width: 900px) {
     .bld { padding: 160px 0 160px; }
-    .bld-grid { grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: start; }
-    .bld-sticky {
-      order: 2;
-      top: calc(var(--header) + 32px);
-      border-bottom: 0;
-      padding: 0;
-    }
+    .bld-grid { grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; }
     .stage { height: min(62vh, 560px); }
     .iso { --w: min(24vw, 320px); --lift: calc(var(--w) * 0.42); --drop: 0.42; }
-    .steps { order: 1; }
-    .step { min-height: 80vh; align-content: center; scroll-margin-top: var(--header); }
+    .steps { margin-inline: 0; padding-inline: 0; scroll-padding-inline: 0; grid-auto-columns: 92%; }
+    .step { padding: 40px 36px; min-height: 380px; align-content: center; }
   }
 </style>
 
@@ -586,18 +620,33 @@ const ages = [
     const setActive = (n: string) => (root.dataset.active = n);
     const steps = root.querySelectorAll<HTMLElement>("[data-step]");
 
+    const strip = root.querySelector<HTMLElement>(".steps")!;
+    const behavior = (): ScrollBehavior => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
+
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.getAttribute("data-step")!)),
-      { rootMargin: "-62% 0px -33% 0px" },
+      { root: strip, threshold: 0.6 },
     );
     steps.forEach((s) => io.observe(s));
 
     const goTo = (n: string) => {
       setActive(n);
-      const step = root.querySelector<HTMLElement>(`[data-step="${n}"]`);
-      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      step?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: matchMedia("(min-width: 900px)").matches ? "center" : "start" });
+      const step = root.querySelector<HTMLElement>(`[data-step="${n}"]`)!;
+      strip.scrollTo({ left: step.offsetLeft - (strip.firstElementChild as HTMLElement).offsetLeft, behavior: behavior() });
     };
+
+    const [prev, next] = root.querySelectorAll<HTMLButtonElement>("[data-dir]");
+    const syncNav = () => {
+      prev.disabled = strip.scrollLeft < 8;
+      next.disabled = strip.scrollLeft + strip.clientWidth > strip.scrollWidth - 8;
+    };
+    strip.addEventListener("scroll", syncNav, { passive: true });
+    [prev, next].forEach((b) =>
+      b.addEventListener("click", () => {
+        const card = strip.firstElementChild as HTMLElement;
+        strip.scrollBy({ left: Number(b.dataset.dir) * (card.offsetWidth + 12), behavior: behavior() });
+      }),
+    );
     root.querySelectorAll<HTMLButtonElement>("[data-go]").forEach((b) =>
       b.addEventListener("click", () => goTo(b.dataset.go!)),
     );

@@ -118,3 +118,6 @@ h2 { font-size: clamp(2rem, 5vw, 3.5rem); }
 .thumb .play { background: rgba(255, 255, 255, 0.9); border: 0; }
 .carousel-head h2 { margin: 0; }
 .thumb::after { display: none; }
+
+/* Page stays put behind an open dialog. */
+html:has(dialog[open]) { overflow: hidden; }

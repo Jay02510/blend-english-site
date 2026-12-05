@@ -1,7 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
 import BlogCarousel from "../components/BlogCarousel.astro";
-import YoutubeCarousel from "../components/YoutubeCarousel.astro";
 import Building from "../components/Building.astro";
 import { Picture } from "astro:assets";
 import building from "../assets/building.jpg";
@@ -119,26 +118,6 @@ const statementEn = "Every class has one native teacher and one bilingual teache
     </div>
   </section>
 
-  <section class="videos">
-    <div class="wrap">
-      <YoutubeCarousel />
-      <ul class="sns">
-        <li>
-          <span>Instagram</span>
-          <button type="button" data-placeholder data-placeholder-ko="Instagram" data-placeholder-en="Instagram">
-            <span class="lang ko">준비 중</span><span class="lang en">Coming soon</span>
-          </button>
-        </li>
-        <li>
-          <span><span class="lang ko">카카오 채널</span><span class="lang en">Kakao Channel</span></span>
-          <button type="button" data-placeholder data-placeholder-ko="카카오 채널" data-placeholder-en="Kakao Channel">
-            <span class="lang ko">준비 중</span><span class="lang en">Coming soon</span>
-          </button>
-        </li>
-      </ul>
-    </div>
-  </section>
-
   <section class="close" aria-labelledby="close-title">
     <div class="close-card wrap">
       <h2 id="close-title">
@@ -216,8 +195,6 @@ const statementEn = "Every class has one native teacher and one bilingual teache
   .party-copy p { color: var(--ink-soft); font-size: 1.1rem; }
 
   .journal { padding: 96px 0; background: var(--bg-alt); }
-  .videos { padding: 96px 0; }
-  .sns li { border-top: 1px solid var(--line); }
 
   /* Closing */
   .close { padding: 32px 0 120px; }
@@ -237,7 +214,7 @@ const statementEn = "Every class has one native teacher and one bilingual teache
     .bill-list li { grid-template-columns: 1fr 22rem; align-items: end; gap: 24px; }
     .party { padding: 160px 0; }
     .party-grid { grid-template-columns: 1.2fr 0.8fr; gap: 72px; }
-    .journal, .videos { padding: 128px 0; }
+    .journal { padding: 128px 0; }
     .close { padding: 64px 0 160px; }
   }
 </style>

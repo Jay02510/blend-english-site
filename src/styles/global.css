@@ -302,17 +302,6 @@ html[lang="en"] .lang.ko { display: none !important; }
 .posts li:first-child { padding-bottom: 0.4rem; }
 .posts li:first-child img { aspect-ratio: 16 / 11; }
 
-.sns { list-style: none; margin: 1rem 0 0; padding: 0; }
-.sns li {
-  display: flex; justify-content: space-between; gap: 1rem; align-items: baseline;
-  padding: 0.75rem 0; border-top: 1px solid var(--line);
-}
-.sns button {
-  appearance: none; background: none; border: 0; padding: 0;
-  font: inherit; color: var(--ink-soft); cursor: pointer; text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
 .page-intro { padding: 72px 0 0; text-align: center; }
 .page-intro h1 { max-width: 16em; margin-inline: auto; }
 .page-intro .lead { margin: 16px auto 0; }
