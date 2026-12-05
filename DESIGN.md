@@ -7,13 +7,16 @@ Big-brand product-page language, applied to a neighbourhood English kindergarten
 | Token | Value | Use |
 |---|---|---|
 | `--bg` | #ffffff | Main ground |
-| `--bg-alt` | #f5f5f7 | Alternate bands (strands, blog, footer) |
+| `--bg-alt` | #f8f4ec | Warm cream alternate bands (strands, blog, footer) |
 | `--ink` | #1d1d1f | Text, primary pill buttons |
 | `--ink-soft` | #6e6e73 | Secondary text |
-| `--line` | #d2d2d7 | Hairlines |
+| `--line` | #ddd5c5 | Hairlines |
 | `--night` | #000000 | The one dark band (building section) |
 | `--night-soft` | #a1a1a6 | Secondary text on night |
-| `--accent` | #0b6e64 | Links (`.more`), focus ring, caret |
+| `--accent` | #7a5518 | Logo brown: links (`.more`), focus ring, caret, hero fact chip text |
+| `--brand-deep` | #3b2a10 | Closing consult card ground, chat bubble |
+| `--brand-gold` | #d9aa4a | CTA on the brown card, hero chip dot |
+| `--brand-cream` | #fbf0d9 | Text on brown, hero fact chip ground |
 | `--f1` / `--f2` / `--f3` | #ffb340 / #ff6b8b / #8fd16a | Floor colours 1F / 2F / 3F, night band only |
 
 ## Type
