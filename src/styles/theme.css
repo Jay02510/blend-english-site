@@ -4,14 +4,18 @@
 
 :root {
   --bg: #ffffff;
-  --bg-alt: #f5f5f7;
+  --bg-alt: #f8f4ec;        /* warm paper, from the logo's cream */
   --ink: #1d1d1f;
   --ink-soft: #6e6e73;
-  --line: #d2d2d7;
+  --line: #ddd5c5;
   --night: #000000;
   --night-soft: #a1a1a6;
-  --accent: #0b6e64;        /* links and focus, 6.1:1 on white */
-  --accent-hot: #08564e;
+  /* brand: the logo's brown and gold */
+  --accent: #7a5518;        /* links and focus, 6.7:1 on white */
+  --accent-hot: #5c3f10;
+  --brand-deep: #3b2a10;
+  --brand-gold: #d9aa4a;
+  --brand-cream: #fbf0d9;
 
   /* floor colours, used on the dark building band */
   --f1: #ffb340;
@@ -25,7 +29,7 @@
   --brown-hot: #000;
   --forest: var(--accent);
   --forest-hot: var(--accent-hot);
-  --gold: var(--f1);
+  --gold: var(--brand-gold);
   --serif: var(--sans);
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -35,7 +39,7 @@
 html { scrollbar-color: #86868b var(--bg); }
 img { height: auto; }
 body { background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; letter-spacing: -0.01em; }
-::selection { background: #b3e3dd; color: var(--ink); }
+::selection { background: #f3e1b5; color: var(--ink); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 button, input, textarea, select { caret-color: var(--accent); }
 
@@ -121,3 +125,9 @@ h2 { font-size: clamp(2rem, 5vw, 3.5rem); }
 
 /* Page stays put behind an open dialog. */
 html:has(dialog[open]) { overflow: hidden; }
+
+/* Chat bubble (external embed): no teaser; icon-only on phones so it covers less. */
+@media (max-width: 600px) {
+  .bva .bva-btn { width: 52px; height: 52px; padding: 0; justify-content: center; }
+  .bva .bva-btn span { display: none; }
+}

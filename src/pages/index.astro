@@ -28,6 +28,10 @@ const statementEn = "Every class has one native teacher and one bilingual teache
   <section class="hero">
     <div class="hero-grid wrap-wide">
       <div class="hero-copy">
+        <p class="hero-fact">
+          <span class="lang ko">한 반에 선생님 두 분 · 원어민과 바이링구얼</span>
+          <span class="lang en">Two teachers in every class · native and bilingual</span>
+        </p>
         <h1>
           <span class="lang ko">5세부터<br />초등까지.</span>
           <span class="lang en">From age 5<br />to elementary.</span>
@@ -150,6 +154,19 @@ const statementEn = "Every class has one native teacher and one bilingual teache
   .hero { padding: 40px 0 24px; }
   .hero-grid { display: grid; gap: 36px; }
   .hero h1 { font-size: clamp(3rem, 13vw, 6rem); letter-spacing: -0.045em; line-height: 1.02; }
+  .hero-fact {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 20px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: var(--brand-cream);
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .hero-fact::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--brand-gold); }
   .hero-sub { font-size: clamp(1.05rem, 2.4vw, 1.3rem); color: var(--ink-soft); margin: 18px 0 0; max-width: 26em; font-weight: 500; }
   .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 28px; }
   .hero-photo { position: relative; margin: 0; }
@@ -198,9 +215,19 @@ const statementEn = "Every class has one native teacher and one bilingual teache
 
   /* Closing */
   .close { padding: 32px 0 120px; }
-  .close-card { text-align: center; }
-  .close-card h2 { font-size: clamp(2.4rem, 8vw, 4.5rem); letter-spacing: -0.04em; margin: 0 0 16px; }
-  .close-card p { max-width: 34em; margin-inline: auto; color: var(--ink-soft); font-size: 1.1rem; }
+  .close-card {
+    text-align: center;
+    padding: 72px 24px;
+    border-radius: 32px;
+    background: var(--brand-deep);
+    color: var(--brand-cream);
+  }
+  .close-card h2 { color: var(--brand-cream); font-size: clamp(2.4rem, 8vw, 4.5rem); letter-spacing: -0.04em; margin: 0 0 16px; }
+  .close-card p { max-width: 34em; margin-inline: auto; color: #e6d3ae; font-size: 1.1rem; }
+  .close-card .btn { background: var(--brand-gold); color: var(--brand-deep); }
+  .close-card .btn:hover { background: #e6bb60; }
+  .close-card .btn.quiet { background: transparent; color: var(--brand-cream); border-color: rgba(251, 240, 217, 0.5); }
+  .close-card .btn.quiet:hover { background: rgba(251, 240, 217, 0.1); }
   .close-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 28px 0 20px; }
   .close-hours { font-size: 0.9rem; }
 
