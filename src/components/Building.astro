@@ -213,27 +213,28 @@ const ages = [
               <span class="lang ko">{r.ko}</span>
               <span class="lang en">{r.en}</span>
             </p>
-            <ul class="rd-gallery">
-              {r.shots.map((shot, i) => {
-                const src = photo(r.id, i + 1);
-                return (
-                  <li>
-                    {src ? (
-                      <img src={src} alt={shot.ko} loading="lazy" width="1200" height="900" />
-                    ) : (
-                      <div class="rd-empty">
-                        <span class="lang ko">사진 준비 중</span>
-                        <span class="lang en">Photo coming</span>
-                      </div>
-                    )}
-                    <p>
-                      <span class="lang ko">{shot.ko}</span>
-                      <span class="lang en">{shot.en}</span>
-                    </p>
-                  </li>
-                );
-              })}
-            </ul>
+            {(() => {
+              // Only shots that have a real photo; rooms without any show a visit invite, not empty frames.
+              const shots = r.shots.map((shot, i) => ({ ...shot, src: photo(r.id, i + 1) })).filter((s) => s.src);
+              return shots.length ? (
+                <ul class="rd-gallery">
+                  {shots.map((shot) => (
+                    <li>
+                      <img src={shot.src} alt={shot.ko} loading="lazy" width="1200" height="900" />
+                      <p>
+                        <span class="lang ko">{shot.ko}</span>
+                        <span class="lang en">{shot.en}</span>
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p class="rd-visit">
+                  <span class="lang ko">이 공간은 상담 오실 때 직접 둘러보실 수 있어요.</span>
+                  <span class="lang en">You can see this room in person when you come for a consult.</span>
+                </p>
+              );
+            })()}
           </div>
         )),
       )
@@ -591,6 +592,7 @@ const ages = [
   }
   .rd-gallery li { scroll-snap-align: start; }
   .rd-gallery img, .rd-empty { width: 100%; aspect-ratio: 4 / 3; border-radius: 18px; object-fit: cover; }
+  .rd-visit { margin: 8px 0 20px; color: var(--ink-soft); font-size: 1rem; line-height: 1.6; }
   .rd-empty { display: grid; place-items: center; background: var(--bg-alt); color: var(--ink-soft); font-weight: 600; font-size: 0.92rem; }
   .rd-gallery p { margin: 10px 2px 0; font-size: 0.92rem; color: var(--ink-soft); font-weight: 500; }
   .rd-cta { margin: 24px 28px 28px; }
