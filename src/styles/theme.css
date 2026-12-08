@@ -79,7 +79,7 @@ h2 { font-size: clamp(2rem, 5vw, 3.5rem); }
 .btn.header-cta { min-height: 32px; padding: 0 14px; font-size: 0.82rem; }
 
 /* Phone dock */
-.dock { background: rgba(255, 255, 255, 0.97); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-top: 1px solid var(--line); }
+.dock { background: #fff; border-top: 1px solid var(--line); }
 .dock a { font-weight: 600; font-size: 0.82rem; }
 .dock a:last-child { background: var(--ink); color: #fff; }
 
