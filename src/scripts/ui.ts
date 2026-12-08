@@ -176,8 +176,8 @@ const dayCopy: Record<string, { ko: string; en: string }> = {
     en: "The day’s work is reading, writing, speaking, and debate. Which strand falls at which hour is explained at the consult.",
   },
   close: {
-    ko: "운영은 오후 7시 30분에 끝납니다. 매달 한 번은 선생님이 차리는 생일상이 있습니다.",
-    en: "The school closes at 19:30. Once a month the teachers set a birthday table.",
+    ko: "운영은 오후 6시에 끝납니다. 매달 한 번은 선생님이 차리는 생일상이 있습니다.",
+    en: "The school closes at 18:00. Once a month the teachers set a birthday table.",
   },
 };
 

@@ -11,7 +11,7 @@ export const site = {
   streetEn: "Floors 1–3, 14 Dasan-ro 22-gil, Sindang-dong, Jung-gu, Seoul",
   lat: 37.5574,
   lng: 127.01306,
-  hoursOpen: "09:00–19:30",
+  hoursOpen: "09:00–18:00",
   hoursConsult: "평일 09:00–16:30",
   hoursConsultEn: "Weekdays 09:00–16:30",
   stationKo: "청구역 3번 출구",
@@ -94,7 +94,7 @@ export const posts = [
     image: "/media/posts/intro.jpg",
     altKo: "학원이 올린 건물 그림과 BLEND 워드마크.",
     altEn: "The school’s own drawing of the building and the BLEND wordmark.",
-    dekKo: "운영 09:00–19:30, 상담 09:00–16:30, 청구역 3번 출구.",
-    dekEn: "Open 09:00–19:30, consults 09:00–16:30, Cheonggu Station exit 3.",
+    dekKo: "운영 09:00–18:00, 상담 09:00–16:30, 청구역 3번 출구.",
+    dekEn: "Open 09:00–18:00, consults 09:00–16:30, Cheonggu Station exit 3.",
   },
 ] as const;
